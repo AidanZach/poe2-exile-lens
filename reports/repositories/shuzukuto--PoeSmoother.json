@@ -1,0 +1,19 @@
+{
+  "repository": "shuzukuto/PoeSmoother",
+  "commit": "3074585e65702d44937ea9caef264b534ee9db51",
+  "manifest_review_only": true,
+  "manifests": [
+    {
+      "file": "PoeSmoother/PoeSmoother.csproj",
+      "type": "nuget-direct",
+      "packages": [
+        {
+          "name": "LibGGPK3.LibBundledGGPK3",
+          "version": "2.7.4"
+        }
+      ]
+    }
+  ],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

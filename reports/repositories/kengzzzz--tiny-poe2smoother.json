@@ -1,0 +1,3576 @@
+{
+  "repository": "kengzzzz/tiny-poe2smoother",
+  "commit": "1115d94d4e246ec6ad78bf6457ed572c8062ad9b",
+  "manifest_review_only": true,
+  "manifests": [
+    {
+      "file": "Cargo.toml",
+      "type": "cargo-direct",
+      "declarations": [
+        "name = \"tiny-poe2smoother\"",
+        "version = \"0.9.0\"",
+        "edition = \"2024\"",
+        "rust-version = \"1.99\"",
+        "default-run = \"tiny-poe2smoother\"",
+        "[dependencies]",
+        "aho-corasick = \"1.1.5\"",
+        "anyhow = \"1.0.104\"",
+        "byteorder = \"1.5.0\"",
+        "dirs = \"7.0.0\"",
+        "memmap2 = \"0.9.12\"",
+        "regex = \"1.13.1\"",
+        "rayon = \"1.12\"",
+        "serde = { version = \"1.0.230\", features = [\"derive\"] }",
+        "sysinfo = { version = \"0.39.6\", default-features = false, features = [\"system\"] }",
+        "tempfile = \"3.27\"",
+        "tracing = \"0.1.44\"",
+        "tracing-subscriber = { version = \"0.3.23\", default-features = false, features = [\"fmt\"] }",
+        "[target.'cfg(windows)'.dependencies]",
+        "eframe = { version = \"0.37.0\", default-features = false, features = [",
+        "rfd = { version = \"0.17.2\", default-features = false }",
+        "windows-sys = { version = \"0.61.2\", features = [\"Win32_Foundation\", \"Win32_System_Registry\"] }",
+        "[target.'cfg(not(windows))'.dependencies]",
+        "eframe = { version = \"0.37.0\", default-features = false, features = [",
+        "rfd = \"0.17.2\"",
+        "[build-dependencies]",
+        "cc = { version = \"1.10.0\", features = [\"parallel\"] }",
+        "[dev-dependencies]",
+        "egui_kittest = { version = \"0.37.0\", features = [\"eframe\"] }",
+        "non_ascii_idents = \"forbid\"",
+        "future_incompatible = { level = \"deny\", priority = -1 }",
+        "keyword_idents = { level = \"warn\", priority = -1 }",
+        "rust_2018_idioms = { level = \"warn\", priority = -1 }",
+        "deprecated_in_future = \"warn\"",
+        "redundant_imports = \"warn\"",
+        "single_use_lifetimes = \"warn\"",
+        "trivial_casts = \"warn\"",
+        "trivial_numeric_casts = \"warn\"",
+        "unused_import_braces = \"warn\"",
+        "unused_lifetimes = \"warn\"",
+        "unused_qualifications = \"warn\"",
+        "pedantic = { level = \"warn\", priority = -1 }",
+        "dbg_macro = \"warn\"",
+        "todo = \"warn\"",
+        "branches_sharing_code = \"warn\"",
+        "clone_on_ref_ptr = \"warn\"",
+        "equatable_if_let = \"warn\"",
+        "float_cmp_const = \"warn\"",
+        "iter_on_empty_collections = \"warn\"",
+        "iter_on_single_items = \"warn\"",
+        "mem_forget = \"warn\"",
+        "needless_pass_by_ref_mut = \"warn\"",
+        "or_fun_call = \"warn\"",
+        "redundant_clone = \"warn\"",
+        "significant_drop_in_scrutinee = \"warn\"",
+        "unnecessary_self_imports = \"warn\"",
+        "use_self = \"warn\"",
+        "useless_let_if_seq = \"warn\"",
+        "verbose_file_reads = \"warn\"",
+        "assert_is_empty = \"allow\"",
+        "case_sensitive_file_extension_comparisons = \"allow\"",
+        "cast_possible_truncation = \"allow\"",
+        "cast_precision_loss = \"allow\"",
+        "default_trait_access = \"allow\"",
+        "doc_markdown = \"allow\"",
+        "implicit_hasher = \"allow\"",
+        "items_after_statements = \"allow\"",
+        "match_same_arms = \"allow\"",
+        "missing_errors_doc = \"allow\"",
+        "missing_panics_doc = \"allow\"",
+        "must_use_candidate = \"allow\"",
+        "return_self_not_must_use = \"allow\"",
+        "similar_names = \"allow\"",
+        "single_match_else = \"allow\"",
+        "struct_excessive_bools = \"allow\"",
+        "too_many_lines = \"allow\"",
+        "unnecessary_wraps = \"allow\"",
+        "unreadable_literal = \"allow\"",
+        "debug = \"line-tables-only\"",
+        "debug = 0",
+        "opt-level = 3",
+        "lto = \"fat\"",
+        "codegen-units = 1",
+        "strip = true",
+        "panic = \"abort\"",
+        "opt-level = \"z\"",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3",
+        "opt-level = 3"
+      ]
+    }
+  ],
+  "lockfile_graphs": [
+    {
+      "file": "Cargo.lock",
+      "type": "cargo-lock",
+      "packages": [
+        {
+          "name": "accesskit",
+          "version": "0.25.2",
+          "dependencies": [
+            "enumn",
+            "serde",
+            "uuid"
+          ]
+        },
+        {
+          "name": "accesskit_atspi_common",
+          "version": "0.21.1",
+          "dependencies": [
+            "accesskit",
+            "accesskit_consumer",
+            "atspi-common",
+            "phf",
+            "serde",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "accesskit_consumer",
+          "version": "0.39.2",
+          "dependencies": [
+            "accesskit",
+            "hashbrown 0.17.1"
+          ]
+        },
+        {
+          "name": "accesskit_ios",
+          "version": "0.2.2",
+          "dependencies": [
+            "accesskit",
+            "accesskit_consumer",
+            "hashbrown 0.17.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2",
+            "objc2-ui-kit 0.2.2"
+          ]
+        },
+        {
+          "name": "accesskit_macos",
+          "version": "0.27.2",
+          "dependencies": [
+            "accesskit",
+            "accesskit_consumer",
+            "hashbrown 0.17.1",
+            "objc2 0.5.3",
+            "objc2-app-kit 0.2.2",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "accesskit_unix",
+          "version": "0.24.1",
+          "dependencies": [
+            "accesskit",
+            "accesskit_atspi_common",
+            "async-channel",
+            "async-executor",
+            "async-task",
+            "atspi",
+            "futures-lite",
+            "futures-util",
+            "serde",
+            "zbus"
+          ]
+        },
+        {
+          "name": "accesskit_windows",
+          "version": "0.35.2",
+          "dependencies": [
+            "accesskit",
+            "accesskit_consumer",
+            "hashbrown 0.17.1",
+            "static_assertions",
+            "windows",
+            "windows-core"
+          ]
+        },
+        {
+          "name": "accesskit_winit",
+          "version": "0.34.2",
+          "dependencies": [
+            "accesskit",
+            "accesskit_ios",
+            "accesskit_macos",
+            "accesskit_unix",
+            "accesskit_windows",
+            "raw-window-handle",
+            "winit"
+          ]
+        },
+        {
+          "name": "adler2",
+          "version": "2.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "ahash",
+          "version": "0.8.12",
+          "dependencies": [
+            "cfg-if",
+            "getrandom 0.3.4",
+            "once_cell",
+            "serde",
+            "version_check",
+            "zerocopy"
+          ]
+        },
+        {
+          "name": "aho-corasick",
+          "version": "1.1.5",
+          "dependencies": [
+            "memchr"
+          ]
+        },
+        {
+          "name": "android-activity",
+          "version": "0.6.1",
+          "dependencies": [
+            "android-properties",
+            "bitflags 2.13.2",
+            "cc",
+            "jni",
+            "libc",
+            "log",
+            "ndk",
+            "ndk-context",
+            "ndk-sys",
+            "num_enum",
+            "thiserror 2.0.21"
+          ]
+        },
+        {
+          "name": "android-properties",
+          "version": "0.2.2",
+          "dependencies": []
+        },
+        {
+          "name": "anyhow",
+          "version": "1.0.104",
+          "dependencies": []
+        },
+        {
+          "name": "arboard",
+          "version": "3.7.0",
+          "dependencies": [
+            "clipboard-win",
+            "image",
+            "log",
+            "objc2 0.6.5",
+            "objc2-app-kit 0.3.2",
+            "objc2-core-foundation",
+            "objc2-core-graphics",
+            "objc2-foundation 0.3.2",
+            "parking_lot",
+            "percent-encoding",
+            "windows-sys 0.52.0",
+            "wl-clipboard-rs",
+            "x11rb"
+          ]
+        },
+        {
+          "name": "arrayvec",
+          "version": "0.7.8",
+          "dependencies": []
+        },
+        {
+          "name": "as-raw-xcb-connection",
+          "version": "1.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "async-broadcast",
+          "version": "0.7.2",
+          "dependencies": [
+            "event-listener",
+            "event-listener-strategy",
+            "futures-core",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "async-channel",
+          "version": "2.5.0",
+          "dependencies": [
+            "concurrent-queue",
+            "event-listener-strategy",
+            "futures-core",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "async-executor",
+          "version": "1.14.1",
+          "dependencies": [
+            "async-task",
+            "concurrent-queue",
+            "fastrand",
+            "futures-lite",
+            "pin-project-lite",
+            "slab"
+          ]
+        },
+        {
+          "name": "async-io",
+          "version": "2.6.0",
+          "dependencies": [
+            "autocfg",
+            "cfg-if",
+            "concurrent-queue",
+            "futures-io",
+            "futures-lite",
+            "parking",
+            "polling",
+            "rustix 1.1.6",
+            "slab",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "async-lock",
+          "version": "3.4.2",
+          "dependencies": [
+            "event-listener",
+            "event-listener-strategy",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "async-process",
+          "version": "2.5.0",
+          "dependencies": [
+            "async-channel",
+            "async-io",
+            "async-lock",
+            "async-signal",
+            "async-task",
+            "blocking",
+            "cfg-if",
+            "event-listener",
+            "futures-lite",
+            "rustix 1.1.6"
+          ]
+        },
+        {
+          "name": "async-recursion",
+          "version": "1.2.0",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "async-signal",
+          "version": "0.2.14",
+          "dependencies": [
+            "async-io",
+            "async-lock",
+            "atomic-waker",
+            "cfg-if",
+            "futures-core",
+            "futures-io",
+            "rustix 1.1.6",
+            "signal-hook-registry",
+            "slab",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "async-task",
+          "version": "4.7.1",
+          "dependencies": []
+        },
+        {
+          "name": "async-trait",
+          "version": "0.1.92",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "atomic-waker",
+          "version": "1.1.2",
+          "dependencies": []
+        },
+        {
+          "name": "atspi",
+          "version": "0.29.0",
+          "dependencies": [
+            "atspi-common",
+            "atspi-proxies"
+          ]
+        },
+        {
+          "name": "atspi-common",
+          "version": "0.13.0",
+          "dependencies": [
+            "enumflags2",
+            "serde",
+            "static_assertions",
+            "zbus",
+            "zbus-lockstep",
+            "zbus-lockstep-macros",
+            "zbus_names",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "atspi-proxies",
+          "version": "0.13.0",
+          "dependencies": [
+            "atspi-common",
+            "serde",
+            "zbus"
+          ]
+        },
+        {
+          "name": "autocfg",
+          "version": "1.5.1",
+          "dependencies": []
+        },
+        {
+          "name": "bit-set",
+          "version": "0.10.0",
+          "dependencies": [
+            "bit-vec"
+          ]
+        },
+        {
+          "name": "bit-vec",
+          "version": "0.9.1",
+          "dependencies": []
+        },
+        {
+          "name": "bitflags",
+          "version": "1.3.2",
+          "dependencies": []
+        },
+        {
+          "name": "bitflags",
+          "version": "2.13.2",
+          "dependencies": [
+            "serde_core"
+          ]
+        },
+        {
+          "name": "block2",
+          "version": "0.5.1",
+          "dependencies": [
+            "objc2 0.5.3"
+          ]
+        },
+        {
+          "name": "block2",
+          "version": "0.6.2",
+          "dependencies": [
+            "objc2 0.6.5"
+          ]
+        },
+        {
+          "name": "blocking",
+          "version": "1.7.0",
+          "dependencies": [
+            "async-channel",
+            "async-task",
+            "futures-io",
+            "futures-lite",
+            "piper"
+          ]
+        },
+        {
+          "name": "bumpalo",
+          "version": "3.20.3",
+          "dependencies": []
+        },
+        {
+          "name": "bytemuck",
+          "version": "1.25.2",
+          "dependencies": [
+            "bytemuck_derive"
+          ]
+        },
+        {
+          "name": "bytemuck_derive",
+          "version": "1.12.1",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "byteorder",
+          "version": "1.5.0",
+          "dependencies": []
+        },
+        {
+          "name": "byteorder-lite",
+          "version": "0.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "bytes",
+          "version": "1.12.1",
+          "dependencies": []
+        },
+        {
+          "name": "calloop",
+          "version": "0.13.0",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "log",
+            "polling",
+            "rustix 0.38.44",
+            "slab",
+            "thiserror 1.0.69"
+          ]
+        },
+        {
+          "name": "calloop",
+          "version": "0.14.5",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "polling",
+            "rustix 1.1.6",
+            "tracing"
+          ]
+        },
+        {
+          "name": "calloop-wayland-source",
+          "version": "0.3.0",
+          "dependencies": [
+            "calloop 0.13.0",
+            "rustix 0.38.44",
+            "wayland-backend",
+            "wayland-client"
+          ]
+        },
+        {
+          "name": "calloop-wayland-source",
+          "version": "0.4.2",
+          "dependencies": [
+            "calloop 0.14.5",
+            "rustix 1.1.6",
+            "wayland-backend",
+            "wayland-client"
+          ]
+        },
+        {
+          "name": "cc",
+          "version": "1.10.0",
+          "dependencies": [
+            "find-msvc-tools",
+            "jobserver",
+            "libc",
+            "shlex"
+          ]
+        },
+        {
+          "name": "cfg-if",
+          "version": "1.0.5",
+          "dependencies": []
+        },
+        {
+          "name": "cfg_aliases",
+          "version": "0.2.2",
+          "dependencies": []
+        },
+        {
+          "name": "cgl",
+          "version": "0.3.2",
+          "dependencies": [
+            "libc"
+          ]
+        },
+        {
+          "name": "clipboard-win",
+          "version": "5.4.3",
+          "dependencies": [
+            "error-code"
+          ]
+        },
+        {
+          "name": "codespan-reporting",
+          "version": "0.13.1",
+          "dependencies": [
+            "unicode-width"
+          ]
+        },
+        {
+          "name": "color",
+          "version": "0.3.3",
+          "dependencies": [
+            "bytemuck"
+          ]
+        },
+        {
+          "name": "combine",
+          "version": "4.6.9",
+          "dependencies": [
+            "bytes",
+            "memchr"
+          ]
+        },
+        {
+          "name": "concurrent-queue",
+          "version": "2.5.0",
+          "dependencies": [
+            "crossbeam-utils"
+          ]
+        },
+        {
+          "name": "core-foundation",
+          "version": "0.9.4",
+          "dependencies": [
+            "core-foundation-sys",
+            "libc"
+          ]
+        },
+        {
+          "name": "core-foundation-sys",
+          "version": "0.8.7",
+          "dependencies": []
+        },
+        {
+          "name": "core-graphics",
+          "version": "0.23.2",
+          "dependencies": [
+            "bitflags 1.3.2",
+            "core-foundation",
+            "core-graphics-types",
+            "foreign-types",
+            "libc"
+          ]
+        },
+        {
+          "name": "core-graphics-types",
+          "version": "0.1.3",
+          "dependencies": [
+            "bitflags 1.3.2",
+            "core-foundation",
+            "libc"
+          ]
+        },
+        {
+          "name": "crc32fast",
+          "version": "1.5.3",
+          "dependencies": [
+            "cfg-if"
+          ]
+        },
+        {
+          "name": "crossbeam-deque",
+          "version": "0.8.8",
+          "dependencies": [
+            "crossbeam-epoch",
+            "crossbeam-utils"
+          ]
+        },
+        {
+          "name": "crossbeam-epoch",
+          "version": "0.9.21",
+          "dependencies": [
+            "crossbeam-utils"
+          ]
+        },
+        {
+          "name": "crossbeam-utils",
+          "version": "0.8.23",
+          "dependencies": []
+        },
+        {
+          "name": "crunchy",
+          "version": "0.2.4",
+          "dependencies": []
+        },
+        {
+          "name": "cursor-icon",
+          "version": "1.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "dirs",
+          "version": "7.0.0",
+          "dependencies": [
+            "dirs-sys"
+          ]
+        },
+        {
+          "name": "dirs-sys",
+          "version": "0.5.0",
+          "dependencies": [
+            "libc",
+            "option-ext",
+            "redox_users",
+            "windows-sys 0.59.0"
+          ]
+        },
+        {
+          "name": "dispatch",
+          "version": "0.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "dispatch2",
+          "version": "0.3.1",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.6.2",
+            "libc",
+            "objc2 0.6.5"
+          ]
+        },
+        {
+          "name": "dlib",
+          "version": "0.5.3",
+          "dependencies": [
+            "libloading"
+          ]
+        },
+        {
+          "name": "document-features",
+          "version": "0.2.12",
+          "dependencies": [
+            "litrs"
+          ]
+        },
+        {
+          "name": "downcast-rs",
+          "version": "1.2.1",
+          "dependencies": []
+        },
+        {
+          "name": "dpi",
+          "version": "0.1.2",
+          "dependencies": []
+        },
+        {
+          "name": "ecolor",
+          "version": "0.37.0",
+          "dependencies": [
+            "bytemuck",
+            "emath",
+            "serde"
+          ]
+        },
+        {
+          "name": "eframe",
+          "version": "0.37.0",
+          "dependencies": [
+            "ahash",
+            "bytemuck",
+            "document-features",
+            "egui",
+            "egui-wgpu",
+            "egui-winit",
+            "egui_glow",
+            "glow",
+            "glutin",
+            "glutin-winit",
+            "image",
+            "js-sys",
+            "log",
+            "objc2 0.6.5",
+            "objc2-app-kit 0.3.2",
+            "objc2-foundation 0.3.2",
+            "parking_lot",
+            "percent-encoding",
+            "profiling",
+            "raw-window-handle",
+            "ron",
+            "send_wrapper",
+            "serde",
+            "static_assertions",
+            "wasm-bindgen",
+            "web-sys",
+            "web-time",
+            "windows-sys 0.61.2",
+            "winit"
+          ]
+        },
+        {
+          "name": "egui",
+          "version": "0.37.0",
+          "dependencies": [
+            "accesskit",
+            "ahash",
+            "bitflags 2.13.2",
+            "emath",
+            "epaint",
+            "itertools",
+            "log",
+            "nohash-hasher",
+            "profiling",
+            "ron",
+            "serde",
+            "smallvec",
+            "unicode-segmentation",
+            "web-sys"
+          ]
+        },
+        {
+          "name": "egui-wgpu",
+          "version": "0.37.0",
+          "dependencies": [
+            "ahash",
+            "bytemuck",
+            "document-features",
+            "egui",
+            "epaint",
+            "log",
+            "profiling",
+            "thiserror 2.0.21",
+            "type-map",
+            "web-time",
+            "wgpu",
+            "winit"
+          ]
+        },
+        {
+          "name": "egui-winit",
+          "version": "0.37.0",
+          "dependencies": [
+            "accesskit_winit",
+            "arboard",
+            "block2 0.6.2",
+            "bytemuck",
+            "egui",
+            "log",
+            "objc2 0.6.5",
+            "objc2-app-kit 0.3.2",
+            "objc2-foundation 0.3.2",
+            "objc2-ui-kit 0.3.2",
+            "profiling",
+            "raw-window-handle",
+            "serde",
+            "smithay-clipboard",
+            "web-time",
+            "windows-sys 0.61.2",
+            "winit"
+          ]
+        },
+        {
+          "name": "egui_glow",
+          "version": "0.37.0",
+          "dependencies": [
+            "bytemuck",
+            "egui",
+            "glow",
+            "log",
+            "profiling",
+            "winit"
+          ]
+        },
+        {
+          "name": "egui_kittest",
+          "version": "0.37.0",
+          "dependencies": [
+            "eframe",
+            "egui",
+            "kittest",
+            "log",
+            "serde",
+            "toml"
+          ]
+        },
+        {
+          "name": "either",
+          "version": "1.19.0",
+          "dependencies": []
+        },
+        {
+          "name": "emath",
+          "version": "0.37.0",
+          "dependencies": [
+            "bytemuck",
+            "serde"
+          ]
+        },
+        {
+          "name": "endi",
+          "version": "1.1.1",
+          "dependencies": []
+        },
+        {
+          "name": "enumflags2",
+          "version": "0.7.12",
+          "dependencies": [
+            "enumflags2_derive",
+            "serde"
+          ]
+        },
+        {
+          "name": "enumflags2_derive",
+          "version": "0.7.12",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "enumn",
+          "version": "0.1.14",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "epaint",
+          "version": "0.37.0",
+          "dependencies": [
+            "ahash",
+            "bytemuck",
+            "ecolor",
+            "emath",
+            "epaint_default_fonts",
+            "font-types",
+            "harfrust",
+            "log",
+            "nohash-hasher",
+            "parking_lot",
+            "profiling",
+            "self_cell",
+            "serde",
+            "skrifa",
+            "smallvec",
+            "unicode-general-category",
+            "unicode-properties",
+            "unicode-segmentation",
+            "vello_cpu"
+          ]
+        },
+        {
+          "name": "epaint_default_fonts",
+          "version": "0.37.0",
+          "dependencies": []
+        },
+        {
+          "name": "equivalent",
+          "version": "1.0.3",
+          "dependencies": []
+        },
+        {
+          "name": "errno",
+          "version": "0.3.14",
+          "dependencies": [
+            "libc",
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "error-code",
+          "version": "3.4.0",
+          "dependencies": []
+        },
+        {
+          "name": "euclid",
+          "version": "0.22.14",
+          "dependencies": [
+            "num-traits"
+          ]
+        },
+        {
+          "name": "event-listener",
+          "version": "5.4.2",
+          "dependencies": [
+            "parking",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "event-listener-strategy",
+          "version": "0.5.4",
+          "dependencies": [
+            "event-listener",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "fastrand",
+          "version": "2.5.0",
+          "dependencies": []
+        },
+        {
+          "name": "fax",
+          "version": "0.2.7",
+          "dependencies": []
+        },
+        {
+          "name": "fdeflate",
+          "version": "0.3.7",
+          "dependencies": [
+            "simd-adler32"
+          ]
+        },
+        {
+          "name": "fearless_simd",
+          "version": "0.4.1",
+          "dependencies": []
+        },
+        {
+          "name": "find-msvc-tools",
+          "version": "0.1.15",
+          "dependencies": []
+        },
+        {
+          "name": "fixedbitset",
+          "version": "0.5.7",
+          "dependencies": []
+        },
+        {
+          "name": "flate2",
+          "version": "1.1.10",
+          "dependencies": [
+            "crc32fast",
+            "miniz_oxide 0.9.1",
+            "zlib-rs"
+          ]
+        },
+        {
+          "name": "foldhash",
+          "version": "0.1.5",
+          "dependencies": []
+        },
+        {
+          "name": "foldhash",
+          "version": "0.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "font-types",
+          "version": "0.12.7",
+          "dependencies": [
+            "bytemuck",
+            "serde"
+          ]
+        },
+        {
+          "name": "foreign-types",
+          "version": "0.5.0",
+          "dependencies": [
+            "foreign-types-macros",
+            "foreign-types-shared"
+          ]
+        },
+        {
+          "name": "foreign-types-macros",
+          "version": "0.2.4",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "foreign-types-shared",
+          "version": "0.3.1",
+          "dependencies": []
+        },
+        {
+          "name": "futures-core",
+          "version": "0.3.34",
+          "dependencies": []
+        },
+        {
+          "name": "futures-io",
+          "version": "0.3.34",
+          "dependencies": []
+        },
+        {
+          "name": "futures-lite",
+          "version": "2.6.1",
+          "dependencies": [
+            "fastrand",
+            "futures-core",
+            "futures-io",
+            "parking",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "futures-macro",
+          "version": "0.3.34",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "futures-task",
+          "version": "0.3.34",
+          "dependencies": []
+        },
+        {
+          "name": "futures-util",
+          "version": "0.3.34",
+          "dependencies": [
+            "futures-core",
+            "futures-macro",
+            "futures-task",
+            "pin-project-lite",
+            "slab"
+          ]
+        },
+        {
+          "name": "gethostname",
+          "version": "1.1.0",
+          "dependencies": [
+            "rustix 1.1.6",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "getrandom",
+          "version": "0.3.4",
+          "dependencies": [
+            "cfg-if",
+            "libc",
+            "r-efi 5.3.0",
+            "wasip2"
+          ]
+        },
+        {
+          "name": "getrandom",
+          "version": "0.4.3",
+          "dependencies": [
+            "cfg-if",
+            "libc",
+            "r-efi 6.0.0"
+          ]
+        },
+        {
+          "name": "gl_generator",
+          "version": "0.14.0",
+          "dependencies": [
+            "khronos_api",
+            "log",
+            "xml-rs"
+          ]
+        },
+        {
+          "name": "glifo",
+          "version": "0.3.0",
+          "dependencies": [
+            "bytemuck",
+            "foldhash 0.2.0",
+            "hashbrown 0.17.1",
+            "log",
+            "peniko",
+            "skrifa",
+            "smallvec",
+            "vello_common"
+          ]
+        },
+        {
+          "name": "glow",
+          "version": "0.17.0",
+          "dependencies": [
+            "js-sys",
+            "slotmap",
+            "wasm-bindgen",
+            "web-sys"
+          ]
+        },
+        {
+          "name": "glutin",
+          "version": "0.32.3",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "cfg_aliases",
+            "cgl",
+            "dispatch2",
+            "glutin_egl_sys",
+            "glutin_glx_sys",
+            "glutin_wgl_sys",
+            "libloading",
+            "objc2 0.6.5",
+            "objc2-app-kit 0.3.2",
+            "objc2-core-foundation",
+            "objc2-foundation 0.3.2",
+            "once_cell",
+            "raw-window-handle",
+            "wayland-sys",
+            "windows-sys 0.52.0",
+            "x11-dl"
+          ]
+        },
+        {
+          "name": "glutin-winit",
+          "version": "0.5.0",
+          "dependencies": [
+            "cfg_aliases",
+            "glutin",
+            "raw-window-handle",
+            "winit"
+          ]
+        },
+        {
+          "name": "glutin_egl_sys",
+          "version": "0.7.1",
+          "dependencies": [
+            "gl_generator",
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "glutin_glx_sys",
+          "version": "0.6.1",
+          "dependencies": [
+            "gl_generator",
+            "x11-dl"
+          ]
+        },
+        {
+          "name": "glutin_wgl_sys",
+          "version": "0.6.1",
+          "dependencies": [
+            "gl_generator"
+          ]
+        },
+        {
+          "name": "guillotiere",
+          "version": "0.7.0",
+          "dependencies": [
+            "euclid"
+          ]
+        },
+        {
+          "name": "half",
+          "version": "2.7.1",
+          "dependencies": [
+            "cfg-if",
+            "crunchy",
+            "num-traits",
+            "zerocopy"
+          ]
+        },
+        {
+          "name": "harfrust",
+          "version": "0.12.0",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "bytemuck",
+            "read-fonts",
+            "smallvec"
+          ]
+        },
+        {
+          "name": "hashbrown",
+          "version": "0.15.5",
+          "dependencies": [
+            "foldhash 0.1.5"
+          ]
+        },
+        {
+          "name": "hashbrown",
+          "version": "0.17.1",
+          "dependencies": [
+            "foldhash 0.2.0"
+          ]
+        },
+        {
+          "name": "hermit-abi",
+          "version": "0.5.3",
+          "dependencies": []
+        },
+        {
+          "name": "hex",
+          "version": "0.4.3",
+          "dependencies": []
+        },
+        {
+          "name": "image",
+          "version": "0.25.10",
+          "dependencies": [
+            "bytemuck",
+            "byteorder-lite",
+            "moxcms",
+            "num-traits",
+            "png",
+            "tiff"
+          ]
+        },
+        {
+          "name": "indexmap",
+          "version": "2.14.2",
+          "dependencies": [
+            "equivalent",
+            "hashbrown 0.17.1"
+          ]
+        },
+        {
+          "name": "itertools",
+          "version": "0.15.0",
+          "dependencies": [
+            "either"
+          ]
+        },
+        {
+          "name": "jni",
+          "version": "0.22.4",
+          "dependencies": [
+            "cfg-if",
+            "combine",
+            "jni-macros",
+            "jni-sys 0.4.1",
+            "log",
+            "simd_cesu8",
+            "thiserror 2.0.21",
+            "walkdir",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "jni-macros",
+          "version": "0.22.4",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "rustc_version",
+            "simd_cesu8",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "jni-sys",
+          "version": "0.3.1",
+          "dependencies": [
+            "jni-sys 0.4.1"
+          ]
+        },
+        {
+          "name": "jni-sys",
+          "version": "0.4.1",
+          "dependencies": [
+            "jni-sys-macros"
+          ]
+        },
+        {
+          "name": "jni-sys-macros",
+          "version": "0.4.1",
+          "dependencies": [
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "jobserver",
+          "version": "0.1.35",
+          "dependencies": [
+            "getrandom 0.4.3",
+            "libc"
+          ]
+        },
+        {
+          "name": "js-sys",
+          "version": "0.3.106",
+          "dependencies": [
+            "cfg-if",
+            "futures-util",
+            "wasm-bindgen"
+          ]
+        },
+        {
+          "name": "khronos_api",
+          "version": "3.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "kittest",
+          "version": "0.5.0",
+          "dependencies": [
+            "accesskit",
+            "accesskit_consumer"
+          ]
+        },
+        {
+          "name": "kurbo",
+          "version": "0.13.1",
+          "dependencies": [
+            "arrayvec",
+            "euclid",
+            "polycool",
+            "smallvec"
+          ]
+        },
+        {
+          "name": "lazy_static",
+          "version": "1.5.1",
+          "dependencies": []
+        },
+        {
+          "name": "libc",
+          "version": "0.2.191",
+          "dependencies": []
+        },
+        {
+          "name": "libloading",
+          "version": "0.8.9",
+          "dependencies": [
+            "cfg-if",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "libm",
+          "version": "0.2.16",
+          "dependencies": []
+        },
+        {
+          "name": "libredox",
+          "version": "0.1.25",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "libc",
+            "plain",
+            "redox_syscall 0.9.5"
+          ]
+        },
+        {
+          "name": "linebender_resource_handle",
+          "version": "0.1.1",
+          "dependencies": []
+        },
+        {
+          "name": "linux-raw-sys",
+          "version": "0.4.15",
+          "dependencies": []
+        },
+        {
+          "name": "linux-raw-sys",
+          "version": "0.12.1",
+          "dependencies": []
+        },
+        {
+          "name": "litrs",
+          "version": "1.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "lock_api",
+          "version": "0.4.14",
+          "dependencies": [
+            "scopeguard"
+          ]
+        },
+        {
+          "name": "log",
+          "version": "0.4.34",
+          "dependencies": []
+        },
+        {
+          "name": "memchr",
+          "version": "2.8.3",
+          "dependencies": []
+        },
+        {
+          "name": "memmap2",
+          "version": "0.9.12",
+          "dependencies": [
+            "libc"
+          ]
+        },
+        {
+          "name": "memoffset",
+          "version": "0.9.1",
+          "dependencies": [
+            "autocfg"
+          ]
+        },
+        {
+          "name": "miniz_oxide",
+          "version": "0.8.9",
+          "dependencies": [
+            "adler2",
+            "simd-adler32"
+          ]
+        },
+        {
+          "name": "miniz_oxide",
+          "version": "0.9.1",
+          "dependencies": [
+            "adler2",
+            "simd-adler32"
+          ]
+        },
+        {
+          "name": "moxcms",
+          "version": "0.8.1",
+          "dependencies": [
+            "num-traits",
+            "pxfm"
+          ]
+        },
+        {
+          "name": "naga",
+          "version": "30.0.1",
+          "dependencies": [
+            "arrayvec",
+            "bit-set",
+            "bitflags 2.13.2",
+            "cfg-if",
+            "cfg_aliases",
+            "codespan-reporting",
+            "half",
+            "hashbrown 0.17.1",
+            "indexmap",
+            "libm",
+            "log",
+            "naga-types",
+            "num-traits",
+            "once_cell",
+            "rustc-hash 1.1.0",
+            "thiserror 2.0.21",
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "naga-types",
+          "version": "30.0.1",
+          "dependencies": [
+            "hashbrown 0.17.1",
+            "indexmap",
+            "rustc-hash 1.1.0",
+            "thiserror 2.0.21"
+          ]
+        },
+        {
+          "name": "ndk",
+          "version": "0.9.0",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "jni-sys 0.3.1",
+            "log",
+            "ndk-sys",
+            "num_enum",
+            "raw-window-handle",
+            "thiserror 1.0.69"
+          ]
+        },
+        {
+          "name": "ndk-context",
+          "version": "0.1.1",
+          "dependencies": []
+        },
+        {
+          "name": "ndk-sys",
+          "version": "0.6.0+11769913",
+          "dependencies": [
+            "jni-sys 0.3.1"
+          ]
+        },
+        {
+          "name": "nohash-hasher",
+          "version": "0.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "nom",
+          "version": "8.0.0",
+          "dependencies": [
+            "memchr"
+          ]
+        },
+        {
+          "name": "ntapi",
+          "version": "0.4.3",
+          "dependencies": [
+            "winapi"
+          ]
+        },
+        {
+          "name": "num-traits",
+          "version": "0.2.19",
+          "dependencies": [
+            "autocfg",
+            "libm"
+          ]
+        },
+        {
+          "name": "num_enum",
+          "version": "0.7.6",
+          "dependencies": [
+            "num_enum_derive",
+            "rustversion"
+          ]
+        },
+        {
+          "name": "num_enum_derive",
+          "version": "0.7.6",
+          "dependencies": [
+            "proc-macro-crate",
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "objc-sys",
+          "version": "0.3.5",
+          "dependencies": []
+        },
+        {
+          "name": "objc2",
+          "version": "0.5.3",
+          "dependencies": [
+            "objc-sys",
+            "objc2-encode"
+          ]
+        },
+        {
+          "name": "objc2",
+          "version": "0.6.5",
+          "dependencies": [
+            "objc2-encode"
+          ]
+        },
+        {
+          "name": "objc2-app-kit",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "libc",
+            "objc2 0.5.3",
+            "objc2-core-data",
+            "objc2-core-image",
+            "objc2-foundation 0.2.2",
+            "objc2-quartz-core"
+          ]
+        },
+        {
+          "name": "objc2-app-kit",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.6.2",
+            "objc2 0.6.5",
+            "objc2-core-foundation",
+            "objc2-core-graphics",
+            "objc2-foundation 0.3.2"
+          ]
+        },
+        {
+          "name": "objc2-cloud-kit",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-core-location",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-contacts",
+          "version": "0.2.2",
+          "dependencies": [
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-core-data",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-core-foundation",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "dispatch2",
+            "objc2 0.6.5"
+          ]
+        },
+        {
+          "name": "objc2-core-graphics",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "dispatch2",
+            "objc2 0.6.5",
+            "objc2-core-foundation",
+            "objc2-io-surface"
+          ]
+        },
+        {
+          "name": "objc2-core-image",
+          "version": "0.2.2",
+          "dependencies": [
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2",
+            "objc2-metal"
+          ]
+        },
+        {
+          "name": "objc2-core-location",
+          "version": "0.2.2",
+          "dependencies": [
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-contacts",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-encode",
+          "version": "4.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "objc2-foundation",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "dispatch",
+            "libc",
+            "objc2 0.5.3"
+          ]
+        },
+        {
+          "name": "objc2-foundation",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.6.2",
+            "objc2 0.6.5",
+            "objc2-core-foundation"
+          ]
+        },
+        {
+          "name": "objc2-io-kit",
+          "version": "0.3.2",
+          "dependencies": [
+            "libc",
+            "objc2-core-foundation"
+          ]
+        },
+        {
+          "name": "objc2-io-surface",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "objc2 0.6.5",
+            "objc2-core-foundation"
+          ]
+        },
+        {
+          "name": "objc2-link-presentation",
+          "version": "0.2.2",
+          "dependencies": [
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-app-kit 0.2.2",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-metal",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-quartz-core",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2",
+            "objc2-metal"
+          ]
+        },
+        {
+          "name": "objc2-symbols",
+          "version": "0.2.2",
+          "dependencies": [
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-ui-kit",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-cloud-kit",
+            "objc2-core-data",
+            "objc2-core-image",
+            "objc2-core-location",
+            "objc2-foundation 0.2.2",
+            "objc2-link-presentation",
+            "objc2-quartz-core",
+            "objc2-symbols",
+            "objc2-uniform-type-identifiers",
+            "objc2-user-notifications"
+          ]
+        },
+        {
+          "name": "objc2-ui-kit",
+          "version": "0.3.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "objc2 0.6.5",
+            "objc2-core-foundation",
+            "objc2-foundation 0.3.2"
+          ]
+        },
+        {
+          "name": "objc2-uniform-type-identifiers",
+          "version": "0.2.2",
+          "dependencies": [
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "objc2-user-notifications",
+          "version": "0.2.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "objc2 0.5.3",
+            "objc2-core-location",
+            "objc2-foundation 0.2.2"
+          ]
+        },
+        {
+          "name": "once_cell",
+          "version": "1.21.4",
+          "dependencies": []
+        },
+        {
+          "name": "option-ext",
+          "version": "0.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "orbclient",
+          "version": "0.3.55",
+          "dependencies": [
+            "libc",
+            "libredox"
+          ]
+        },
+        {
+          "name": "ordered-stream",
+          "version": "0.2.0",
+          "dependencies": [
+            "futures-core",
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "os_pipe",
+          "version": "1.2.3",
+          "dependencies": [
+            "libc",
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "parking",
+          "version": "2.2.1",
+          "dependencies": []
+        },
+        {
+          "name": "parking_lot",
+          "version": "0.12.5",
+          "dependencies": [
+            "lock_api",
+            "parking_lot_core"
+          ]
+        },
+        {
+          "name": "parking_lot_core",
+          "version": "0.9.12",
+          "dependencies": [
+            "cfg-if",
+            "libc",
+            "redox_syscall 0.5.18",
+            "smallvec",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "peniko",
+          "version": "0.6.1",
+          "dependencies": [
+            "bytemuck",
+            "color",
+            "kurbo",
+            "linebender_resource_handle",
+            "smallvec"
+          ]
+        },
+        {
+          "name": "percent-encoding",
+          "version": "2.3.2",
+          "dependencies": []
+        },
+        {
+          "name": "petgraph",
+          "version": "0.8.3",
+          "dependencies": [
+            "fixedbitset",
+            "hashbrown 0.15.5",
+            "indexmap"
+          ]
+        },
+        {
+          "name": "phf",
+          "version": "0.14.0",
+          "dependencies": [
+            "phf_macros",
+            "phf_shared",
+            "serde"
+          ]
+        },
+        {
+          "name": "phf_generator",
+          "version": "0.14.0",
+          "dependencies": [
+            "fastrand",
+            "phf_shared"
+          ]
+        },
+        {
+          "name": "phf_macros",
+          "version": "0.14.0",
+          "dependencies": [
+            "phf_generator",
+            "phf_shared",
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "phf_shared",
+          "version": "0.14.0",
+          "dependencies": [
+            "siphasher"
+          ]
+        },
+        {
+          "name": "pin-project",
+          "version": "1.1.13",
+          "dependencies": [
+            "pin-project-internal"
+          ]
+        },
+        {
+          "name": "pin-project-internal",
+          "version": "1.1.13",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "pin-project-lite",
+          "version": "0.2.19",
+          "dependencies": []
+        },
+        {
+          "name": "piper",
+          "version": "0.2.5",
+          "dependencies": [
+            "atomic-waker",
+            "fastrand",
+            "futures-io"
+          ]
+        },
+        {
+          "name": "pkg-config",
+          "version": "0.3.34",
+          "dependencies": []
+        },
+        {
+          "name": "plain",
+          "version": "0.2.3",
+          "dependencies": []
+        },
+        {
+          "name": "png",
+          "version": "0.18.1",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "crc32fast",
+            "fdeflate",
+            "flate2",
+            "miniz_oxide 0.8.9"
+          ]
+        },
+        {
+          "name": "polling",
+          "version": "3.11.0",
+          "dependencies": [
+            "cfg-if",
+            "concurrent-queue",
+            "hermit-abi",
+            "pin-project-lite",
+            "rustix 1.1.6",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "pollster",
+          "version": "0.4.0",
+          "dependencies": []
+        },
+        {
+          "name": "polycool",
+          "version": "0.4.0",
+          "dependencies": [
+            "arrayvec"
+          ]
+        },
+        {
+          "name": "portable-atomic",
+          "version": "1.15.0",
+          "dependencies": []
+        },
+        {
+          "name": "portable-atomic-util",
+          "version": "0.2.8",
+          "dependencies": [
+            "portable-atomic"
+          ]
+        },
+        {
+          "name": "proc-macro-crate",
+          "version": "3.5.0",
+          "dependencies": [
+            "toml_edit"
+          ]
+        },
+        {
+          "name": "proc-macro2",
+          "version": "1.0.107",
+          "dependencies": [
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "profiling",
+          "version": "1.0.18",
+          "dependencies": []
+        },
+        {
+          "name": "pxfm",
+          "version": "0.1.30",
+          "dependencies": []
+        },
+        {
+          "name": "quick-error",
+          "version": "2.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "quick-xml",
+          "version": "0.41.0",
+          "dependencies": [
+            "memchr"
+          ]
+        },
+        {
+          "name": "quote",
+          "version": "1.0.47",
+          "dependencies": [
+            "proc-macro2"
+          ]
+        },
+        {
+          "name": "r-efi",
+          "version": "5.3.0",
+          "dependencies": []
+        },
+        {
+          "name": "r-efi",
+          "version": "6.0.0",
+          "dependencies": []
+        },
+        {
+          "name": "raw-window-handle",
+          "version": "0.6.2",
+          "dependencies": []
+        },
+        {
+          "name": "rayon",
+          "version": "1.12.0",
+          "dependencies": [
+            "either",
+            "rayon-core"
+          ]
+        },
+        {
+          "name": "rayon-core",
+          "version": "1.13.0",
+          "dependencies": [
+            "crossbeam-deque",
+            "crossbeam-utils"
+          ]
+        },
+        {
+          "name": "read-fonts",
+          "version": "0.41.0",
+          "dependencies": [
+            "bytemuck",
+            "font-types",
+            "once_cell"
+          ]
+        },
+        {
+          "name": "redox_syscall",
+          "version": "0.4.1",
+          "dependencies": [
+            "bitflags 1.3.2"
+          ]
+        },
+        {
+          "name": "redox_syscall",
+          "version": "0.5.18",
+          "dependencies": [
+            "bitflags 2.13.2"
+          ]
+        },
+        {
+          "name": "redox_syscall",
+          "version": "0.9.5",
+          "dependencies": [
+            "bitflags 2.13.2"
+          ]
+        },
+        {
+          "name": "redox_users",
+          "version": "0.5.3",
+          "dependencies": [
+            "libredox",
+            "thiserror 2.0.21"
+          ]
+        },
+        {
+          "name": "regex",
+          "version": "1.13.1",
+          "dependencies": [
+            "aho-corasick",
+            "memchr",
+            "regex-automata",
+            "regex-syntax"
+          ]
+        },
+        {
+          "name": "regex-automata",
+          "version": "0.4.18",
+          "dependencies": [
+            "aho-corasick",
+            "memchr",
+            "regex-syntax"
+          ]
+        },
+        {
+          "name": "regex-syntax",
+          "version": "0.8.11",
+          "dependencies": []
+        },
+        {
+          "name": "renderdoc-sys",
+          "version": "1.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "rfd",
+          "version": "0.17.2",
+          "dependencies": [
+            "block2 0.6.2",
+            "dispatch2",
+            "js-sys",
+            "libc",
+            "log",
+            "objc2 0.6.5",
+            "objc2-app-kit 0.3.2",
+            "objc2-core-foundation",
+            "objc2-foundation 0.3.2",
+            "percent-encoding",
+            "pollster",
+            "raw-window-handle",
+            "wasm-bindgen",
+            "wasm-bindgen-futures",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "web-sys",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "ron",
+          "version": "0.12.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "once_cell",
+            "serde",
+            "serde_derive",
+            "typeid",
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "rustc-hash",
+          "version": "1.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "rustc-hash",
+          "version": "2.1.3",
+          "dependencies": []
+        },
+        {
+          "name": "rustc_version",
+          "version": "0.4.1",
+          "dependencies": [
+            "semver"
+          ]
+        },
+        {
+          "name": "rustix",
+          "version": "0.38.44",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "errno",
+            "libc",
+            "linux-raw-sys 0.4.15",
+            "windows-sys 0.59.0"
+          ]
+        },
+        {
+          "name": "rustix",
+          "version": "1.1.6",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "errno",
+            "libc",
+            "linux-raw-sys 0.12.1",
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "rustversion",
+          "version": "1.0.23",
+          "dependencies": []
+        },
+        {
+          "name": "same-file",
+          "version": "1.0.6",
+          "dependencies": [
+            "winapi-util"
+          ]
+        },
+        {
+          "name": "scoped-tls",
+          "version": "1.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "scopeguard",
+          "version": "1.2.0",
+          "dependencies": []
+        },
+        {
+          "name": "self_cell",
+          "version": "1.3.0",
+          "dependencies": []
+        },
+        {
+          "name": "semver",
+          "version": "1.0.28",
+          "dependencies": []
+        },
+        {
+          "name": "send_wrapper",
+          "version": "0.6.0",
+          "dependencies": []
+        },
+        {
+          "name": "serde",
+          "version": "1.0.230",
+          "dependencies": [
+            "serde_core",
+            "serde_derive"
+          ]
+        },
+        {
+          "name": "serde_core",
+          "version": "1.0.230",
+          "dependencies": [
+            "serde_derive"
+          ]
+        },
+        {
+          "name": "serde_derive",
+          "version": "1.0.230",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "serde_repr",
+          "version": "0.1.21",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "serde_spanned",
+          "version": "1.1.3",
+          "dependencies": [
+            "serde_core"
+          ]
+        },
+        {
+          "name": "sharded-slab",
+          "version": "0.1.7",
+          "dependencies": [
+            "lazy_static"
+          ]
+        },
+        {
+          "name": "shlex",
+          "version": "2.0.1",
+          "dependencies": []
+        },
+        {
+          "name": "signal-hook-registry",
+          "version": "1.4.8",
+          "dependencies": [
+            "errno",
+            "libc"
+          ]
+        },
+        {
+          "name": "simd-adler32",
+          "version": "0.3.10",
+          "dependencies": []
+        },
+        {
+          "name": "simd_cesu8",
+          "version": "1.2.0",
+          "dependencies": [
+            "rustc_version",
+            "simdutf8"
+          ]
+        },
+        {
+          "name": "simdutf8",
+          "version": "0.1.5",
+          "dependencies": []
+        },
+        {
+          "name": "siphasher",
+          "version": "1.0.4",
+          "dependencies": []
+        },
+        {
+          "name": "skrifa",
+          "version": "0.44.0",
+          "dependencies": [
+            "bytemuck",
+            "read-fonts"
+          ]
+        },
+        {
+          "name": "slab",
+          "version": "0.4.12",
+          "dependencies": []
+        },
+        {
+          "name": "slotmap",
+          "version": "1.1.1",
+          "dependencies": [
+            "version_check"
+          ]
+        },
+        {
+          "name": "smallvec",
+          "version": "1.16.4",
+          "dependencies": [
+            "serde"
+          ]
+        },
+        {
+          "name": "smithay-client-toolkit",
+          "version": "0.19.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "calloop 0.13.0",
+            "calloop-wayland-source 0.3.0",
+            "cursor-icon",
+            "libc",
+            "log",
+            "memmap2",
+            "rustix 0.38.44",
+            "thiserror 1.0.69",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-csd-frame",
+            "wayland-cursor",
+            "wayland-protocols",
+            "wayland-protocols-wlr",
+            "wayland-scanner",
+            "xkeysym"
+          ]
+        },
+        {
+          "name": "smithay-client-toolkit",
+          "version": "0.20.0",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "calloop 0.14.5",
+            "calloop-wayland-source 0.4.2",
+            "cursor-icon",
+            "libc",
+            "log",
+            "memmap2",
+            "rustix 1.1.6",
+            "thiserror 2.0.21",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-csd-frame",
+            "wayland-cursor",
+            "wayland-protocols",
+            "wayland-protocols-experimental",
+            "wayland-protocols-misc",
+            "wayland-protocols-wlr",
+            "wayland-scanner",
+            "xkeysym"
+          ]
+        },
+        {
+          "name": "smithay-clipboard",
+          "version": "0.7.3",
+          "dependencies": [
+            "libc",
+            "smithay-client-toolkit 0.20.0",
+            "wayland-backend"
+          ]
+        },
+        {
+          "name": "smol_str",
+          "version": "0.2.2",
+          "dependencies": [
+            "serde"
+          ]
+        },
+        {
+          "name": "static_assertions",
+          "version": "1.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "syn",
+          "version": "2.0.119",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "syn",
+          "version": "3.0.9",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "sysinfo",
+          "version": "0.39.6",
+          "dependencies": [
+            "libc",
+            "memchr",
+            "ntapi",
+            "objc2-core-foundation",
+            "objc2-io-kit",
+            "windows"
+          ]
+        },
+        {
+          "name": "tempfile",
+          "version": "3.27.0",
+          "dependencies": [
+            "fastrand",
+            "getrandom 0.4.3",
+            "once_cell",
+            "rustix 1.1.6",
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "thiserror",
+          "version": "1.0.69",
+          "dependencies": [
+            "thiserror-impl 1.0.69"
+          ]
+        },
+        {
+          "name": "thiserror",
+          "version": "2.0.21",
+          "dependencies": [
+            "thiserror-impl 2.0.21"
+          ]
+        },
+        {
+          "name": "thiserror-impl",
+          "version": "1.0.69",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "thiserror-impl",
+          "version": "2.0.21",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9"
+          ]
+        },
+        {
+          "name": "thread_local",
+          "version": "1.1.10",
+          "dependencies": [
+            "cfg-if"
+          ]
+        },
+        {
+          "name": "tiff",
+          "version": "0.11.3",
+          "dependencies": [
+            "fax",
+            "flate2",
+            "half",
+            "quick-error",
+            "weezl",
+            "zune-jpeg"
+          ]
+        },
+        {
+          "name": "tiny-poe2smoother",
+          "version": "0.9.0",
+          "dependencies": [
+            "aho-corasick",
+            "anyhow",
+            "byteorder",
+            "cc",
+            "dirs",
+            "eframe",
+            "egui_kittest",
+            "memmap2",
+            "rayon",
+            "regex",
+            "rfd",
+            "serde",
+            "sysinfo",
+            "tempfile",
+            "tracing",
+            "tracing-subscriber",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "tokio",
+          "version": "1.54.1",
+          "dependencies": [
+            "pin-project-lite"
+          ]
+        },
+        {
+          "name": "toml",
+          "version": "1.2.3+spec-1.1.0",
+          "dependencies": [
+            "serde_core",
+            "serde_spanned",
+            "toml_datetime",
+            "toml_parser",
+            "winnow"
+          ]
+        },
+        {
+          "name": "toml_datetime",
+          "version": "1.1.3+spec-1.1.0",
+          "dependencies": [
+            "serde_core"
+          ]
+        },
+        {
+          "name": "toml_edit",
+          "version": "0.25.17+spec-1.1.0",
+          "dependencies": [
+            "indexmap",
+            "toml_datetime",
+            "toml_parser",
+            "winnow"
+          ]
+        },
+        {
+          "name": "toml_parser",
+          "version": "1.1.7+spec-1.1.0",
+          "dependencies": [
+            "winnow"
+          ]
+        },
+        {
+          "name": "tracing",
+          "version": "0.1.44",
+          "dependencies": [
+            "log",
+            "pin-project-lite",
+            "tracing-attributes",
+            "tracing-core"
+          ]
+        },
+        {
+          "name": "tracing-attributes",
+          "version": "0.1.31",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "tracing-core",
+          "version": "0.1.36",
+          "dependencies": [
+            "once_cell"
+          ]
+        },
+        {
+          "name": "tracing-subscriber",
+          "version": "0.3.23",
+          "dependencies": [
+            "sharded-slab",
+            "thread_local",
+            "tracing-core"
+          ]
+        },
+        {
+          "name": "tree_magic_mini",
+          "version": "3.2.2",
+          "dependencies": [
+            "memchr",
+            "nom",
+            "petgraph"
+          ]
+        },
+        {
+          "name": "type-map",
+          "version": "0.5.1",
+          "dependencies": [
+            "rustc-hash 2.1.3"
+          ]
+        },
+        {
+          "name": "typeid",
+          "version": "1.0.3",
+          "dependencies": []
+        },
+        {
+          "name": "uds_windows",
+          "version": "1.2.1",
+          "dependencies": [
+            "memoffset",
+            "tempfile",
+            "windows-sys 0.61.2"
+          ]
+        },
+        {
+          "name": "unicode-general-category",
+          "version": "1.1.0",
+          "dependencies": []
+        },
+        {
+          "name": "unicode-ident",
+          "version": "1.0.27",
+          "dependencies": []
+        },
+        {
+          "name": "unicode-properties",
+          "version": "0.1.4",
+          "dependencies": []
+        },
+        {
+          "name": "unicode-segmentation",
+          "version": "1.13.3",
+          "dependencies": []
+        },
+        {
+          "name": "unicode-width",
+          "version": "0.2.2",
+          "dependencies": []
+        },
+        {
+          "name": "uuid",
+          "version": "1.29.0",
+          "dependencies": [
+            "js-sys",
+            "serde_core",
+            "wasm-bindgen"
+          ]
+        },
+        {
+          "name": "vello_common",
+          "version": "0.2.0",
+          "dependencies": [
+            "bytemuck",
+            "fearless_simd",
+            "guillotiere",
+            "log",
+            "peniko",
+            "smallvec",
+            "thiserror 2.0.21"
+          ]
+        },
+        {
+          "name": "vello_cpu",
+          "version": "0.2.0",
+          "dependencies": [
+            "bytemuck",
+            "glifo",
+            "hashbrown 0.17.1",
+            "vello_common"
+          ]
+        },
+        {
+          "name": "version_check",
+          "version": "0.9.5",
+          "dependencies": []
+        },
+        {
+          "name": "walkdir",
+          "version": "2.5.0",
+          "dependencies": [
+            "same-file",
+            "winapi-util"
+          ]
+        },
+        {
+          "name": "wasip2",
+          "version": "1.0.4+wasi-0.2.12",
+          "dependencies": [
+            "wit-bindgen"
+          ]
+        },
+        {
+          "name": "wasm-bindgen",
+          "version": "0.2.129",
+          "dependencies": [
+            "cfg-if",
+            "once_cell",
+            "rustversion",
+            "wasm-bindgen-macro",
+            "wasm-bindgen-shared"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-futures",
+          "version": "0.4.79",
+          "dependencies": [
+            "js-sys",
+            "tokio",
+            "wasm-bindgen"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-macro",
+          "version": "0.2.129",
+          "dependencies": [
+            "quote",
+            "wasm-bindgen-macro-support"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-macro-support",
+          "version": "0.2.129",
+          "dependencies": [
+            "bumpalo",
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9",
+            "wasm-bindgen-shared"
+          ]
+        },
+        {
+          "name": "wasm-bindgen-shared",
+          "version": "0.2.129",
+          "dependencies": [
+            "unicode-ident"
+          ]
+        },
+        {
+          "name": "wayland-backend",
+          "version": "0.3.17",
+          "dependencies": [
+            "cc",
+            "downcast-rs",
+            "rustix 1.1.6",
+            "scoped-tls",
+            "smallvec",
+            "wayland-sys"
+          ]
+        },
+        {
+          "name": "wayland-client",
+          "version": "0.31.15",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "rustix 1.1.6",
+            "wayland-backend",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-csd-frame",
+          "version": "0.3.0",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "cursor-icon",
+            "wayland-backend"
+          ]
+        },
+        {
+          "name": "wayland-cursor",
+          "version": "0.31.14",
+          "dependencies": [
+            "rustix 1.1.6",
+            "wayland-client",
+            "xcursor"
+          ]
+        },
+        {
+          "name": "wayland-protocols",
+          "version": "0.32.13",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-protocols-experimental",
+          "version": "20250721.0.1",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-protocols-misc",
+          "version": "0.3.12",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-protocols-plasma",
+          "version": "0.3.12",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-protocols-wlr",
+          "version": "0.3.12",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-scanner"
+          ]
+        },
+        {
+          "name": "wayland-scanner",
+          "version": "0.31.11",
+          "dependencies": [
+            "proc-macro2",
+            "quick-xml",
+            "quote"
+          ]
+        },
+        {
+          "name": "wayland-sys",
+          "version": "0.31.11",
+          "dependencies": [
+            "dlib",
+            "log",
+            "once_cell",
+            "pkg-config"
+          ]
+        },
+        {
+          "name": "web-sys",
+          "version": "0.3.106",
+          "dependencies": [
+            "js-sys",
+            "wasm-bindgen"
+          ]
+        },
+        {
+          "name": "web-time",
+          "version": "1.1.0",
+          "dependencies": [
+            "js-sys",
+            "wasm-bindgen"
+          ]
+        },
+        {
+          "name": "weezl",
+          "version": "0.1.12",
+          "dependencies": []
+        },
+        {
+          "name": "wgpu",
+          "version": "30.0.1",
+          "dependencies": [
+            "arrayvec",
+            "bitflags 2.13.2",
+            "bytemuck",
+            "cfg-if",
+            "cfg_aliases",
+            "document-features",
+            "hashbrown 0.17.1",
+            "js-sys",
+            "log",
+            "portable-atomic",
+            "profiling",
+            "raw-window-handle",
+            "smallvec",
+            "static_assertions",
+            "wasm-bindgen",
+            "wasm-bindgen-futures",
+            "web-sys",
+            "wgpu-core",
+            "wgpu-hal",
+            "wgpu-types"
+          ]
+        },
+        {
+          "name": "wgpu-core",
+          "version": "30.0.1",
+          "dependencies": [
+            "arrayvec",
+            "bit-set",
+            "bit-vec",
+            "bitflags 2.13.2",
+            "bytemuck",
+            "cfg_aliases",
+            "document-features",
+            "hashbrown 0.17.1",
+            "indexmap",
+            "log",
+            "naga",
+            "naga-types",
+            "once_cell",
+            "parking_lot",
+            "portable-atomic",
+            "profiling",
+            "raw-window-handle",
+            "rustc-hash 1.1.0",
+            "smallvec",
+            "thiserror 2.0.21",
+            "wgpu-core-deps-windows-linux-android",
+            "wgpu-hal",
+            "wgpu-naga-bridge",
+            "wgpu-types"
+          ]
+        },
+        {
+          "name": "wgpu-core-deps-windows-linux-android",
+          "version": "30.0.1",
+          "dependencies": [
+            "wgpu-hal"
+          ]
+        },
+        {
+          "name": "wgpu-hal",
+          "version": "30.0.1",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "cfg-if",
+            "cfg_aliases",
+            "hashbrown 0.17.1",
+            "libloading",
+            "log",
+            "naga",
+            "naga-types",
+            "portable-atomic",
+            "portable-atomic-util",
+            "raw-window-handle",
+            "renderdoc-sys",
+            "static_assertions",
+            "thiserror 2.0.21",
+            "wgpu-naga-bridge",
+            "wgpu-types"
+          ]
+        },
+        {
+          "name": "wgpu-naga-bridge",
+          "version": "30.0.1",
+          "dependencies": [
+            "naga",
+            "wgpu-types"
+          ]
+        },
+        {
+          "name": "wgpu-types",
+          "version": "30.0.1",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "bytemuck",
+            "js-sys",
+            "log",
+            "naga-types",
+            "raw-window-handle",
+            "static_assertions",
+            "web-sys"
+          ]
+        },
+        {
+          "name": "winapi",
+          "version": "0.3.9",
+          "dependencies": [
+            "winapi-i686-pc-windows-gnu",
+            "winapi-x86_64-pc-windows-gnu"
+          ]
+        },
+        {
+          "name": "winapi-i686-pc-windows-gnu",
+          "version": "0.4.0",
+          "dependencies": []
+        },
+        {
+          "name": "winapi-util",
+          "version": "0.1.11",
+          "dependencies": [
+            "windows-sys 0.52.0"
+          ]
+        },
+        {
+          "name": "winapi-x86_64-pc-windows-gnu",
+          "version": "0.4.0",
+          "dependencies": []
+        },
+        {
+          "name": "windows",
+          "version": "0.62.2",
+          "dependencies": [
+            "windows-collections",
+            "windows-core",
+            "windows-future",
+            "windows-numerics"
+          ]
+        },
+        {
+          "name": "windows-collections",
+          "version": "0.3.2",
+          "dependencies": [
+            "windows-core"
+          ]
+        },
+        {
+          "name": "windows-core",
+          "version": "0.62.2",
+          "dependencies": [
+            "windows-implement",
+            "windows-interface",
+            "windows-link",
+            "windows-result",
+            "windows-strings"
+          ]
+        },
+        {
+          "name": "windows-future",
+          "version": "0.3.2",
+          "dependencies": [
+            "windows-core",
+            "windows-link",
+            "windows-threading"
+          ]
+        },
+        {
+          "name": "windows-implement",
+          "version": "0.60.2",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "windows-interface",
+          "version": "0.59.3",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "windows-link",
+          "version": "0.2.1",
+          "dependencies": []
+        },
+        {
+          "name": "windows-numerics",
+          "version": "0.3.1",
+          "dependencies": [
+            "windows-core",
+            "windows-link"
+          ]
+        },
+        {
+          "name": "windows-result",
+          "version": "0.4.1",
+          "dependencies": [
+            "windows-link"
+          ]
+        },
+        {
+          "name": "windows-strings",
+          "version": "0.5.1",
+          "dependencies": [
+            "windows-link"
+          ]
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.52.0",
+          "dependencies": [
+            "windows-targets"
+          ]
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.59.0",
+          "dependencies": [
+            "windows-targets"
+          ]
+        },
+        {
+          "name": "windows-sys",
+          "version": "0.61.2",
+          "dependencies": [
+            "windows-link"
+          ]
+        },
+        {
+          "name": "windows-targets",
+          "version": "0.52.6",
+          "dependencies": [
+            "windows_aarch64_gnullvm",
+            "windows_aarch64_msvc",
+            "windows_i686_gnu",
+            "windows_i686_gnullvm",
+            "windows_i686_msvc",
+            "windows_x86_64_gnu",
+            "windows_x86_64_gnullvm",
+            "windows_x86_64_msvc"
+          ]
+        },
+        {
+          "name": "windows-threading",
+          "version": "0.2.1",
+          "dependencies": [
+            "windows-link"
+          ]
+        },
+        {
+          "name": "windows_aarch64_gnullvm",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_aarch64_msvc",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_i686_gnu",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_i686_gnullvm",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_i686_msvc",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_x86_64_gnu",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_x86_64_gnullvm",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "windows_x86_64_msvc",
+          "version": "0.52.6",
+          "dependencies": []
+        },
+        {
+          "name": "winit",
+          "version": "0.30.13",
+          "dependencies": [
+            "ahash",
+            "android-activity",
+            "atomic-waker",
+            "bitflags 2.13.2",
+            "block2 0.5.1",
+            "bytemuck",
+            "calloop 0.13.0",
+            "cfg_aliases",
+            "concurrent-queue",
+            "core-foundation",
+            "core-graphics",
+            "cursor-icon",
+            "dpi",
+            "js-sys",
+            "libc",
+            "memmap2",
+            "ndk",
+            "objc2 0.5.3",
+            "objc2-app-kit 0.2.2",
+            "objc2-foundation 0.2.2",
+            "objc2-ui-kit 0.2.2",
+            "orbclient",
+            "percent-encoding",
+            "pin-project",
+            "raw-window-handle",
+            "redox_syscall 0.4.1",
+            "rustix 0.38.44",
+            "smithay-client-toolkit 0.19.2",
+            "smol_str",
+            "tracing",
+            "unicode-segmentation",
+            "wasm-bindgen",
+            "wasm-bindgen-futures",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-protocols-plasma",
+            "web-sys",
+            "web-time",
+            "windows-sys 0.52.0",
+            "x11-dl",
+            "x11rb",
+            "xkbcommon-dl"
+          ]
+        },
+        {
+          "name": "winnow",
+          "version": "1.0.4",
+          "dependencies": [
+            "memchr"
+          ]
+        },
+        {
+          "name": "wit-bindgen",
+          "version": "0.57.1",
+          "dependencies": []
+        },
+        {
+          "name": "wl-clipboard-rs",
+          "version": "0.9.5",
+          "dependencies": [
+            "libc",
+            "log",
+            "os_pipe",
+            "rustix 1.1.6",
+            "thiserror 2.0.21",
+            "tree_magic_mini",
+            "wayland-backend",
+            "wayland-client",
+            "wayland-protocols",
+            "wayland-protocols-wlr"
+          ]
+        },
+        {
+          "name": "x11-dl",
+          "version": "2.21.0",
+          "dependencies": [
+            "libc",
+            "once_cell",
+            "pkg-config"
+          ]
+        },
+        {
+          "name": "x11rb",
+          "version": "0.13.2",
+          "dependencies": [
+            "as-raw-xcb-connection",
+            "gethostname",
+            "libc",
+            "libloading",
+            "once_cell",
+            "rustix 1.1.6",
+            "x11rb-protocol"
+          ]
+        },
+        {
+          "name": "x11rb-protocol",
+          "version": "0.13.2",
+          "dependencies": []
+        },
+        {
+          "name": "xcursor",
+          "version": "0.3.11",
+          "dependencies": []
+        },
+        {
+          "name": "xkbcommon-dl",
+          "version": "0.4.2",
+          "dependencies": [
+            "bitflags 2.13.2",
+            "dlib",
+            "log",
+            "once_cell",
+            "xkeysym"
+          ]
+        },
+        {
+          "name": "xkeysym",
+          "version": "0.2.1",
+          "dependencies": []
+        },
+        {
+          "name": "xml-rs",
+          "version": "0.8.29",
+          "dependencies": []
+        },
+        {
+          "name": "zbus",
+          "version": "5.19.0",
+          "dependencies": [
+            "async-broadcast",
+            "async-executor",
+            "async-io",
+            "async-lock",
+            "async-process",
+            "async-recursion",
+            "async-task",
+            "async-trait",
+            "blocking",
+            "enumflags2",
+            "event-listener",
+            "futures-core",
+            "futures-lite",
+            "hex",
+            "libc",
+            "ordered-stream",
+            "rustix 1.1.6",
+            "serde",
+            "serde_repr",
+            "tracing",
+            "uds_windows",
+            "uuid",
+            "windows-sys 0.61.2",
+            "winnow",
+            "zbus_macros",
+            "zbus_names",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "zbus-lockstep",
+          "version": "0.5.2",
+          "dependencies": [
+            "zbus_xml",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "zbus-lockstep-macros",
+          "version": "0.5.2",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119",
+            "zbus-lockstep",
+            "zbus_xml",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "zbus_macros",
+          "version": "5.19.0",
+          "dependencies": [
+            "proc-macro-crate",
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9",
+            "zbus_names",
+            "zvariant",
+            "zvariant_utils"
+          ]
+        },
+        {
+          "name": "zbus_names",
+          "version": "4.3.5",
+          "dependencies": [
+            "serde",
+            "winnow",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "zbus_xml",
+          "version": "5.2.1",
+          "dependencies": [
+            "serde",
+            "winnow",
+            "zbus_names",
+            "zvariant"
+          ]
+        },
+        {
+          "name": "zcheapstr",
+          "version": "1.1.0",
+          "dependencies": [
+            "serde"
+          ]
+        },
+        {
+          "name": "zerocopy",
+          "version": "0.8.63",
+          "dependencies": [
+            "zerocopy-derive"
+          ]
+        },
+        {
+          "name": "zerocopy-derive",
+          "version": "0.8.63",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "syn 2.0.119"
+          ]
+        },
+        {
+          "name": "zlib-rs",
+          "version": "0.6.8",
+          "dependencies": []
+        },
+        {
+          "name": "zune-core",
+          "version": "0.5.3",
+          "dependencies": []
+        },
+        {
+          "name": "zune-jpeg",
+          "version": "0.5.15",
+          "dependencies": [
+            "zune-core"
+          ]
+        },
+        {
+          "name": "zvariant",
+          "version": "5.15.1",
+          "dependencies": [
+            "endi",
+            "enumflags2",
+            "serde",
+            "winnow",
+            "zcheapstr",
+            "zvariant_derive",
+            "zvariant_utils"
+          ]
+        },
+        {
+          "name": "zvariant_derive",
+          "version": "5.15.1",
+          "dependencies": [
+            "proc-macro-crate",
+            "proc-macro2",
+            "quote",
+            "syn 3.0.9",
+            "zvariant_utils"
+          ]
+        },
+        {
+          "name": "zvariant_utils",
+          "version": "4.2.0",
+          "dependencies": [
+            "proc-macro2",
+            "quote",
+            "serde",
+            "syn 3.0.9",
+            "winnow"
+          ]
+        }
+      ]
+    }
+  ],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

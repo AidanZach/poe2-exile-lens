@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exile Lens · POE2</title><link rel="stylesheet" href="/companion/style.css"><script type="module" src="/companion/app.js"></script></head>
+<body>
+<header><div><span class="eyebrow">PATH OF EXILE 2 / LOCAL COMPANION</span><h1>Exile Lens <small>Companion</small></h1><a href="/">← Patch panel</a></div><div class="connection"><span class="dot"></span><span id="connection">Connecting…</span></div></header>
+<div id="notice" role="status" hidden></div>
+<div class="summary"><div><span>LAST LOGGED ZONE</span><strong id="zone-name">Unknown</strong></div><div><span>CHARACTER LEVEL</span><strong id="level">Select character</strong></div><div><span>CAMPAIGN CHECKLIST</span><strong id="progress">0 / 273</strong></div><div><span>LOG ACTIVITY</span><strong id="log-age">Waiting</strong></div></div>
+<nav aria-label="Tools"><button data-tab="campaign" class="active">Campaign</button><button data-tab="performance">Performance</button><button data-tab="items">Items & search</button><button data-tab="farming">Farming</button><button data-tab="encounters">Encounters</button><button data-tab="research">Host & research</button></nav>
+<main>
+<section id="campaign" class="panel active">
+  <div class="section-heading"><div><h2>Keep the next objective in view</h2><p>Versioned route guidance and a permanent reward checklist. Completion is confirmed by you.</p></div><button id="follow-zone">Show last logged zone</button></div>
+  <form id="profile-form" class="profile-bar"><label>Save profile<input name="name" id="profile-name" value="default" pattern="[a-zA-Z0-9_-]+" required maxlength="60"></label><label>Character name <span class="muted">(exact, optional)</span><input name="character" id="character-name" maxlength="100" placeholder="Filters level and death events"></label><button>Use profile</button></form>
+  <div class="campaign-grid"><aside><label>Act<select id="act-filter"></select></label><label>Find a zone<input id="zone-filter" type="search" placeholder="Clearfell, Ogham…"></label><label class="inline"><input id="permanent-only" type="checkbox"> Permanent rewards only</label><div id="zone-list"></div></aside><article id="zone-detail" class="card"></article></div>
+  <details><summary>Observed reward messages</summary><p>Messages are not proof that a particular checklist task is complete. Party members may also appear in the log.</p><div id="reward-events"></div></details>
+</section>
+<section id="performance" class="panel">
+  <div class="section-heading"><div><h2>Inspect first. Measure the change.</h2><p>Current graphics settings and suggested experiments. Preview only; game settings stay under your control.</p></div></div>
+  <div id="config-summary" class="card"></div><div id="config-proposals" class="cards"></div>
+  <details><summary>Current graphics settings</summary><div id="config-settings"></div></details>
+  <form id="benchmark-form" class="card"><h3>Analyze a frame-time capture</h3><p>Import a CSV with <code>MsBetweenPresents</code>, <code>FrameTime</code>, or <code>frame_time_ms</code>. Values must be milliseconds.</p><label>CSV file<input type="file" id="benchmark-file" accept=".csv" required></label><button>Calculate FPS & frame times</button><pre id="benchmark-result">No benchmark imported.</pre></form>
+</section>
+<section id="items" class="panel">
+  <div class="section-heading"><div><h2>A quick read on your loot</h2><p>Copy an English item from the game, then paste it here. Prices stay unknown without market data.</p></div></div>
+  <div class="columns"><form id="item-form" class="card"><label>Copied item<textarea id="item-text" rows="13" placeholder="Rarity: Rare&#10;Item name&#10;Base type&#10;--------&#10;Item Level: …" required></textarea></label><button>Inspect item</button></form><div class="card"><h3>Item details</h3><pre id="item-result">Paste an item to inspect its base, level and notable modifiers.</pre></div></div>
+  <form id="regex-form" class="card"><h3>Vendor search helper</h3><p>Build an OR search from literal terms. Check the generated expression against the game's search limits.</p><label>Terms, separated by commas<input id="regex-terms" placeholder="movement speed, maximum life, resistance" required></label><button>Build search</button><pre id="regex-result">No expression yet.</pre></form>
+</section>
+<section id="farming" class="panel">
+  <div class="section-heading"><div><h2>Track the return on each run</h2><p>Enter your costs and realized revenue in the same currency. Different currencies are reported separately.</p></div></div>
+  <form id="run-form" class="card form-grid"><label>Map / zone<input name="zone" required></label><label>Minutes<input name="minutes" type="number" min="0.01" step="any" required></label><label>Cost<input name="cost" type="number" min="0" step="any" value="0" required></label><label>Revenue<input name="revenue" type="number" min="0" step="any" required></label><label>Currency<input name="currency" value="exalted" required></label><button>Save run</button></form>
+  <div id="farm-totals" class="cards"></div><div class="card" id="run-list"></div>
+</section>
+<section id="encounters" class="panel">
+  <div class="section-heading"><div><h2>Record what you can see</h2><p>Keep an encounter journal from visible gameplay. Automatic image recognition is a planned module.</p></div></div>
+  <form id="encounter-form" class="card form-grid"><label>Zone<input name="zone" required></label><label>Observed mechanic<select name="kind"><option>Breach</option><option>Ritual</option><option>Expedition</option><option>Delirium</option><option>Boss</option><option>Checkpoint</option><option>Exit</option><option>Strongbox</option></select></label><label>Notes<input name="notes" maxlength="1000" placeholder="A landmark you can see"></label><button>Record observation</button></form>
+  <div id="encounter-list" class="card"></div>
+</section>
+<section id="research" class="panel">
+  <div class="section-heading"><div><h2>Know the source and the limits</h2><p>Local discovery and pinned repository references. Source availability does not establish game-build compatibility.</p></div></div>
+  <div class="columns"><div id="host-info" class="card"></div><div class="card"><h3>Implementation status</h3><ul><li>Rust log and item parsing</li><li>SQLite progress and farming ledger</li><li>Incremental log ingestion with restart recovery</li><li>Graphics settings inspection</li><li>Frame-time CSV analysis</li></ul><h3>Next milestones</h3><ul><li>Validate against the completed game installation</li><li>Visible icon recognition with labeled screenshots</li><li>Reviewed configuration apply / restore</li><li>Read-only bundle decoding</li><li>Tauri desktop packaging</li></ul><p class="muted">No archive patching, hidden-state extraction, or live market connection is implemented.</p></div></div>
+  <div id="repository-list" class="card"></div>
+</section>
+</main><footer><span>Offline by default · Game files read-only · Progress saved on this computer</span><span id="dataset"></span></footer>
+</body></html>

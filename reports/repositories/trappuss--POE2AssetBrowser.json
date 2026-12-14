@@ -1,0 +1,8 @@
+{
+  "repository": "trappuss/POE2AssetBrowser",
+  "commit": "28622b9a65eaf5ea48f0afd37031f7e75fe42aab",
+  "manifest_review_only": true,
+  "manifests": [],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

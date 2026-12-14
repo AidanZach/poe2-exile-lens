@@ -1,0 +1,364 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-13T18:46:13.334Z",
+  "repositories": [
+    {
+      "repository": "kengzzzz/tiny-poe2smoother",
+      "url": "https://github.com/kengzzzz/tiny-poe2smoother",
+      "checked_at": "2026-12-13T18:31:25.0548871Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": "MIT",
+      "size_kb": 4619,
+      "archived": false,
+      "commit": "1115d94d4e246ec6ad78bf6457ed572c8062ad9b",
+      "license_files": [
+        "LICENSE"
+      ],
+      "dependency_manifests": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "source_file_count": 63,
+      "architecture": "Rust eframe desktop and CLI; bundle/GGPK storage; vendored C++ codec",
+      "entry_points": [
+        "src/main.rs",
+        "src/lib.rs",
+        "src/bundle/mod.rs",
+        "src/backup.rs"
+      ],
+      "reuse": "Selected first-party MIT modules only after per-file review. Do not import vendor/ooz: GPL-3.0-or-later decoder and educational-only compressor headers conflict with blanket MIT reuse.",
+      "runtime_status": "Not built; upstream requires Rust 1.99, host has 1.93.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/kengzzzz--tiny-poe2smoother.json"
+    },
+    {
+      "repository": "PanCrucian/PoeSmoother",
+      "url": "https://github.com/PanCrucian/PoeSmoother",
+      "checked_at": "2026-12-13T18:31:28.4051225Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": true,
+      "parent": "Gineticus/PoeRedux",
+      "license": null,
+      "size_kb": 835,
+      "archived": false,
+      "commit": "c5535cf57887842efbc46cf1d08bcdfc839618f1",
+      "license_files": [],
+      "dependency_manifests": [
+        "PoeSmoother/PoeSmoother.csproj"
+      ],
+      "source_file_count": 24,
+      "architecture": "C# .NET 9 WPF; LibGGPK3.LibBundledGGPK3 2.7.4; oo2core.dll",
+      "entry_points": [
+        "PoeSmoother/App.xaml.cs",
+        "PoeSmoother/MainWindow.xaml.cs",
+        "PoeSmoother/PoeSmoother.csproj"
+      ],
+      "reuse": "No project license identified. Reference only. Shares Gineticus/PoeRedux parent with shuzukuto.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/PanCrucian--PoeSmoother.json"
+    },
+    {
+      "repository": "shuzukuto/PoeSmoother",
+      "url": "https://github.com/shuzukuto/PoeSmoother",
+      "checked_at": "2026-12-13T18:31:31.0508346Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": true,
+      "parent": "Gineticus/PoeRedux",
+      "license": null,
+      "size_kb": 690,
+      "archived": false,
+      "commit": "3074585e65702d44937ea9caef264b534ee9db51",
+      "license_files": [],
+      "dependency_manifests": [
+        "PoeSmoother/PoeSmoother.csproj"
+      ],
+      "source_file_count": 24,
+      "architecture": "C# WPF; fork of Gineticus/PoeRedux",
+      "entry_points": [
+        "PoeSmoother/MainWindow.xaml.cs",
+        "PoeSmoother/PoeSmoother.csproj"
+      ],
+      "reuse": "No project license identified. Reference only; not an independent implementation of the other fork.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/shuzukuto--PoeSmoother.json"
+    },
+    {
+      "repository": "trappuss/POE2AssetBrowser",
+      "url": "https://github.com/trappuss/POE2AssetBrowser",
+      "checked_at": "2026-12-13T18:31:33.8142845Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": null,
+      "size_kb": 963,
+      "archived": false,
+      "commit": "28622b9a65eaf5ea48f0afd37031f7e75fe42aab",
+      "license_files": [
+        "third_party/bcdec/LICENSE"
+      ],
+      "dependency_manifests": [],
+      "source_file_count": 139,
+      "architecture": "C++17 Qt6 OpenGL; bundle index, Oodle wrapper, DDS and model decoders",
+      "entry_points": [
+        "CMakeLists.txt",
+        "src/main.cpp",
+        "src/bundle/Oodle.cpp",
+        "docs/FORMATS.md"
+      ],
+      "reuse": "No top-level project license identified. Reference only; third_party README licensing claims need verification against source headers.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/trappuss--POE2AssetBrowser.json"
+    },
+    {
+      "repository": "juddisjudd/ggpk-explorer",
+      "url": "https://github.com/juddisjudd/ggpk-explorer",
+      "checked_at": "2026-12-13T18:31:36.8815632Z",
+      "status": "source-indexed",
+      "default_branch": "master",
+      "fork": false,
+      "parent": null,
+      "license": "GPL-3.0",
+      "size_kb": 8656,
+      "archived": false,
+      "commit": "dab513d1606231ddd96c2bb82f0aaf2a9549c9a3",
+      "license_files": [
+        "LICENSE"
+      ],
+      "dependency_manifests": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "source_file_count": 200,
+      "architecture": "Rust egui; GGPK and Bundles2; graphics/audio decoders and updates",
+      "entry_points": [
+        "src/main.rs",
+        "Cargo.toml"
+      ],
+      "reuse": "GPL-3.0: no code copied into the MIT MVP; evaluate a separately licensed reader adapter later.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/juddisjudd--ggpk-explorer.json"
+    },
+    {
+      "repository": "viktorfaubl/poe2-config-doctor",
+      "url": "https://github.com/viktorfaubl/poe2-config-doctor",
+      "checked_at": "2026-12-13T18:31:40.4405116Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": null,
+      "size_kb": 116,
+      "archived": false,
+      "commit": "ba096ceacdd6a3d98982d878a9b27f091f2e9628",
+      "license_files": [],
+      "dependency_manifests": [
+        "src/Poe2ConfigDoctor/Poe2ConfigDoctor.csproj"
+      ],
+      "source_file_count": 26,
+      "architecture": "C# CLI; INI inspection; log rules; backup and shader-cache maintenance",
+      "entry_points": [
+        "src/Poe2ConfigDoctor/Program.cs",
+        "src/Poe2ConfigDoctor/Config/BackupManager.cs",
+        "src/Poe2ConfigDoctor/Config/Baseline.cs"
+      ],
+      "reuse": "No license identified; reference only. No source copied. Exile Lens independently inspects allowlisted settings present in local INI.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/viktorfaubl--poe2-config-doctor.json"
+    },
+    {
+      "repository": "Lailloken/Exile-UI",
+      "url": "https://github.com/Lailloken/Exile-UI",
+      "checked_at": "2026-12-13T18:31:43.2549757Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": "MIT",
+      "size_kb": 120364,
+      "archived": false,
+      "commit": "9685d0110fa518f7a38b09dee959810c57f9d43a",
+      "license_files": [
+        "LICENSE.md"
+      ],
+      "dependency_manifests": [],
+      "source_file_count": 36,
+      "architecture": "AutoHotkey UI and modules; client-log reader; layout templates and screen context",
+      "entry_points": [
+        "modules/client log.ahk",
+        "README.md"
+      ],
+      "reuse": "MIT code candidate; assets and template provenance require separate review. No code or images copied.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/Lailloken--Exile-UI.json"
+    },
+    {
+      "repository": "maluramichael/poe2overlay",
+      "url": "https://github.com/maluramichael/poe2overlay",
+      "checked_at": "2026-12-13T18:31:48.1665616Z",
+      "status": "source-indexed",
+      "default_branch": "master",
+      "fork": false,
+      "parent": null,
+      "license": "MIT",
+      "size_kb": 180,
+      "archived": false,
+      "commit": "07b241f30f0c0b3b47959030e08c314731f3cc2e",
+      "license_files": [
+        "LICENSE"
+      ],
+      "dependency_manifests": [
+        "Cargo.lock",
+        "Cargo.toml"
+      ],
+      "source_file_count": 9,
+      "architecture": "Rust Tauri 2; Client.txt parsing; local UI; Windows APIs",
+      "entry_points": [
+        "src/log.rs",
+        "src/main.rs",
+        "Cargo.toml",
+        "tauri.conf.json"
+      ],
+      "reuse": "MIT log signatures adapted into src/parser.rs with retained license. Tail implementation replaced with transactional SQLite cursors.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/maluramichael--poe2overlay.json"
+    },
+    {
+      "repository": "P4wnyhof/p4wny-poe2-companion",
+      "url": "https://github.com/P4wnyhof/p4wny-poe2-companion",
+      "checked_at": "2026-12-13T18:31:50.2927829Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": "MIT",
+      "size_kb": 2438,
+      "archived": false,
+      "commit": "0f1a58dc139063d76e5f0ec773222db8846e770d",
+      "license_files": [
+        "LICENSE"
+      ],
+      "dependency_manifests": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "source_file_count": 7,
+      "architecture": "Electron JavaScript; route JSON; price and regex modules",
+      "entry_points": [
+        "main.js",
+        "preload.js",
+        "pricecheck.js",
+        "data/route.json"
+      ],
+      "reuse": "MIT route data reused: 81 zones, 273 tasks. ExileXP upstream notice retained. Wiki pictures and separately sourced levels.json not copied.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/P4wnyhof--p4wny-poe2-companion.json"
+    },
+    {
+      "repository": "kidans/PoE2-Reliquary",
+      "url": "https://github.com/kidans/PoE2-Reliquary",
+      "checked_at": "2026-12-13T18:31:52.8163467Z",
+      "status": "source-indexed",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": "NOASSERTION",
+      "size_kb": 41735,
+      "archived": false,
+      "commit": "23a9ce30e1a209141b7fd7ed31bf092f292023c3",
+      "license_files": [
+        "LICENSE"
+      ],
+      "dependency_manifests": [
+        "package-lock.json",
+        "package.json",
+        "src-tauri/Cargo.lock",
+        "src-tauri/Cargo.toml"
+      ],
+      "source_file_count": 54,
+      "architecture": "Tauri Rust and JavaScript frontend; campaign and run tracking",
+      "entry_points": [
+        "src-tauri/Cargo.toml",
+        "package.json"
+      ],
+      "reuse": "LICENSE contains MIT text plus NON-AI TRAINING ADDITIONAL TERMS. Treat as nonstandard; no code/data reused.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/kidans--PoE2-Reliquary.json"
+    },
+    {
+      "repository": "MoonFlowen/PoE2Smoother",
+      "url": "https://github.com/MoonFlowen/PoE2Smoother",
+      "checked_at": "2026-12-13T18:31:55.7514384Z",
+      "status": "documentation-only",
+      "default_branch": "master",
+      "fork": false,
+      "parent": null,
+      "license": null,
+      "size_kb": 7,
+      "archived": false,
+      "commit": "4f7f85e4e406e3a7fc5710bbf06e45fa0a625cf1",
+      "license_files": [],
+      "dependency_manifests": [],
+      "source_file_count": 0,
+      "architecture": "Release/documentation repository; implementation absent",
+      "entry_points": [
+        "README.md"
+      ],
+      "reuse": "No reusable implementation. Advertised capabilities only; licensing/activation not bypassed.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/MoonFlowen--PoE2Smoother.json"
+    },
+    {
+      "repository": "poelite/POELite-App",
+      "url": "https://github.com/poelite/POELite-App",
+      "checked_at": "2026-12-13T18:31:57.9084564Z",
+      "status": "documentation-only",
+      "default_branch": "main",
+      "fork": false,
+      "parent": null,
+      "license": null,
+      "size_kb": 24,
+      "archived": false,
+      "commit": "48a7a8ea6cc33c3168959a6ff0a21f189a19ace0",
+      "license_files": [],
+      "dependency_manifests": [],
+      "source_file_count": 0,
+      "architecture": "Closed-source release/documentation repository",
+      "entry_points": [
+        "README.md"
+      ],
+      "reuse": "No reusable implementation. Marker claims do not verify hidden encounter discovery.",
+      "audit_level": "targeted_source_and_manifest_review",
+      "application_executed": false,
+      "game_build_compatibility": "unverified",
+      "dependency_report": "reports/repositories/poelite--POELite-App.json"
+    }
+  ]
+}

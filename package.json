@@ -1,0 +1,18 @@
+{
+  "name": "exile-lens",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Local POE2 companion. Rust primitives, SQLite state, no npm dependencies.",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "start": "node app/cli.mjs serve",
+    "build": "cargo build --locked --offline",
+    "test": "cargo build --locked --offline && cargo test --locked --offline && node --test --test-concurrency=1 tests/*.test.mjs",
+    "check": "cargo clippy --locked --offline -- -D warnings",
+    "doctor": "node scripts/doctor.mjs",
+    "package": "node scripts/package-release.mjs"
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "repository": "P4wnyhof/p4wny-poe2-companion",
+  "commit": "0f1a58dc139063d76e5f0ec773222db8846e770d",
+  "manifest_review_only": true,
+  "manifests": [
+    {
+      "file": "package.json",
+      "type": "npm",
+      "dependencies": {},
+      "devDependencies": {
+        "electron": "^45.4.1"
+      },
+      "scripts": {
+        "start": "electron ."
+      }
+    }
+  ],
+  "lockfile_graphs": [
+    {
+      "file": "package-lock.json",
+      "type": "npm-lock",
+      "packages": [
+        {
+          "name": "",
+          "version": "0.1.0",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/@electron-internal/extract-zip",
+          "version": "1.0.8",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/@electron/get",
+          "version": "5.1.0",
+          "dependencies": {
+            "debug": "^4.1.1",
+            "env-paths": "^3.0.0",
+            "graceful-fs": "^4.2.11",
+            "progress": "^2.0.3",
+            "semver": "^7.6.3",
+            "sumchecker": "^3.0.1"
+          }
+        },
+        {
+          "name": "node_modules/@types/node",
+          "version": "24.19.2",
+          "dependencies": {
+            "undici-types": ">=7.24.0 <7.24.7"
+          }
+        },
+        {
+          "name": "node_modules/debug",
+          "version": "4.4.3",
+          "dependencies": {
+            "ms": "^2.1.3"
+          }
+        },
+        {
+          "name": "node_modules/electron",
+          "version": "45.4.1",
+          "dependencies": {
+            "@electron-internal/extract-zip": "^1.0.1",
+            "@electron/get": "^5.0.0",
+            "@types/node": "^24.9.0"
+          }
+        },
+        {
+          "name": "node_modules/env-paths",
+          "version": "3.0.0",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/graceful-fs",
+          "version": "4.2.12",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/ms",
+          "version": "2.1.3",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/progress",
+          "version": "2.0.3",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/semver",
+          "version": "7.8.6",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/sumchecker",
+          "version": "3.0.1",
+          "dependencies": {
+            "debug": "^4.1.0"
+          }
+        },
+        {
+          "name": "node_modules/undici",
+          "version": "7.30.2",
+          "dependencies": {}
+        },
+        {
+          "name": "node_modules/undici-types",
+          "version": "7.24.6",
+          "dependencies": {}
+        }
+      ]
+    }
+  ],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

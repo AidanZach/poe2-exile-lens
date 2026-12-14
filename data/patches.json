@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "source": {
+    "repository": "kengzzzz/tiny-poe2smoother",
+    "url": "https://github.com/kengzzzz/tiny-poe2smoother",
+    "commit": "1115d94d4e246ec6ad78bf6457ed572c8062ad9b",
+    "file": "src/patches/catalog.rs",
+    "license": "MIT; codec dependencies have separate terms"
+  },
+  "patches": [
+    {
+      "id": "camera",
+      "title": "Zoom out farther",
+      "description": "Set default camera distance. Scripted zone overrides remain unchanged.",
+      "group": "Camera & map",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "minimap",
+      "title": "Reveal the minimap",
+      "description": "Reveal unexplored minimap terrain and restyle the map overlay.",
+      "group": "Camera & map",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "map-icons",
+      "title": "Map icons",
+      "description": "Remove fog and opacity suppression from all native map-icon types. Experimental: may show inactive markers; distant encounters still depend on what the game loads.",
+      "group": "Camera & map",
+      "source_support": "installed_shader_rules_inspected",
+      "local_status": "experimental_transform_ready",
+      "live_apply": false
+    },
+    {
+      "id": "breach-icons",
+      "title": "Breach icons",
+      "description": "Use the shared Map icons patch. Per-category visibility filtering is not established.",
+      "group": "Camera & map",
+      "source_support": "unverified",
+      "local_status": "use_shared_map_icons",
+      "live_apply": false
+    },
+    {
+      "id": "checkpoint-icons",
+      "title": "Checkpoint icons",
+      "description": "Use the shared Map icons patch. Per-category visibility filtering is not established.",
+      "group": "Camera & map",
+      "source_support": "unverified",
+      "local_status": "use_shared_map_icons",
+      "live_apply": false
+    },
+    {
+      "id": "minimap-blue-fog",
+      "title": "Light blue unexplored map",
+      "description": "Tint revealed but unexplored terrain light blue; keep explored colors. Requires minimap reveal.",
+      "group": "Camera & map",
+      "source_support": "local_extension_of_inspected_shader",
+      "local_status": "experimental_transform_ready",
+      "live_apply": false
+    },
+    {
+      "id": "atlas-fog",
+      "title": "Remove Atlas fog",
+      "description": "Remove the Atlas fog of war.",
+      "group": "Camera & map",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "atmosphere",
+      "title": "Reduce ambient fog",
+      "description": "Remove selected environment fog layers. Other environment settings remain.",
+      "group": "Environment",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "shadow",
+      "title": "Remove shadows",
+      "description": "Turn off shadow casting.",
+      "group": "Environment",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "light",
+      "title": "Lighting",
+      "description": "Brighten dark areas and turn off selected lighting systems.",
+      "group": "Environment",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "post-process",
+      "title": "Reduce screen filters",
+      "description": "Selectively disable bloom, vignette or depth of field.",
+      "group": "Environment",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "black-screen",
+      "title": "Hide the world",
+      "description": "Stop drawing the world. UI, item labels, health bars, and the minimap stay.",
+      "group": "Environment",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "effects",
+      "title": "Reduce skill and monster effects",
+      "description": "Strip nonessential skill and monster effects.",
+      "group": "Effects",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "particles",
+      "title": "Remove all particles",
+      "description": "Remove every particle effect, including your own skills.",
+      "group": "Effects",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "delirium",
+      "title": "Reduce Delirium haze",
+      "description": "Remove the two audited fog and ash visual blocks; preserve sound and animation scripts.",
+      "group": "Effects",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "mtx-soft",
+      "title": "Reduce cosmetic particles",
+      "description": "Blank cosmetic particle/trail/pack resources under microtransactions; exclude portals.",
+      "group": "Effects",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "disable-sounds",
+      "title": "Mute all effect sounds",
+      "description": "Silence skill, monster, and environment effect sounds. Music and voices stay.",
+      "group": "Sound",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "skill-sounds",
+      "title": "Mute skill sounds",
+      "description": "Silence skill effect sounds only.",
+      "group": "Sound",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "monster-sounds",
+      "title": "Mute monster sounds",
+      "description": "Silence monster sounds only.",
+      "group": "Sound",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "color-mods",
+      "title": "Highlight map modifiers",
+      "description": "Color damage, defence and reward modifier descriptions on waystones and tablets.",
+      "group": "Interface",
+      "source_support": "implementation_present",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "compact-mod-lines",
+      "title": "Shorter mod lines",
+      "description": "Shorten the affix and tier lines on Alt tooltips. English client only.",
+      "group": "Interface",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "monster-hp-bar",
+      "title": "Always show monster health bars",
+      "description": "Always show monster health bars.",
+      "group": "Interface",
+      "source_support": "implementation_present",
+      "local_status": "integration_pending",
+      "live_apply": false
+    },
+    {
+      "id": "weather",
+      "group": "Environment",
+      "live_apply": false,
+      "title": "Reduce rain and clouds",
+      "description": "Zero selected rain and cloud intensity fields.",
+      "local_status": "staging_and_transaction_ready"
+    },
+    {
+      "id": "map-style",
+      "title": "Map contrast",
+      "description": "Adjust wall brightness and floor opacity without moving map geometry.",
+      "group": "Camera & map",
+      "source_support": "installed_resource_schema",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "icon-size",
+      "title": "Map icon size",
+      "description": "Scale known positive icon radii. Unknown visibility flags remain unchanged.",
+      "group": "Camera & map",
+      "source_support": "installed_resource_schema",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    },
+    {
+      "id": "camera-zones",
+      "title": "Keep zoom through area transitions",
+      "description": "Match 15 inspected proximity zoom resources to the camera distance. Preserve cinematic, angle and bone-following cameras.",
+      "group": "Camera & map",
+      "source_support": "installed_assets_inspected",
+      "local_status": "staging_and_transaction_ready",
+      "live_apply": false
+    }
+  ],
+  "unverified": [
+    {
+      "id": "encounter-icons",
+      "title": "Encounter / minimap icons",
+      "reason": "Shown in commercial references; no verified equivalent integrated."
+    },
+    {
+      "id": "fov-angle",
+      "title": "Independent FOV angle",
+      "reason": "Camera source changes zoom distance, not an independently verified FOV angle."
+    }
+  ]
+}

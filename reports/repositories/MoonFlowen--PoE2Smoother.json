@@ -1,0 +1,8 @@
+{
+  "repository": "MoonFlowen/PoE2Smoother",
+  "commit": "4f7f85e4e406e3a7fc5710bbf06e45fa0a625cf1",
+  "manifest_review_only": true,
+  "manifests": [],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

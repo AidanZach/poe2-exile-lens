@@ -1,0 +1,1335 @@
+{
+  "source": "https://github.com/poe-tool-dev/dat-schema/blob/main/dat-schema/poe2/_Core.gql",
+  "blob_sha": "5f41fcacadc2b6a0ae1bb3e79324b1d723fb4817",
+  "license": "MIT, see dat-schema-LICENSE.txt",
+  "schemas": {
+    "WorldAreas": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "name": "Act",
+        "type": "i32"
+      },
+      {
+        "name": "IsTown",
+        "type": "bool"
+      },
+      {
+        "name": "HasWaypoint",
+        "type": "bool"
+      },
+      {
+        "name": "Connections",
+        "type": "[WorldAreas]"
+      },
+      {
+        "name": "AreaLevel",
+        "type": "i32"
+      },
+      {
+        "name": "HASH16",
+        "type": "u16"
+      },
+      {
+        "name": "LoadingScreens",
+        "type": "[string]"
+      },
+      {
+        "name": "FlagOnEntered",
+        "type": "[QuestFlags]"
+      },
+      {
+        "name": "RequiredFlags",
+        "type": "[QuestFlags]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "Topologies",
+        "type": "[Topologies]"
+      },
+      {
+        "name": "ParentTown",
+        "type": "WorldAreas"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "_",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "Bosses_MonsterVarietiesKeys",
+        "type": "[MonsterVarieties]"
+      },
+      {
+        "name": "Monsters_MonsterVarietiesKeys",
+        "type": "[MonsterVarieties]"
+      },
+      {
+        "name": "SpawnWeight_TagsKeys",
+        "type": "[Tags]"
+      },
+      {
+        "name": "SpawnWeight_Values",
+        "type": "[i32]"
+      },
+      {
+        "name": "IsMapArea",
+        "type": "bool"
+      },
+      {
+        "name": "FullClear_AchievementItemsKeys",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "PVPType",
+        "type": "PVPTypes"
+      },
+      {
+        "name": "AchievementItemsKey",
+        "type": "AchievementItems"
+      },
+      {
+        "name": "AreaMods",
+        "type": "[Mods]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "MaxLevel",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "IsHideout",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      },
+      {
+        "name": "Tags",
+        "type": "[Tags]"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "IsUniqueMapArea",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "Environment",
+        "type": "Environments"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "TerrainPlugins",
+        "type": "TerrainPlugins"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "LeagueChances",
+        "type": "WorldAreaLeagueChances"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "Ruleset",
+        "type": "Rulesets"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[WorldAreas]"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "QuestFlags",
+        "type": "[QuestFlags]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "Description",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "[rid]"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      }
+    ],
+    "BaseItemTypes": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "ItemClass",
+        "type": "ItemClasses"
+      },
+      {
+        "name": "Width",
+        "type": "i32"
+      },
+      {
+        "name": "Height",
+        "type": "i32"
+      },
+      {
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "name": "InheritsFrom",
+        "type": "string"
+      },
+      {
+        "name": "DropLevel",
+        "type": "i32"
+      },
+      {
+        "name": "FlavourText",
+        "type": "FlavourText"
+      },
+      {
+        "name": "Implicit_Mods",
+        "type": "[Mods]"
+      },
+      {
+        "name": "SizeOnGround",
+        "type": "i32"
+      },
+      {
+        "name": "SoundEffect",
+        "type": "SoundEffects"
+      },
+      {
+        "name": "Tags",
+        "type": "[Tags]"
+      },
+      {
+        "name": "ModDomain",
+        "type": "ModDomains"
+      },
+      {
+        "name": "ItemVisualIdentity",
+        "type": "ItemVisualIdentity"
+      },
+      {
+        "name": "HASH32",
+        "type": "u32"
+      },
+      {
+        "name": "VendorRecipe_AchievementItems",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "Inflection",
+        "type": "string"
+      },
+      {
+        "name": "Equip_AchievementItem",
+        "type": "AchievementItems"
+      },
+      {
+        "name": "IsCorrupted",
+        "type": "bool"
+      },
+      {
+        "name": "Identify_AchievementItems",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "IdentifyMagic_AchievementItems",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "FragmentBaseItemType",
+        "type": "BaseItemTypes"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "UncutGemSoundEffect",
+        "type": "SoundEffects"
+      },
+      {
+        "name": "ItemStance",
+        "type": "ItemStances"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "Unmodifiable",
+        "type": "bool"
+      },
+      {
+        "name": "Achievement",
+        "type": "[AchievementItems]"
+      },
+      {
+        "name": "ShopTag",
+        "type": "ShopTag"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      }
+    ],
+    "Quest": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "Act",
+        "type": "i32"
+      },
+      {
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "name": "Icon_DDSFile",
+        "type": "string"
+      },
+      {
+        "name": "QuestId",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "Type",
+        "type": "QuestType"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "TrackerGroup",
+        "type": "QuestTrackerGroup"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "NormalReward",
+        "type": "[QuestRewardType]"
+      },
+      {
+        "name": "WorldAreas",
+        "type": "[WorldAreas]"
+      }
+    ],
+    "QuestItems": [
+      {
+        "name": "BaseItemType",
+        "type": "BaseItemTypes"
+      },
+      {
+        "name": "TriggeredQuestFlag",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "QuestComplete",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "HelpText",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "Description",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "Script",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "NPCs",
+        "type": "[NPCs]"
+      },
+      {
+        "name": "QuestFlagUsed",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "BuffVisual",
+        "type": "BuffVisuals"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      }
+    ],
+    "QuestRewards": [
+      {
+        "name": "RewardOffer",
+        "type": "QuestRewardOffers"
+      },
+      {
+        "name": "RewardOrder",
+        "type": "i32"
+      },
+      {
+        "name": "Characters",
+        "type": "[Characters]"
+      },
+      {
+        "name": "Reward",
+        "type": "BaseItemTypes"
+      },
+      {
+        "name": "RewardLevel",
+        "type": "i32"
+      },
+      {
+        "name": "RewardRarity",
+        "type": "Rarity"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "[Mods]"
+      },
+      {
+        "name": "RewardStack",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[_]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      }
+    ],
+    "QuestRewardOffers": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "QuestKey",
+        "type": "Quest"
+      },
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "RewardWindowTake",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "RewardWindowTitle",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      }
+    ],
+    "QuestRewardType": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "Icon_DDSFile",
+        "type": "string"
+      },
+      {
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "name": "Description",
+        "type": "string"
+      },
+      {
+        "name": "Reward",
+        "type": "BaseItemTypes"
+      },
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      }
+    ],
+    "QuestStates": [
+      {
+        "name": "Quest",
+        "type": "Quest"
+      },
+      {
+        "name": "Order",
+        "type": "i32"
+      },
+      {
+        "name": "FlagsPresent",
+        "type": "[QuestFlags]"
+      },
+      {
+        "name": "FlagsMissing",
+        "type": "[QuestFlags]"
+      },
+      {
+        "name": "Text",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "Message",
+        "type": "string"
+      },
+      {
+        "name": "MapPinsKeys",
+        "type": "[MapPins]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "MapPinsText",
+        "type": "string"
+      },
+      {
+        "name": "MapPinsKey",
+        "type": "MapPins"
+      },
+      {
+        "name": "WorldArea",
+        "type": "[WorldAreas]"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "_",
+        "type": "[i32]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "SoundEffect",
+        "type": "SoundEffects"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      },
+      {
+        "name": "QuestItem",
+        "type": "[BaseItemTypes]"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "EndgameMapAtlas"
+      }
+    ],
+    "QuestStaticRewards": [
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "RewardStats",
+        "type": "[Stats]"
+      },
+      {
+        "name": "RewardStatsValues",
+        "type": "[i32]"
+      },
+      {
+        "name": "QuestKey",
+        "type": "Quest"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "Message",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "CompletionNotification",
+        "type": "CompletionNotifications"
+      }
+    ],
+    "ClientStrings": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "Text",
+        "type": "string"
+      },
+      {
+        "name": "XBoxText",
+        "type": "string"
+      },
+      {
+        "name": "XBoxText2",
+        "type": "string"
+      },
+      {
+        "name": "HASH32",
+        "type": "u32"
+      },
+      {
+        "name": "PlaystationText",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      }
+    ],
+    "PassiveSkills": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "Icon_DDSFile",
+        "type": "string"
+      },
+      {
+        "name": "Stats",
+        "type": "[Stats]"
+      },
+      {
+        "name": "Stat1Value",
+        "type": "i32"
+      },
+      {
+        "name": "Stat2Value",
+        "type": "i32"
+      },
+      {
+        "name": "Stat3Value",
+        "type": "i32"
+      },
+      {
+        "name": "Stat4Value",
+        "type": "i32"
+      },
+      {
+        "name": "PassiveSkillGraphId",
+        "type": "u16"
+      },
+      {
+        "name": "Name",
+        "type": "string"
+      },
+      {
+        "name": "Characters",
+        "type": "[Characters]"
+      },
+      {
+        "name": "IsKeystone",
+        "type": "bool"
+      },
+      {
+        "name": "IsNotable",
+        "type": "bool"
+      },
+      {
+        "name": "FlavourText",
+        "type": "string"
+      },
+      {
+        "name": "IsJustIcon",
+        "type": "bool"
+      },
+      {
+        "name": "AchievementItem",
+        "type": "AchievementItems"
+      },
+      {
+        "name": "IsJewelSocket",
+        "type": "bool"
+      },
+      {
+        "name": "Ascendancy",
+        "type": "Ascendancy"
+      },
+      {
+        "name": "IsAscendancyStartingNode",
+        "type": "bool"
+      },
+      {
+        "name": "SkillPointsGranted",
+        "type": "i32"
+      },
+      {
+        "name": "IsMultipleChoice",
+        "type": "bool"
+      },
+      {
+        "name": "IsMultipleChoiceOption",
+        "type": "bool"
+      },
+      {
+        "name": "Stat5Value",
+        "type": "i32"
+      },
+      {
+        "name": "PassiveSkillBuffs",
+        "type": "[BuffTemplates]"
+      },
+      {
+        "name": "IsAnointmentOnly",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "IsExpansion",
+        "type": "bool"
+      },
+      {
+        "name": "IsProxyPassive",
+        "type": "bool"
+      },
+      {
+        "name": "SkillType",
+        "type": "PassiveSkillTypes"
+      },
+      {
+        "name": "MasteryGroup",
+        "type": "PassiveSkillMasteryGroups"
+      },
+      {
+        "name": "Group",
+        "type": "AtlasPassiveSkillTreeGroupType"
+      },
+      {
+        "name": "SoundEffect",
+        "type": "SoundEffects"
+      },
+      {
+        "name": "AtlasNodeGroup",
+        "type": "string"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "[rid]"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "[rid]"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "AudioEvent",
+        "type": "CharacterAudioEvents"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "IsAttribute",
+        "type": "bool"
+      },
+      {
+        "name": "AtlasSubTree",
+        "type": "AtlasPassiveSkillSubTrees"
+      },
+      {
+        "name": "IsRootOfAtlasTree",
+        "type": "bool"
+      },
+      {
+        "name": "GrantedSkill",
+        "type": "SkillGems"
+      },
+      {
+        "name": "WeaponPointsGranted",
+        "type": "i32"
+      },
+      {
+        "name": "IsFree",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "UnlockedBy",
+        "type": "[PassiveSkills]"
+      },
+      {
+        "name": "VisibleForAscendancy",
+        "type": "Ascendancy"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "NodeFrameArt",
+        "type": "PassiveSkillTreeNodeFrameArt"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "BrequelTree",
+        "type": "BrequelPassiveSubTrees"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "Stat6Value",
+        "type": "i32"
+      },
+      {
+        "name": "Stat7Value",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "VariantType",
+        "type": "PassiveSkillVariantTypes"
+      },
+      {
+        "name": "_",
+        "type": "i32"
+      },
+      {
+        "name": "QuestFlag",
+        "type": "QuestFlags"
+      },
+      {
+        "name": "Requirement",
+        "type": "ClientStrings"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "rid"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "bool"
+      },
+      {
+        "name": "_",
+        "type": "string"
+      }
+    ],
+    "Stats": [
+      {
+        "name": "Id",
+        "type": "string"
+      },
+      {
+        "name": "IsPublic",
+        "type": "bool"
+      },
+      {
+        "name": "IsLocal",
+        "type": "bool"
+      },
+      {
+        "name": "IsWeaponLocal",
+        "type": "bool"
+      },
+      {
+        "name": "Semantic",
+        "type": "StatSemantics"
+      },
+      {
+        "name": "IsParty",
+        "type": "bool"
+      },
+      {
+        "name": "IsVirtual",
+        "type": "bool"
+      },
+      {
+        "name": "MainHandAlias_Stat",
+        "type": "Stats"
+      },
+      {
+        "name": "OffHandAlias_Stat",
+        "type": "Stats"
+      },
+      {
+        "name": "IsProxied",
+        "type": "bool"
+      },
+      {
+        "name": "HASH32",
+        "type": "u32"
+      },
+      {
+        "name": "BelongsActiveSkills",
+        "type": "[ActiveSkills]"
+      },
+      {
+        "name": "Category",
+        "type": "PassiveSkillStatCategories"
+      },
+      {
+        "name": "CannotGrantToMinion",
+        "type": "bool"
+      },
+      {
+        "name": "IsApplyDamageFunctionStat",
+        "type": "bool"
+      },
+      {
+        "name": "IsScalable",
+        "type": "bool"
+      },
+      {
+        "name": "ContextFlags",
+        "type": "[VirtualStatContextFlags]"
+      },
+      {
+        "name": "DotFlag",
+        "type": "[VirtualStatContextFlags]"
+      },
+      {
+        "name": "WeaponHandCheck",
+        "type": "bool"
+      }
+    ]
+  }
+}

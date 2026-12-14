@@ -1,0 +1,8 @@
+{
+  "repository": "poelite/POELite-App",
+  "commit": "48a7a8ea6cc33c3168959a6ff0a21f189a19ace0",
+  "manifest_review_only": true,
+  "manifests": [],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

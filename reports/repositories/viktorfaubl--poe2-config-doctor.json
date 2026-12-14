@@ -1,0 +1,14 @@
+{
+  "repository": "viktorfaubl/poe2-config-doctor",
+  "commit": "ba096ceacdd6a3d98982d878a9b27f091f2e9628",
+  "manifest_review_only": true,
+  "manifests": [
+    {
+      "file": "src/Poe2ConfigDoctor/Poe2ConfigDoctor.csproj",
+      "type": "nuget-direct",
+      "packages": []
+    }
+  ],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

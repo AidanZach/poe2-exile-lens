@@ -1,0 +1,33 @@
+THIRD-PARTY NOTICES
+
+data/route.json and the act presets in data/vendor.json are adapted from ExileXP (https://github.com/andreins/ExileXP):
+
+MIT License
+
+Copyright (c) 2026 andreins
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Reward and area pictures in data/wiki/ are from the Path of Exile 2 Wiki (https://www.poe2wiki.net),
+licensed under Creative Commons Attribution-NonCommercial 3.0 Unported (https://creativecommons.org/licenses/by-nc/3.0/).
+They were resized to 640 px and converted to JPEG. Path of Exile 2 is (c) Grinding Gear Games.
+This app is free and non-commercial.
+
+Recommended zone levels in data/levels.json come from "How To: Campaign EXP" by GuyThatDies (https://mobalytics.gg/poe-2/profile/guythatdies/guides/how-to-campaign-exp).

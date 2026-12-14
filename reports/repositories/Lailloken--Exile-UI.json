@@ -1,0 +1,8 @@
+{
+  "repository": "Lailloken/Exile-UI",
+  "commit": "9685d0110fa518f7a38b09dee959810c57f9d43a",
+  "manifest_review_only": true,
+  "manifests": [],
+  "lockfile_graphs": [],
+  "limitations": "Lockfile metadata is not execution, vulnerability scanning or game-build validation. C#/AHK transitive dependencies are not resolved."
+}

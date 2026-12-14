@@ -1,0 +1,4368 @@
+{
+  "schema_version": 1,
+  "dataset_version": "p4wny-0f1a58dc1390",
+  "game_build_compatibility": "unverified",
+  "source": {
+    "url": "https://github.com/P4wnyhof/p4wny-poe2-companion",
+    "commit": "0f1a58dc139063d76e5f0ec773222db8846e770d",
+    "path": "data/route.json",
+    "license": "MIT",
+    "derived_from": "https://github.com/andreins/ExileXP"
+  },
+  "acts": [
+    {
+      "id": "act1",
+      "name": "Act I",
+      "zones": [
+        {
+          "id": "act1/riverbank",
+          "source_id": "riverbank",
+          "name": "Riverbank",
+          "act": "act1",
+          "level_hint": "1",
+          "aliases": [
+            "Riverbank",
+            "The Riverbank"
+          ],
+          "tasks": [
+            {
+              "id": "act1-riverbank-talk-wounded-man",
+              "text": "Talk to Wounded Man, equip starter weapon",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-riverbank-loot-chests",
+              "text": "Loot Large Chests, equip items + skills",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-riverbank-kill-bloated-miller",
+              "text": "Kill The Bloated Miller",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act1-riverbank-enter-clearfell",
+              "text": "Enter Clearfell Encampment behind boss",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/clearfell-encampment"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/clearfell-encampment",
+          "source_id": "clearfell-encampment",
+          "name": "Clearfell Encampment",
+          "act": "act1",
+          "level_hint": "2",
+          "aliases": [
+            "Clearfell Encampment",
+            "The Clearfell Encampment"
+          ],
+          "tasks": [
+            {
+              "id": "act1-clearfell-encampment-talk-renly",
+              "text": "Talk to Renly",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv1",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-clearfell-encampment-enter-clearfell",
+              "text": "Accept quest, enter Clearfell",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/clearfell"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/clearfell",
+          "source_id": "clearfell",
+          "name": "Clearfell",
+          "act": "act1",
+          "level_hint": "2-3",
+          "aliases": [
+            "Clearfell",
+            "The Clearfell"
+          ],
+          "tasks": [
+            {
+              "id": "act1-clearfell-kill-beira",
+              "text": "Kill Beira of the Rotten Pack (north)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+10% Cold Res",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act1-clearfell-mud-burrow",
+              "text": "Mud Burrow → The Devourer",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv2",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-clearfell-abandoned-stash",
+              "text": "Mysterious Campsite: Abandoned Stash guarded by Rotting Guards",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv1",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-clearfell-enter-grelwood",
+              "text": "Enter The Grelwood",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/the-grelwood"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/the-grelwood",
+          "source_id": "the-grelwood",
+          "name": "The Grelwood",
+          "act": "act1",
+          "level_hint": "3-5",
+          "aliases": [
+            "The Grelwood",
+            "The Grelwood"
+          ],
+          "tasks": [
+            {
+              "id": "act1-the-grelwood-find-una",
+              "text": "Find/talk Una, take Waypoint",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-the-grelwood-enter-grim-tangle",
+              "text": "Enter Grim Tangle → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-the-grelwood-enter-red-vale",
+              "text": "Enter The Red Vale → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-the-grelwood-kill-gerung",
+              "text": "Kill Gerung, the Brambleghast",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv2",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-the-grelwood-hut-cauldron",
+              "text": "Hut with Cauldron (flask upgrade) → Areagne",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/the-red-vale"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/the-red-vale",
+          "source_id": "the-red-vale",
+          "name": "The Red Vale",
+          "act": "act1",
+          "level_hint": "5-6",
+          "aliases": [
+            "The Red Vale",
+            "The Red Vale"
+          ],
+          "tasks": [
+            {
+              "id": "act1-the-red-vale-find-obelisks",
+              "text": "Find 3 Obelisks of Rust, loot Runed Girdle from each",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-the-red-vale-kill-rust-king",
+              "text": "The Rust King spawns on last obelisk",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act1-the-red-vale-return-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/grim-tangle"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/grim-tangle",
+          "source_id": "grim-tangle",
+          "name": "Grim Tangle",
+          "act": "act1",
+          "level_hint": "6",
+          "aliases": [
+            "Grim Tangle",
+            "The Grim Tangle"
+          ],
+          "tasks": [
+            {
+              "id": "act1-grim-tangle-kill-rotten-druid",
+              "text": "Kill The Rotten Druid",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-grim-tangle-enter-cemetery",
+              "text": "Enter Cemetery of the Eternals",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/cemetery-of-the-eternals"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/cemetery-of-the-eternals",
+          "source_id": "cemetery-of-the-eternals",
+          "name": "Cemetery of the Eternals",
+          "act": "act1",
+          "level_hint": "6-9",
+          "aliases": [
+            "Cemetery of the Eternals",
+            "The Cemetery of the Eternals"
+          ],
+          "tasks": [
+            {
+              "id": "act1-cemetery-talk-lachlann",
+              "text": "Talk to Lachlann the Lost",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-cemetery-sarcophagus",
+              "text": "Sarcophagus near checkpoint",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Ring",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act1-cemetery-kill-draven",
+              "text": "Mausoleum of the Praetor → Draven → Key Piece, TP back",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Key Piece",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act1-cemetery-forgotten-riches",
+              "text": "Forgotten Riches hidden cache in Mausoleum of the Praetor",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem Lv1",
+                  "kind": "gem"
+                },
+                {
+                  "text": "Gold",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act1-cemetery-kill-asinia",
+              "text": "Tomb of the Consort → Asinia → Key Piece, TP back",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Key Piece",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act1-cemetery-kill-lachlann",
+              "text": "Open Memorial Gate → kill Lachlann, loot Ring",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Ring",
+                  "kind": "item"
+                },
+                {
+                  "text": "Skill Gem Lv3",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-cemetery-enter-hunting-grounds",
+              "text": "Exit to Hunting Grounds — take Waypoint",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-cemetery-return-town",
+              "text": "TP to town — talk to Finn, Una, The Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Do Draven first — Asinia scales to zone level → better drops"
+          ],
+          "next": [
+            "act1/hunting-grounds"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/hunting-grounds",
+          "source_id": "hunting-grounds",
+          "name": "Hunting Grounds",
+          "act": "act1",
+          "level_hint": "10",
+          "aliases": [
+            "Hunting Grounds",
+            "The Hunting Grounds"
+          ],
+          "tasks": [
+            {
+              "id": "act1-hunting-grounds-talk-delwyn",
+              "text": "Talk to Delwyn",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-hunting-grounds-kill-crowbell",
+              "text": "Kill The Crowbell",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act1-hunting-grounds-enter-freythorn",
+              "text": "Enter Freythorn → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-hunting-grounds-enter-farmlands",
+              "text": "Enter Ogham Farmlands → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-hunting-grounds-ritual",
+              "text": "Dryadic Ritual: three Skeleton Spriggans summon the rare Cultivated Grove",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem Lv1",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-hunting-ritual-altar",
+              "text": "Ritual Altar near the centre of the zone",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv4",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Trail of locusts leads to Freythorn entrance. Crowbells leave blood trails that lead to boss. Signpost on road indicates way to Ogham Village."
+          ],
+          "next": [
+            "act1/freythorn"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/freythorn",
+          "source_id": "freythorn",
+          "name": "Freythorn",
+          "act": "act1",
+          "level_hint": "11-12",
+          "aliases": [
+            "Freythorn",
+            "The Freythorn"
+          ],
+          "tasks": [
+            {
+              "id": "act1-freythorn-activate-altars",
+              "text": "Activate 3 small Ritual Altars",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-freythorn-kill-king-in-mists",
+              "text": "Big Ritual Altar → kill The King in the Mists",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+30 Spirit",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act1-freythorn-enter-farmlands",
+              "text": "TP to Ogham Farmlands",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Big altar's smoke tendrils point to the small altars — follow them"
+          ],
+          "next": [
+            "act1/ogham-farmlands"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/ogham-farmlands",
+          "source_id": "ogham-farmlands",
+          "name": "Ogham Farmlands",
+          "act": "act1",
+          "level_hint": "12",
+          "aliases": [
+            "Ogham Farmlands",
+            "The Ogham Farmlands"
+          ],
+          "tasks": [
+            {
+              "id": "act1-ogham-farmlands-unas-lute",
+              "text": "Una's Lute Box in house near checkpoint → Una's Lute",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-farmlands-rare-dogs",
+              "text": "Rare dogs in crop circle",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv4",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-farmlands-enter-village",
+              "text": "Enter Ogham Village",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/ogham-village"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/ogham-village",
+          "source_id": "ogham-village",
+          "name": "Ogham Village",
+          "act": "act1",
+          "level_hint": "12-13",
+          "aliases": [
+            "Ogham Village",
+            "The Ogham Village"
+          ],
+          "tasks": [
+            {
+              "id": "act1-ogham-village-salvage-bench",
+              "text": "Smithing Tools in house (1st character only)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Salvage Bench",
+                  "kind": "unlock"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-village-blacksmiths-chest",
+              "text": "Blacksmith's Chest same house",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Blank Rune",
+                  "kind": "currency"
+                },
+                {
+                  "text": "Artificer's Orb",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-village-kill-executioner",
+              "text": "Kill The Executioner",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Support Gem Lv1",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-village-lever-leitis",
+              "text": "Upstairs → lever → talk to Leitis",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-ogham-village-enter-ramparts",
+              "text": "Enter The Manor Ramparts",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/manor-ramparts"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/manor-ramparts",
+          "source_id": "manor-ramparts",
+          "name": "Manor Ramparts",
+          "act": "act1",
+          "level_hint": "13",
+          "aliases": [
+            "Manor Ramparts",
+            "The Manor Ramparts"
+          ],
+          "tasks": [
+            {
+              "id": "act1-manor-ramparts-hanging-man",
+              "text": "Rope on hanging man near checkpoint",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act1-manor-ramparts-enter-manor",
+              "text": "Enter Ogham Manor",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act1/ogham-manor"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act1/ogham-manor",
+          "source_id": "ogham-manor",
+          "name": "Ogham Manor",
+          "act": "act1",
+          "level_hint": "13-14",
+          "aliases": [
+            "Ogham Manor",
+            "The Ogham Manor"
+          ],
+          "tasks": [
+            {
+              "id": "act1-ogham-manor-kill-candlemass",
+              "text": "Kill Candlemass (1st floor)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+20 Max Life",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act1-ogham-manor-kill-geonor",
+              "text": "Downstairs → kill Geonor (Act Boss)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act1-ogham-manor-return-town",
+              "text": "TP back to town, talk to all NPCs",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act1-ogham-manor-follow-beast",
+              "text": "Talk to The Hooded One → \"Follow the Beast's Trail\"",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    },
+    {
+      "id": "act2",
+      "name": "Act II",
+      "zones": [
+        {
+          "id": "act2/vastiri-outskirts",
+          "source_id": "vastiri-outskirts",
+          "name": "Vastiri Outskirts",
+          "act": "act2",
+          "level_hint": "14-15",
+          "aliases": [
+            "Vastiri Outskirts",
+            "The Vastiri Outskirts"
+          ],
+          "tasks": [
+            {
+              "id": "act2-vastiri-outskirts-talk-hooded-one",
+              "text": "Talk to The Hooded One",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-vastiri-outskirts-kill-rathbreaker",
+              "text": "Kill Rathbreaker",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-vastiri-outskirts-tp-start",
+              "text": "TP back to start of zone",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-vastiri-outskirts-talk-zarka",
+              "text": "Talk to Zarka",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-vastiri-outskirts-enter-ardura",
+              "text": "Enter The Ardura Caravan",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/ardura-caravan"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/ardura-caravan",
+          "source_id": "ardura-caravan",
+          "name": "The Ardura Caravan",
+          "act": "act2",
+          "aliases": [
+            "The Ardura Caravan",
+            "The Ardura Caravan"
+          ],
+          "tasks": [
+            {
+              "id": "act2-ardura-caravan-talk-hooded-one",
+              "text": "Talk to Hooded One + Sekhema Asala (×2)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-ardura-caravan-desert-map",
+              "text": "Use Desert Map → travel to Halani Gates",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-ardura-caravan-halani-gates",
+              "text": "Enter Halani Gates → talk to Sekhema Asala",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-ardura-caravan-mawdun-quarry",
+              "text": "Travel to Mawdun Quarry",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/mawdun-quarry"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/mawdun-quarry",
+          "source_id": "mawdun-quarry",
+          "name": "Mawdun Quarry",
+          "act": "act2",
+          "level_hint": "15",
+          "aliases": [
+            "Mawdun Quarry",
+            "The Mawdun Quarry"
+          ],
+          "tasks": [
+            {
+              "id": "act2-mawdun-quarry-war-cache",
+              "text": "Faridun War Cache near checkpoint",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Artificer's Orb",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act2-mawdun-quarry-enter-mine",
+              "text": "Enter Mawdun Mine (follow checkpoints)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/mawdun-mine"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/mawdun-mine",
+          "source_id": "mawdun-mine",
+          "name": "Mawdun Mine",
+          "act": "act2",
+          "level_hint": "16",
+          "aliases": [
+            "Mawdun Mine",
+            "The Mawdun Mine"
+          ],
+          "tasks": [
+            {
+              "id": "act2-mawdun-mine-kill-rudja",
+              "text": "Kill Rudja",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv6",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-mawdun-mine-talk-risu",
+              "text": "Talk to Risu in cage",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-mawdun-mine-tp-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/traitors-passage"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/traitors-passage",
+          "source_id": "traitors-passage",
+          "name": "Traitor's Passage",
+          "act": "act2",
+          "level_hint": "17",
+          "aliases": [
+            "Traitor's Passage",
+            "The Traitor's Passage"
+          ],
+          "tasks": [
+            {
+              "id": "act2-traitors-passage-runic-seals",
+              "text": "Interact with Ancient Seal door",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-traitors-passage-kill-balbala",
+              "text": "Kill Balbala, the Traitor (Djinn Barya)",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-traitors-passage-bell-chest",
+              "text": "Bell Chest in dead end",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-traitors-passage-enter-halani",
+              "text": "Enter The Halani Gates",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Interact with the Ancient Seal door to open a shortcut — follow torches through to Halani Gates faster."
+          ],
+          "next": [
+            "act2/the-halani-gates"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/the-halani-gates",
+          "source_id": "the-halani-gates",
+          "name": "The Halani Gates",
+          "act": "act2",
+          "level_hint": "18",
+          "aliases": [
+            "The Halani Gates",
+            "The Halani Gates"
+          ],
+          "tasks": [
+            {
+              "id": "act2-halani-gates-summon-asala",
+              "text": "Summon Asala to open gates",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-halani-gates-kill-jamanra",
+              "text": "Kill Jamanra (first encounter)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-halani-gates-checkpoint",
+              "text": "Stairs up, search checkpoint area",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/mastodon-badlands"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/mastodon-badlands",
+          "source_id": "mastodon-badlands",
+          "name": "Mastodon Badlands",
+          "act": "act2",
+          "level_hint": "19-20",
+          "aliases": [
+            "Mastodon Badlands",
+            "The Mastodon Badlands"
+          ],
+          "tasks": [
+            {
+              "id": "act2-mastodon-badlands-effigy",
+              "text": "Effigy near checkpoint",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem Lv2",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-mastodon-badlands-enter-bone-pits",
+              "text": "Enter The Bone Pits",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Run BEFORE Keth for proper level scaling",
+            "Follow ground cracks on the floor — they lead to Lightless Caverns and the entrance to The Bone Pits."
+          ],
+          "next": [
+            "act2/the-bone-pits"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/the-bone-pits",
+          "source_id": "the-bone-pits",
+          "name": "The Bone Pits",
+          "act": "act2",
+          "level_hint": "20-21",
+          "aliases": [
+            "The Bone Pits",
+            "The Bone Pits"
+          ],
+          "tasks": [
+            {
+              "id": "act2-bone-pits-sun-clan-relic",
+              "text": "Kill hyenas until Sun Clan Relic drops",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Sun Clan Relic",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act2-bone-pits-kill-iktab-ekbab",
+              "text": "Kill Iktab & Ekbab",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Mastodon Tusks",
+                  "kind": "item"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/keth"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/keth",
+          "source_id": "keth",
+          "name": "Keth",
+          "act": "act2",
+          "level_hint": "22",
+          "aliases": [
+            "Keth",
+            "The Keth"
+          ],
+          "tasks": [
+            {
+              "id": "act2-keth-kabala-relic",
+              "text": "Kill snakes until Kabala Clan Relic drops",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Kabala Clan Relic",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act2-keth-kill-kabala",
+              "text": "Kill Kabala, Constrictor Queen",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                },
+                {
+                  "text": "Skill Gem Lv7",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-keth-enter-lost-city",
+              "text": "Enter The Lost City",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/the-lost-city"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/the-lost-city",
+          "source_id": "the-lost-city",
+          "name": "The Lost City",
+          "act": "act2",
+          "level_hint": "23",
+          "aliases": [
+            "The Lost City",
+            "The Lost City"
+          ],
+          "tasks": [
+            {
+              "id": "act2-lost-city-ninth-treasure",
+              "text": "Kill Ninth Treasure of Keth",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-lost-city-golden-tomb",
+              "text": "Golden Tomb",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Spirit Gem Lv7",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-lost-city-enter-buried-shrines",
+              "text": "Enter Buried Shrines",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/buried-shrines"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/buried-shrines",
+          "source_id": "buried-shrines",
+          "name": "Buried Shrines",
+          "act": "act2",
+          "level_hint": "23",
+          "aliases": [
+            "Buried Shrines",
+            "The Buried Shrines"
+          ],
+          "tasks": [
+            {
+              "id": "act2-buried-shrines-sarcophagus",
+              "text": "Guarded sarcophagus",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                },
+                {
+                  "text": "Lesser Jeweller's Orb",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act2-buried-shrines-offering",
+              "text": "Choose Offering (fire / water / lightning)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Resist Ring",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act2-buried-shrines-enter-heart",
+              "text": "Enter The Heart of Keth",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/heart-of-keth"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/heart-of-keth",
+          "source_id": "heart-of-keth",
+          "name": "The Heart of Keth",
+          "act": "act2",
+          "level_hint": "24",
+          "aliases": [
+            "The Heart of Keth",
+            "The Heart of Keth"
+          ],
+          "tasks": [
+            {
+              "id": "act2-heart-of-keth-kill-azarian",
+              "text": "Kill Azarian",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-heart-of-keth-water-goddess",
+              "text": "Talk to Water Goddess → Everburning Cinders → ignite",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/valley-of-the-titans"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/valley-of-the-titans",
+          "source_id": "valley-of-the-titans",
+          "name": "Valley of the Titans",
+          "act": "act2",
+          "level_hint": "25",
+          "aliases": [
+            "Valley of the Titans",
+            "The Valley of the Titans"
+          ],
+          "tasks": [
+            {
+              "id": "act2-valley-ancient-seals",
+              "text": "Find 3 Ancient Seals (perimeter)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-valley-place-relics",
+              "text": "Find Medallion near WP, place both relics",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+30% Charm Charges",
+                  "kind": "perm"
+                },
+                {
+                  "text": "+15% Mana Recovery (alt)",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act2-valley-enter-grotto",
+              "text": "Enter The Titan Grotto",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/the-titan-grotto"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/the-titan-grotto",
+          "source_id": "the-titan-grotto",
+          "name": "The Titan Grotto",
+          "act": "act2",
+          "level_hint": "25-26",
+          "aliases": [
+            "The Titan Grotto",
+            "The Titan Grotto"
+          ],
+          "tasks": [
+            {
+              "id": "act2-titan-grotto-kill-zalmarath",
+              "text": "Kill Zalmarath, the Colossus",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Flame Ruby",
+                  "kind": "item"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/deshar"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/deshar",
+          "source_id": "deshar",
+          "name": "Deshar",
+          "act": "act2",
+          "level_hint": "26-27",
+          "aliases": [
+            "Deshar",
+            "The Deshar"
+          ],
+          "tasks": [
+            {
+              "id": "act2-deshar-fallen-dekhara",
+              "text": "Find Fallen Dekhara near tower",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act2-deshar-letter-delivery",
+              "text": "Deliver Lihl Lima's letter to Shambrin in town",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-deshar-kill-vultures",
+              "text": "Kill 2 Vultures",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Djinn Barya Lv28",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act2-deshar-dead-end",
+              "text": "Side dead-end",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Artificer's Orb",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act2-deshar-enter-path",
+              "text": "Enter Path of Mourning",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/path-of-mourning"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/path-of-mourning",
+          "source_id": "path-of-mourning",
+          "name": "Path of Mourning",
+          "act": "act2",
+          "level_hint": "27",
+          "aliases": [
+            "Path of Mourning",
+            "The Path of Mourning"
+          ],
+          "tasks": [
+            {
+              "id": "act2-path-of-mourning-shifting-vases",
+              "text": "Shifting Vases encounter",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "4 Rares",
+                  "kind": "item"
+                },
+                {
+                  "text": "Support Gem Lv2",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act2-path-of-mourning-enter-spires",
+              "text": "Enter The Spires of Deshar",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act2/spires-of-deshar"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/spires-of-deshar",
+          "source_id": "spires-of-deshar",
+          "name": "The Spires of Deshar",
+          "act": "act2",
+          "level_hint": "27",
+          "aliases": [
+            "The Spires of Deshar",
+            "The Spires of Deshar"
+          ],
+          "tasks": [
+            {
+              "id": "act2-spires-sisters-shrine",
+              "text": "Interact with Sisters of Garukhan shrine",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+10% Lightning Res",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act2-spires-kill-tor-gul",
+              "text": "Kill Tor Gul",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv8",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Cap lightning resistance before Tor Gul — one of the hardest fights in Act II"
+          ],
+          "next": [
+            "act2/trial-of-sekhemas"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/trial-of-sekhemas",
+          "source_id": "trial-of-sekhemas",
+          "name": "Trial of Sekhemas",
+          "act": "act2",
+          "level_hint": "28",
+          "aliases": [
+            "Trial of Sekhemas",
+            "The Trial of Sekhemas"
+          ],
+          "tasks": [
+            {
+              "id": "act2-trial-sekhemas-barya",
+              "text": "Enter trial with Lvl 28 Djinn Barya",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-trial-sekhemas-room-order",
+              "text": "Prefer Ritual > Chalice > Hourglass > Gauntlet rooms",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-trial-sekhemas-ascend",
+              "text": "Complete trial → 1st Ascendancy",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "First Ascendancy",
+                  "kind": "perm"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Select Lvl 28 Djinn Barya — do NOT use the default Lv22 Balbala Barya"
+          ],
+          "next": [
+            "act2/the-dreadnought"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act2/the-dreadnought",
+          "source_id": "the-dreadnought",
+          "name": "The Dreadnought",
+          "act": "act2",
+          "level_hint": "28-29",
+          "aliases": [
+            "The Dreadnought",
+            "The Dreadnought"
+          ],
+          "tasks": [
+            {
+              "id": "act2-dreadnought-kill-jamanra",
+              "text": "Kill Jamanra, the Risen King (Act Boss)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act2-dreadnought-return-caravan",
+              "text": "Return to Ardura Caravan",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-dreadnought-exit-caravan",
+              "text": "Exit caravan (top left) → talk to Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act2-dreadnought-talk-asala",
+              "text": "Talk to Sekhema Asala → Travel to Sandswept Marsh",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "~55k phys damage stuns before lightning fence phase"
+          ],
+          "next": [],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    },
+    {
+      "id": "act3",
+      "name": "Act III",
+      "zones": [
+        {
+          "id": "act3/sandswept-marsh",
+          "source_id": "sandswept-marsh",
+          "name": "Sandswept Marsh",
+          "act": "act3",
+          "level_hint": "30",
+          "aliases": [
+            "Sandswept Marsh",
+            "The Sandswept Marsh"
+          ],
+          "tasks": [
+            {
+              "id": "act3-sandswept-marsh-talk-hooded-one",
+              "text": "Talk to The Hooded One",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-sandswept-marsh-kill-rootdredge",
+              "text": "Kill Rootdredge",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv9",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act3-sandswept-marsh-basket",
+              "text": "Basket at Orok Campsite",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Lesser Jeweller's Orb",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act3-sandswept-marsh-hanging-corpse",
+              "text": "Hanging tree corpse",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Magic Ring",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-sandswept-marsh-ring-poi",
+              "text": "Lvl 33 Ring point of interest",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "High-tier flat damage roll",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-sandswept-marsh-enter-ziggurat",
+              "text": "Enter Ziggurat Encampment",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/ziggurat-encampment"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/ziggurat-encampment",
+          "source_id": "ziggurat-encampment",
+          "name": "Ziggurat Encampment",
+          "act": "act3",
+          "aliases": [
+            "Ziggurat Encampment",
+            "The Ziggurat Encampment"
+          ],
+          "tasks": [
+            {
+              "id": "act3-ziggurat-talk-alva-oswald",
+              "text": "Talk to Alva, Oswald, The Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-ziggurat-flask-upgrade",
+              "text": "Lvl 30 flask upgrade at Rog (increased recovery + charges)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-ziggurat-enter-jungle-ruins",
+              "text": "Enter Jungle Ruins (top exit)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/jungle-ruins"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/jungle-ruins",
+          "source_id": "jungle-ruins",
+          "name": "Jungle Ruins",
+          "act": "act3",
+          "level_hint": "30-31",
+          "aliases": [
+            "Jungle Ruins",
+            "The Jungle Ruins"
+          ],
+          "tasks": [
+            {
+              "id": "act3-jungle-ruins-kill-silverfist",
+              "text": "Kill Mighty Silverfist",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act3-jungle-ruins-jungle-grave",
+              "text": "Jungle Grave → Servi gives Rare Belt",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Rare Belt (choice)",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-jungle-ruins-field-vendor",
+              "text": "Field vendor",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Guaranteed Rare Gloves",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-jungle-ruins-find-wp",
+              "text": "Find Waypoint near Venom Crypts",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-jungle-ruins-enter-barrens",
+              "text": "Enter Infested Barrens",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Explorer camps now point you toward the next area, and the destination is revealed on your minimap"
+          ],
+          "next": [
+            "act3/infested-barrens"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/infested-barrens",
+          "source_id": "infested-barrens",
+          "name": "Infested Barrens",
+          "act": "act3",
+          "level_hint": "31-32",
+          "aliases": [
+            "Infested Barrens",
+            "The Infested Barrens"
+          ],
+          "tasks": [
+            {
+              "id": "act3-infested-barrens-find-alva",
+              "text": "Find/talk Alva, take WP near her",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-infested-barrens-field-vendor",
+              "text": "Field vendor",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Guaranteed Rare Boots",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-infested-barrens-chimeral-wp",
+              "text": "Enter Chimeral Wetlands → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-infested-barrens-azak-wp",
+              "text": "Enter Azak Bog → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-infested-barrens-tp-venom-crypts",
+              "text": "TP to Venom Crypts (via Jungle Ruins WP)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/venom-crypts"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/venom-crypts",
+          "source_id": "venom-crypts",
+          "name": "The Venom Crypts",
+          "act": "act3",
+          "level_hint": "31",
+          "aliases": [
+            "The Venom Crypts",
+            "The Venom Crypts"
+          ],
+          "tasks": [
+            {
+              "id": "act3-venom-crypts-sarcophagus",
+              "text": "Sarcophagus event",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Guaranteed Lv3 Support",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act3-venom-crypts-loot-venom",
+              "text": "Find corpse, loot Corpse-snake Venom",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-venom-crypts-tp-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/ziggurat-encampment-2"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/ziggurat-encampment-2",
+          "source_id": "ziggurat-encampment-2",
+          "name": "Ziggurat Encampment",
+          "act": "act3",
+          "aliases": [
+            "Ziggurat Encampment",
+            "The Ziggurat Encampment"
+          ],
+          "tasks": [
+            {
+              "id": "act3-ziggurat-2-talk-servi",
+              "text": "Talk to Servi — choose permanent buff",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Permanent buff (pick 1)",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act3-ziggurat-2-enter-chimeral",
+              "text": "TP to Chimeral Wetlands",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/chimeral-wetlands"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/chimeral-wetlands",
+          "source_id": "chimeral-wetlands",
+          "name": "Chimeral Wetlands",
+          "act": "act3",
+          "level_hint": "32-33",
+          "aliases": [
+            "Chimeral Wetlands",
+            "The Chimeral Wetlands"
+          ],
+          "tasks": [
+            {
+              "id": "act3-chimeral-field-vendor",
+              "text": "Field vendor",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Guaranteed Rare Helm",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-chimeral-toxic-bloom",
+              "text": "Toxic Bloom point of interest",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Amulet",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-chimeral-enter-temple",
+              "text": "Enter Temple of Chaos → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-chimeral-kill-xyclucian",
+              "text": "Kill Xyclucian, the Chimera → loot Inscribed Ultimatum",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Inscribed Ultimatum",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-chimeral-enter-machinarium",
+              "text": "Enter Jiquani's Machinarium behind boss",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/trial-of-chaos"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/trial-of-chaos",
+          "source_id": "trial-of-chaos",
+          "name": "Trial of Chaos",
+          "act": "act3",
+          "level_hint": "33",
+          "aliases": [
+            "Trial of Chaos",
+            "The Trial of Chaos"
+          ],
+          "tasks": [
+            {
+              "id": "act3-trial-chaos-use-ultimatum",
+              "text": "Use Inscribed Ultimatum at trial entrance",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-trial-chaos-pick-mods",
+              "text": "Pick favorable mods (avoid lightning runes if low Lightning Res)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-trial-chaos-complete",
+              "text": "Complete trial → 2nd Ascendancy",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "2nd Ascendancy",
+                  "kind": "perm"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Pick favorable mods; avoid lightning runes if low Lightning Res"
+          ],
+          "next": [
+            "act3/jiquanis-machinarium"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/jiquanis-machinarium",
+          "source_id": "jiquanis-machinarium",
+          "name": "Jiquani's Machinarium",
+          "act": "act3",
+          "level_hint": "33",
+          "aliases": [
+            "Jiquani's Machinarium",
+            "The Jiquani's Machinarium"
+          ],
+          "tasks": [
+            {
+              "id": "act3-machinarium-summon-alva",
+              "text": "Summon/talk Alva",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-machinarium-small-soul-core",
+              "text": "Loot Small Soul Core → use on Stone Altar next to Alva",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-machinarium-three-cores",
+              "text": "Loot 3 Small Soul Cores to open doors",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-machinarium-kill-blackjaw",
+              "text": "Open door → kill Blackjaw → use Flame Core",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+10% Fire Res",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act3-machinarium-enter-sanctum",
+              "text": "Open another door → enter Jiquani's Sanctum",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Layout = squared U-shape, generators at opposite tips"
+          ],
+          "next": [
+            "act3/jiquanis-sanctum"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/jiquanis-sanctum",
+          "source_id": "jiquanis-sanctum",
+          "name": "Jiquani's Sanctum",
+          "act": "act3",
+          "level_hint": "33-34",
+          "aliases": [
+            "Jiquani's Sanctum",
+            "The Jiquani's Sanctum"
+          ],
+          "tasks": [
+            {
+              "id": "act3-sanctum-talk-alva",
+              "text": "Summon/talk Alva",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-sanctum-medium-cores",
+              "text": "Loot 2 Medium Soul Cores, place in Generators",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-sanctum-large-core",
+              "text": "Back to start → click Large Soul Core → kill Zicoatly → loot core",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-sanctum-kill-zicoatly",
+              "text": "Kill Zicoatly",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act3-sanctum-tp-barrens",
+              "text": "TP to Infested Barrens",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/infested-barrens-2"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/infested-barrens-2",
+          "source_id": "infested-barrens-2",
+          "name": "Infested Barrens (Return)",
+          "act": "act3",
+          "aliases": [
+            "Infested Barrens (Return)",
+            "The Infested Barrens (Return)"
+          ],
+          "tasks": [
+            {
+              "id": "act3-infested-barrens-2-use-core",
+              "text": "Use core on Stone Altar next to WP",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-infested-barrens-2-enter-waterways",
+              "text": "Enter The Matlan Waterways",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Return visit — brief stop to use the soul core on the Stone Altar"
+          ],
+          "next": [
+            "act3/matlan-waterways"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/matlan-waterways",
+          "source_id": "matlan-waterways",
+          "name": "The Matlan Waterways",
+          "act": "act3",
+          "level_hint": "35",
+          "aliases": [
+            "The Matlan Waterways",
+            "The Matlan Waterways"
+          ],
+          "tasks": [
+            {
+              "id": "act3-matlan-hut",
+              "text": "Shaman's Hut: kill Narg of the Vile Word",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Gargantuan Life Flask",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-matlan-pressure-pads",
+              "text": "Walk over pressure pads (6–8 per layout — auto-activate on contact)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-matlan-tp-town",
+              "text": "Proceed to end of zone → TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/the-drowned-city"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/the-drowned-city",
+          "source_id": "the-drowned-city",
+          "name": "The Drowned City",
+          "act": "act3",
+          "level_hint": "35-36",
+          "aliases": [
+            "The Drowned City",
+            "The Drowned City"
+          ],
+          "tasks": [
+            {
+              "id": "act3-drowned-city-apex-wp",
+              "text": "Find Apex of Filth → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-drowned-city-molten-vault-wp",
+              "text": "Find The Molten Vault → take WP → return",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-drowned-city-tp-azak-bog",
+              "text": "TP to Azak Bog",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/azak-bog"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/azak-bog",
+          "source_id": "azak-bog",
+          "name": "Azak Bog",
+          "act": "act3",
+          "level_hint": "33-34",
+          "aliases": [
+            "Azak Bog",
+            "The Azak Bog"
+          ],
+          "tasks": [
+            {
+              "id": "act3-azak-bog-talk-servi",
+              "text": "Summon/talk Servi",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-azak-bog-flameskin-rituals",
+              "text": "Flameskin rituals",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-azak-bog-kill-ignagduk",
+              "text": "Kill Ignagduk, the Bog Witch → use Gemrot Skull",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+30 Spirit",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act3-azak-bog-frozen-charm",
+              "text": "Talk Servi in town for Frozen Charm",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-azak-bog-tp-molten-vault",
+              "text": "TP to Molten Vault (1st char) or town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Boss arena always top-right; reset and farm magic packs around fire shrine for XP"
+          ],
+          "next": [
+            "act3/molten-vault"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/molten-vault",
+          "source_id": "molten-vault",
+          "name": "The Molten Vault",
+          "act": "act3",
+          "level_hint": "36",
+          "aliases": [
+            "The Molten Vault",
+            "The Molten Vault"
+          ],
+          "tasks": [
+            {
+              "id": "act3-molten-vault-kill-mektul",
+              "text": "(1st char) Kill Mektul, the Forgemaster",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Reforging Bench",
+                  "kind": "unlock"
+                }
+              ]
+            },
+            {
+              "id": "act3-molten-vault-return-hammer",
+              "text": "Return Hammer of Kamasa to Oswald in town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-molten-vault-tp-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act3/apex-of-filth"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/apex-of-filth",
+          "source_id": "apex-of-filth",
+          "name": "Apex of Filth",
+          "act": "act3",
+          "level_hint": "36-37",
+          "aliases": [
+            "Apex of Filth",
+            "The Apex of Filth"
+          ],
+          "tasks": [
+            {
+              "id": "act3-apex-mushrooms",
+              "text": "Find 3 Mushrooms → use Cauldron",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Superior Flasks",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-apex-kill-queen-of-filth",
+              "text": "Kill Queen of Filth → loot Temple Door Idol",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Temple Door Idol",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act3-apex-tp-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Pass through bottleneck-with-checkpoint, then check the back corners"
+          ],
+          "next": [
+            "act3/temple-of-kopec"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/temple-of-kopec",
+          "source_id": "temple-of-kopec",
+          "name": "Temple of Kopec",
+          "act": "act3",
+          "level_hint": "37",
+          "aliases": [
+            "Temple of Kopec",
+            "The Temple of Kopec"
+          ],
+          "tasks": [
+            {
+              "id": "act3-temple-kopec-kill-ketzuli",
+              "text": "Kill Ketzuli, High Priest of the Sun (upstairs)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv11",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act3-temple-kopec-talk-alva",
+              "text": "Talk Alva, wait for lore",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-temple-kopec-tp-utzaal",
+              "text": "Take the Gateway → downstairs → enter Utzaal",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Each floor is a triangle — far corner has 50% chance of being correct. Always check it first."
+          ],
+          "next": [
+            "act3/utzaal"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/utzaal",
+          "source_id": "utzaal",
+          "name": "Utzaal",
+          "act": "act3",
+          "level_hint": "38-39",
+          "aliases": [
+            "Utzaal",
+            "The Utzaal"
+          ],
+          "tasks": [
+            {
+              "id": "act3-utzaal-follow-road",
+              "text": "Follow paved road",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-utzaal-farm-heart",
+              "text": "Farm Sacrificial Heart from Vaal Goliaths (canister on shoulder)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-utzaal-ancient-beacons",
+              "text": "Find & energise 6 Ancient Beacons across Utzaal & Aggorat → loot Energised Crystals",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-utzaal-open-portal",
+              "text": "Open portal to Vaal Ruins",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-utzaal-kill-viper-napuatzi",
+              "text": "Kill Viper Napuatzi",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act3-utzaal-enter-aggorat",
+              "text": "Enter Aggorat",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Same layout as Drowned City. Follow the paved road — it leads to Viper"
+          ],
+          "next": [
+            "act3/aggorat"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/aggorat",
+          "source_id": "aggorat",
+          "name": "Aggorat",
+          "act": "act3",
+          "level_hint": "39-40",
+          "aliases": [
+            "Aggorat",
+            "The Aggorat"
+          ],
+          "tasks": [
+            {
+              "id": "act3-aggorat-sacrificial-altar",
+              "text": "Find Sacrificial Altar (top right of map)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-aggorat-place-heart",
+              "text": "Place Sacrificial Heart → stab with Dagger",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act3-aggorat-enter-black-chambers",
+              "text": "Enter The Black Chambers (top left of map)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Town crier chanting tells you the right direction. Edge of pyramid = boss."
+          ],
+          "next": [
+            "act3/black-chambers"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act3/black-chambers",
+          "source_id": "black-chambers",
+          "name": "The Black Chambers",
+          "act": "act3",
+          "level_hint": "40-42",
+          "aliases": [
+            "The Black Chambers",
+            "The Black Chambers"
+          ],
+          "tasks": [
+            {
+              "id": "act3-black-chambers-kill-doryani",
+              "text": "Kill Doryani, the Blood Alchemist (Act Boss)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act3-black-chambers-wait-loot",
+              "text": "Wait for loot (~30 seconds)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-black-chambers-tp-town",
+              "text": "TP back to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-black-chambers-talk-doryani",
+              "text": "Talk to Doryani in Ziggurat Encampment",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act3-black-chambers-talk-sequence",
+              "text": "Talk to Doryani again → Alva → Hooded One → Alva",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    },
+    {
+      "id": "act4",
+      "name": "Act IV",
+      "zones": [
+        {
+          "id": "act4/kingsmarch",
+          "source_id": "kingsmarch",
+          "name": "Kingsmarch",
+          "act": "act4",
+          "level_hint": "42",
+          "aliases": [
+            "Kingsmarch",
+            "The Kingsmarch"
+          ],
+          "tasks": [
+            {
+              "id": "act4-kingsmarch-talk-doryani",
+              "text": "Talk to Doryani",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-kingsmarch-talk-alva-rog",
+              "text": "Continue to town, talk to Alva (with Rog)",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-kingsmarch-talk-rog",
+              "text": "Talk to Rog in house — boat charter",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-kingsmarch-talk-makoru",
+              "text": "Talk to Makoru on ship, choose destination",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Weapon Fragments and Matiki are randomized across the four islands — Kingsmarch dialogue tells you which"
+          ],
+          "next": [
+            "act4/whakapanu-island"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/whakapanu-island",
+          "source_id": "whakapanu-island",
+          "name": "Whakapanu Island",
+          "act": "act4",
+          "level_hint": "42-43",
+          "aliases": [
+            "Whakapanu Island",
+            "The Whakapanu Island"
+          ],
+          "tasks": [
+            {
+              "id": "act4-whakapanu-petrified-pirate",
+              "text": "Petrified Pirate on coast",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Torn Map 2/4",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-whakapanu-shark-pit",
+              "text": "Shark Pit: Great White One",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Shark Fin",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-whakapanu-clawcrunch",
+              "text": "Crabshell Cavern: Clawcrunch",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Support Gem Lv4",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-whakapanu-enter-singing-caverns",
+              "text": "Enter Singing Caverns",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/singing-caverns"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/singing-caverns",
+          "source_id": "singing-caverns",
+          "name": "Singing Caverns",
+          "act": "act4",
+          "aliases": [
+            "Singing Caverns",
+            "The Singing Caverns"
+          ],
+          "tasks": [
+            {
+              "id": "act4-singing-caverns-humming-pearl",
+              "text": "Beckoning Clam → Humming Pearl (give to Rog)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Humming Pearl",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-singing-caverns-kill-diamora",
+              "text": "Kill Diamora, Song of Death",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Fragment",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-singing-caverns-return-town",
+              "text": "Talk to Hooded One, TP to town",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-singing-egg-cave",
+              "text": "Egg Cave at a checkpoint (guarded by a rare Brine Maiden)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/kingsmarch-hideout"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/kingsmarch-hideout",
+          "source_id": "kingsmarch-hideout",
+          "name": "Kingsmarch — Hideout",
+          "act": "act4",
+          "aliases": [
+            "Kingsmarch — Hideout",
+            "The Kingsmarch — Hideout"
+          ],
+          "tasks": [
+            {
+              "id": "act4-kingsmarch-hideout-talk-ange",
+              "text": "Talk to Ange → Shoreline Hideout",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-kingsmarch-hideout-clear",
+              "text": "Clear hideout, talk to Ange",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Hideout + Trading",
+                  "kind": "unlock"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/shrike-island"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/shrike-island",
+          "source_id": "shrike-island",
+          "name": "Shrike Island",
+          "act": "act4",
+          "level_hint": "43-44",
+          "aliases": [
+            "Shrike Island",
+            "The Shrike Island"
+          ],
+          "tasks": [
+            {
+              "id": "act4-shrike-impaled-karui",
+              "text": "Corpse Nest (Impaled Karui)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Torn Map 4/4",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-shrike-kill-scourge",
+              "text": "Kill Scourge of the Skies",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Fragment",
+                  "kind": "item"
+                },
+                {
+                  "text": "Spirit Gem Lv11-12",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-shrike-return-town",
+              "text": "Talk to Hooded One, TP, sail next",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/abandoned-prison"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/abandoned-prison",
+          "source_id": "abandoned-prison",
+          "name": "Abandoned Prison",
+          "act": "act4",
+          "level_hint": "44",
+          "aliases": [
+            "Abandoned Prison",
+            "The Abandoned Prison"
+          ],
+          "tasks": [
+            {
+              "id": "act4-prison-kill-mobs-key",
+              "text": "Kill mobs until Chapel Key drops",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-prison-kill-forael",
+              "text": "Open Chapel, kill Forael, use Goddess of Justice",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Flask choice",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act4-prison-enter-solitary",
+              "text": "Enter Solitary Confinement",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/solitary-confinement"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/solitary-confinement",
+          "source_id": "solitary-confinement",
+          "name": "Solitary Confinement",
+          "act": "act4",
+          "aliases": [
+            "Solitary Confinement",
+            "The Solitary Confinement"
+          ],
+          "tasks": [
+            {
+              "id": "act4-solitary-kill-prisoner",
+              "text": "Kill The Prisoner",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Fragment",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-solitary-return-town",
+              "text": "Talk to Hooded One, sail to Isle of Kin",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/isle-of-kin"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/isle-of-kin",
+          "source_id": "isle-of-kin",
+          "name": "Isle of Kin",
+          "act": "act4",
+          "level_hint": "45",
+          "aliases": [
+            "Isle of Kin",
+            "The Isle of Kin"
+          ],
+          "tasks": [
+            {
+              "id": "act4-isle-of-kin-flayed-sailor",
+              "text": "Flayed Sailor near shore",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Torn Map 3/4",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-isle-of-kin-beast-pen",
+              "text": "Beast Pen",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem + Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-isle-of-kin-kill-mimok",
+              "text": "Kill Mimok the Enslaved",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Tier 4 Support Gem",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-isle-of-kin-blind-beast",
+              "text": "Primal Arena: Blind Beast",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Greater Blank Rune",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act4-isle-of-kin-enter-warrens",
+              "text": "Enter Volcanic Warrens",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/volcanic-warrens"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/volcanic-warrens",
+          "source_id": "volcanic-warrens",
+          "name": "Volcanic Warrens",
+          "act": "act4",
+          "level_hint": "45-46",
+          "aliases": [
+            "Volcanic Warrens",
+            "The Volcanic Warrens"
+          ],
+          "tasks": [
+            {
+              "id": "act4-volcanic-warrens-magma-twins",
+              "text": "Volcanic Nest: Magma Twins — kill Lightning first",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Ruby Ring (Lightning first)",
+                  "kind": "item"
+                },
+                {
+                  "text": "Topaz Ring (Fire first)",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-volcanic-warrens-kill-krutog",
+              "text": "Kill Krutog, Lord of Kin",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-volcanic-warrens-free-matiki",
+              "text": "Click cage, free Matiki",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-volcanic-warrens-tp-kingsmarch",
+              "text": "TP to Kingsmarch",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/eye-of-hinekora"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/eye-of-hinekora",
+          "source_id": "eye-of-hinekora",
+          "name": "Eye of Hinekora",
+          "act": "act4",
+          "level_hint": "46-47",
+          "aliases": [
+            "Eye of Hinekora",
+            "The Eye of Hinekora"
+          ],
+          "tasks": [
+            {
+              "id": "act4-eye-of-hinekora-talk-matiki",
+              "text": "Talk to Matiki in town, click well",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-eye-of-hinekora-waterfall-chest",
+              "text": "Chest behind waterfall",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv12",
+                  "kind": "gem"
+                },
+                {
+                  "text": "Spirit Gem Lv12",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-eye-of-hinekora-three-tests",
+              "text": "Complete 3 Tests: Fire, Nature, Cold",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-eye-of-hinekora-altar-navali",
+              "text": "Silent Hall altar (Pay Respects), talk to Navali",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+5% Max Mana",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act4-eye-of-hinekora-enter-halls",
+              "text": "Enter Halls of the Dead",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Hidden chest behind waterfall = Skill Gem Lv12 + Spirit Gem Lv12"
+          ],
+          "next": [
+            "act4/halls-of-the-dead"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/halls-of-the-dead",
+          "source_id": "halls-of-the-dead",
+          "name": "Halls of the Dead",
+          "act": "act4",
+          "level_hint": "47",
+          "aliases": [
+            "Halls of the Dead",
+            "The Halls of the Dead"
+          ],
+          "tasks": [
+            {
+              "id": "act4-halls-trial-ngakanu",
+              "text": "Trial of Ngakanu (3 tests in clover-leaf), loot Blank Tattoos",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Blank Tattoos",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-halls-kill-yama",
+              "text": "Fight Yama the White (low life pool — easy stun)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-halls-enter-trial-ancestors",
+              "text": "Enter Trial of Ancestors",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/trial-of-the-ancestors"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/trial-of-the-ancestors",
+          "source_id": "trial-of-the-ancestors",
+          "name": "Trial of the Ancestors",
+          "act": "act4",
+          "level_hint": "47-48",
+          "aliases": [
+            "Trial of the Ancestors",
+            "The Trial of the Ancestors"
+          ],
+          "tasks": [
+            {
+              "id": "act4-trial-ancestors-talk-hinekora",
+              "text": "Talk to Hinekora",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act4-trial-ancestors-choose-tattoo",
+              "text": "Choose tattoo",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+5% Fire/Cold/Lightning Res (recommended)",
+                  "kind": "perm"
+                },
+                {
+                  "text": "+5 Str/Dex/Int (alt)",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act4-trial-ancestors-sail-kedge",
+              "text": "TP, sail to Kedge Bay",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/kedge-bay"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/kedge-bay",
+          "source_id": "kedge-bay",
+          "name": "Kedge Bay",
+          "act": "act4",
+          "level_hint": "47-48",
+          "aliases": [
+            "Kedge Bay",
+            "The Kedge Bay"
+          ],
+          "tasks": [
+            {
+              "id": "act4-kedge-bay-dead-mans-chest",
+              "text": "Dead Man's Chest / Smuggler's Stash",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Torn Map 1/4",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "act4-kedge-bay-enter-journeys-end",
+              "text": "Enter Journey's End",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/journeys-end"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/journeys-end",
+          "source_id": "journeys-end",
+          "name": "Journey's End",
+          "act": "act4",
+          "level_hint": "48-49",
+          "aliases": [
+            "Journey's End",
+            "The Journey's End"
+          ],
+          "tasks": [
+            {
+              "id": "act4-journeys-end-talk-tujen",
+              "text": "Talk to Tujen",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-journeys-end-kill-harlin",
+              "text": "Kill Captain Harlin, loot Verisium",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-journeys-end-talk-freya",
+              "text": "TP to start, talk to Freya Hartlin",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-journeys-end-dannig-spikes",
+              "text": "Town → Dannig → Verisium Spikes",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-journeys-end-return-freya",
+              "text": "Back to Journey's End → Freya",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-journeys-end-kill-omniphobia",
+              "text": "Totem → kill Omniphobia",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "act4-journeys-end-tujen-reward",
+              "text": "Talk to Tujen in town for reward",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/plunderers-point"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/plunderers-point",
+          "source_id": "plunderers-point",
+          "name": "Plunderer's Point",
+          "act": "act4",
+          "aliases": [
+            "Plunderer's Point",
+            "The Plunderer's Point"
+          ],
+          "tasks": [
+            {
+              "id": "act4-plunderers-point-torn-maps",
+              "text": "Give 4 maps to Makoru → sail → Dannig → Expedition",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Requires all 4 Torn Maps turned in at Kingsmarch — give to Makoru, sail, Dannig → Expedition"
+          ],
+          "next": [
+            "act4/arastas"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/arastas",
+          "source_id": "arastas",
+          "name": "Arastas",
+          "act": "act4",
+          "level_hint": "49-50",
+          "aliases": [
+            "Arastas",
+            "The Arastas"
+          ],
+          "tasks": [
+            {
+              "id": "act4-arastas-lorandis",
+              "text": "Missionari Lorandis → follow → destroy shield",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-arastas-bells",
+              "text": "Evening/Morning Bells",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "3 Regals each",
+                  "kind": "currency"
+                }
+              ]
+            },
+            {
+              "id": "act4-arastas-kill-torvian",
+              "text": "Kill Torvian → enter Excavation",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv12",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "act4-arastas-enter-excavation",
+              "text": "Enter The Excavation",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/the-excavation"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/the-excavation",
+          "source_id": "the-excavation",
+          "name": "The Excavation",
+          "act": "act4",
+          "level_hint": "50-51",
+          "aliases": [
+            "The Excavation",
+            "The Excavation"
+          ],
+          "tasks": [
+            {
+              "id": "act4-excavation-kill-benedictus",
+              "text": "Kill Benedictus",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-excavation-talk-hooded-one",
+              "text": "Talk to Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-excavation-sail-ngakanu",
+              "text": "Sail to Ngakanu",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/ngakanu"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/ngakanu",
+          "source_id": "ngakanu",
+          "name": "Ngakanu",
+          "act": "act4",
+          "level_hint": "51",
+          "aliases": [
+            "Ngakanu",
+            "The Ngakanu"
+          ],
+          "tasks": [
+            {
+              "id": "act4-ngakanu-navigate-maze",
+              "text": "Navigate maze → Heart of the Tribe",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-ngakanu-kill-tavaki",
+              "text": "Kill Tavaki",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-ngakanu-tp-rhodri",
+              "text": "TP town → Rhodri → sail to final",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "act4-ngakanu-mad-butcher",
+              "text": "Harano, the Meat Carver (Mad Butcher) at the start of the area",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Spirit Gem Lv13",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "act4/act4-finale"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act4/act4-finale",
+          "source_id": "act4-finale",
+          "name": "Act IV Finale",
+          "act": "act4",
+          "level_hint": "52",
+          "aliases": [
+            "Act IV Finale",
+            "The Act IV Finale"
+          ],
+          "tasks": [
+            {
+              "id": "act4-finale-kill-zarokh",
+              "text": "Kill Zarokh (Final Act 4 Boss)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": []
+            },
+            {
+              "id": "act4-finale-talk-hooded-one",
+              "text": "Return, talk to Hooded One → Interludes unlock",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    },
+    {
+      "id": "interludes",
+      "name": "Interludes",
+      "zones": [
+        {
+          "id": "interludes/holten",
+          "source_id": "holten",
+          "name": "Holten",
+          "act": "interludes",
+          "level_hint": "52-53",
+          "aliases": [
+            "Holten",
+            "The Holten"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-holten-travel",
+              "text": "Travel to Holten (docks town) — talk to The Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-holten-soul-ferryman",
+              "text": "Visit Soul of the Ferryman (docks)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Greater Runes ~2000g",
+                  "kind": "item"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/wolvenhold"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/wolvenhold",
+          "source_id": "wolvenhold",
+          "name": "Wolvenhold",
+          "act": "interludes",
+          "level_hint": "52-53",
+          "aliases": [
+            "Wolvenhold",
+            "The Wolvenhold"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-wolvenhold-progress",
+              "text": "Progress through Wolvenhold",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-wolvenhold-kill-oswin",
+              "text": "Defeat Oswin, the Dread Warden",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/khari-crossing"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/khari-crossing",
+          "source_id": "khari-crossing",
+          "name": "Khari Crossing",
+          "act": "interludes",
+          "level_hint": "54-55",
+          "aliases": [
+            "Khari Crossing",
+            "The Khari Crossing"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-khari-crossing-travel",
+              "text": "Travel to Khari Crossing via The Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/khari-bazaar"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/khari-bazaar",
+          "source_id": "khari-bazaar",
+          "name": "Khari Bazaar",
+          "act": "interludes",
+          "level_hint": "54-55",
+          "aliases": [
+            "Khari Bazaar",
+            "The Khari Bazaar"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-khari-kill-akthi-anundr",
+              "text": "Slay Akthi & Anundr (Worm + Scorpion)",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "interludes-khari-talk-risu",
+              "text": "Talk to Risu after the fight",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-khari-torbek",
+              "text": "Visit Torbek in Khari Crossing",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Discount rare caster weapons",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "interludes-khari-skullmaw",
+              "text": "Enter Skullmaw Stairway via Khari Crossing",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-khari-molten-gift",
+              "text": "Activate Molten One's Gift — find seals, reset instance if bugged",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+5% Maximum Life",
+                  "kind": "perm"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/qimah"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/qimah",
+          "source_id": "qimah",
+          "name": "Qimah",
+          "act": "interludes",
+          "level_hint": "54-55",
+          "aliases": [
+            "Qimah",
+            "The Qimah"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-qimah-orbala-pillar",
+              "text": "Use Orbala's Pillar — select 1 of 7 Boons",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Permanent Boon (swappable)",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "interludes-qimah-reservoir",
+              "text": "Qimah Reservoir Sacred Wells",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Currency (Exalt/Alchemy via Vials)",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "interludes-qimah-sel-khari",
+              "text": "Enter Sel Khari Sanctuary, place Baryas of Rageen & Yoon on pedestals",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Rare Ring / Amulet / Jewel",
+                  "kind": "item"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Orbala's Boon is swappable at any time — return to the pillar"
+          ],
+          "next": [
+            "interludes/mount-kriar"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/mount-kriar",
+          "source_id": "mount-kriar",
+          "name": "Mount Kriar",
+          "act": "interludes",
+          "level_hint": "55-58",
+          "aliases": [
+            "Mount Kriar",
+            "The Mount Kriar"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-mount-kriar-travel",
+              "text": "Travel to Mount Kriar via The Hooded One",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-mount-kriar-ancient-monument",
+              "text": "Find Ancient Monument in Ashen Forest",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Skill Gem Lv14",
+                  "kind": "gem"
+                }
+              ]
+            },
+            {
+              "id": "interludes-mount-kriar-beacons",
+              "text": "Find & energise the second set of 6 Ancient Beacons (Fate of the Vaal)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/kriar-village"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/kriar-village",
+          "source_id": "kriar-village",
+          "name": "Kriar Village",
+          "act": "interludes",
+          "level_hint": "55-58",
+          "aliases": [
+            "Kriar Village",
+            "The Kriar Village"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-kriar-village-kill-lythara",
+              "text": "Slay Lythara, the Wayward Spear",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+40 Spirit",
+                  "kind": "perm"
+                },
+                {
+                  "text": "Spirit Gem Lv14",
+                  "kind": "gem"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/howling-caves"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/howling-caves",
+          "source_id": "howling-caves",
+          "name": "Howling Caves",
+          "act": "interludes",
+          "level_hint": "55-58",
+          "aliases": [
+            "Howling Caves",
+            "The Howling Caves"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-howling-caves-travel",
+              "text": "Travel to Glacial Tarn → enter Howling Caves",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            },
+            {
+              "id": "interludes-howling-caves-kill-yeti",
+              "text": "Defeat The Abominable Yeti",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            }
+          ],
+          "notes": [],
+          "next": [
+            "interludes/kriar-peaks"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/kriar-peaks",
+          "source_id": "kriar-peaks",
+          "name": "Kriar Peaks",
+          "act": "interludes",
+          "level_hint": "55-58",
+          "aliases": [
+            "Kriar Peaks",
+            "The Kriar Peaks"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-kriar-peaks-elder-maddox",
+              "text": "Locate Elder Maddox (10–11 o'clock)",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Free Unique Item",
+                  "kind": "item"
+                }
+              ]
+            },
+            {
+              "id": "interludes-kriar-peaks-doryani-contingency",
+              "text": "Doryani's Contingency (far right)",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Titan Rock Catafract (unique chest)",
+                  "kind": "item"
+                }
+              ]
+            }
+          ],
+          "notes": [
+            "Elder Maddox is at 10–11 o'clock position. Doryani's Contingency is far right."
+          ],
+          "next": [
+            "interludes/interludes-completion"
+          ],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "interludes/interludes-completion",
+          "source_id": "interludes-completion",
+          "name": "All Interludes Complete",
+          "act": "interludes",
+          "aliases": [
+            "All Interludes Complete",
+            "The All Interludes Complete"
+          ],
+          "tasks": [
+            {
+              "id": "interludes-completion-talk-hooded-one",
+              "text": "Talk to The Hooded One",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 Skill Points",
+                  "kind": "perm"
+                }
+              ]
+            },
+            {
+              "id": "interludes-completion-endgame",
+              "text": "Endgame Atlas / Maps unlock at Lvl 58–60",
+              "required": false,
+              "optional": false,
+              "boss": false,
+              "rewards": []
+            }
+          ],
+          "notes": [
+            "Talk to The Hooded One after finishing all 3 interludes"
+          ],
+          "next": [],
+          "edge_type": "guide_order_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    }
+  ]
+}

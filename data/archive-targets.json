@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "priority": "Game-rendered Tab map, icons, Atlas and camera",
+  "requested_style": {
+    "unexplored_tint": "light_blue",
+    "tab_map": "revealed_terrain_with_native_icons",
+    "camera": "adjustable_distance",
+    "fov_angle": "unverified"
+  },
+  "source": {
+    "url": "https://github.com/kengzzzz/tiny-poe2smoother/tree/1115d94d4e246ec6ad78bf6457ed572c8062ad9b/src/patches",
+    "commit": "1115d94d4e246ec6ad78bf6457ed572c8062ad9b"
+  },
+  "exact_assets": [
+    {
+      "feature": "camera",
+      "path": "metadata/characters/character.ot",
+      "local_transform": "numeric_distance_argument"
+    },
+    {
+      "feature": "minimap_reveal",
+      "path": "shaders/minimap_visibility_pixel.hlsl",
+      "local_transform": "visibility_floor_before_return"
+    },
+    {
+      "feature": "minimap_blue_fog",
+      "path": "shaders/minimap_blending_pixel.hlsl",
+      "local_transform": "visibility_conditioned_rgb_tint"
+    },
+    {
+      "feature": "atlas_fog",
+      "path": "metadata/materials/environment/worldmap/worldmap_fogofwar.fxgraph",
+      "local_transform": "clear_unique_nodes_and_links_arrays"
+    },
+    {
+      "feature": "map-icons",
+      "path": "shaders/minimap_pixel.hlsl",
+      "local_transform": "native_icon_visibility_preserving_alpha_override"
+    },
+    {
+      "feature": "map-icons",
+      "path": "shaders/minimap_vertex.hlsl",
+      "local_transform": "remove_visibility_position_scaling"
+    },
+    {
+      "feature": "map-icons",
+      "path": "shaders/minimap_projected_vertex.hlsl",
+      "local_transform": "remove_visibility_position_scaling"
+    }
+  ],
+  "candidate_queries": [
+    "minimap",
+    "checkpoint",
+    "breach",
+    "waypoint",
+    "worldmap",
+    "mapicon",
+    "minimapicon",
+    "metadata/characters/",
+    "metadata/environmentsettings/",
+    ".otc",
+    "waterwheelvial",
+    "spiritdraught3",
+    "cradlescroll"
+  ],
+  "candidate_policy": "Shared native icon visibility shaders inspected on installed build; strict transforms implemented. Individual icon-category filtering and unsubmitted distant entities remain unverified."
+}

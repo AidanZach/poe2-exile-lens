@@ -1,0 +1,9 @@
+Rarity: Rare
+Hollow Step
+Wrapped Boots
+--------
+Item Level: 22
+--------
++20 to maximum Life
+20% increased Movement Speed
++15% to Fire Resistance

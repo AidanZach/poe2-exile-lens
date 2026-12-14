@@ -1,0 +1,22 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT} from '../app/core.mjs';
+import {installedBuild} from '../app/game-build.mjs';
+import {createPatchEngine} from '../app/patch-engine.mjs';
+import {makeArchive,camera} from './archive-fixture.mjs';
+test('Steam update recovery preserves the new index, retires only the old transaction and requires new staging',async t=>{
+ const base=path.join(ROOT,'state','tests');fs.mkdirSync(base,{recursive:true});const dir=fs.mkdtempSync(path.join(base,'build-update-'));
+ const steam=path.join(dir,'steamapps'),game=path.join(steam,'common','POE2','Bundles2');fs.mkdirSync(game,{recursive:true});
+ const manifest=path.join(steam,'appmanifest_2694490.acf');const build=(n,target=n)=>fs.writeFileSync(manifest,`"AppState" { "appid" "2694490" "installdir" "POE2" "buildid" "${n}" "TargetBuildID" "${target}" }`);build('1');
+ const entries=[['metadata/characters/character.ot',camera]],f=makeArchive(game,{entries}),engine=createPatchEngine({guard:async()=>{}}),profile={index_path:f.index,zoom:1.8,enabled:['camera']};
+ t.after(async()=>{for(const s of (await engine.status(f.index)).stages){const p=path.join(ROOT,'state','patches',s.id);assert.ok(fs.realpathSync(p).startsWith(fs.realpathSync(path.join(ROOT,'state','patches'))+path.sep));fs.rmSync(p,{recursive:true});}assert.ok(fs.realpathSync(dir).startsWith(fs.realpathSync(base)+path.sep));fs.rmSync(dir,{recursive:true});});
+ assert.equal(installedBuild(f.index).build_id,'1');const first=await engine.stage(profile);await engine.apply(first.id);assert.equal((await engine.verify(first.id)).resource_count,1);
+ const newer=Buffer.from(camera.toString('utf16le').replace('OtherAction();','NewBuildAction();'),'utf16le');makeArchive(game,{entries:[[entries[0][0],newer]]});const originalNewIndex=fs.readFileSync(f.index);
+ await assert.rejects(engine.recheck(profile),/completed Steam build change/);build('1','2');await assert.rejects(engine.recheck(profile),/completed Steam build change/);
+ build('2');const status=(await engine.status(f.index)).stages.find(x=>x.id===first.id);assert.equal(status.can_recheck,true);assert.equal(status.can_restore,false);
+ const prepared=await engine.recheck(profile);assert.equal(prepared.status,'ready_for_test');assert.equal(prepared.game_build.build_id,'2');assert.deepEqual(fs.readFileSync(f.index),originalNewIndex);
+ assert.equal((await engine.status(f.index)).stages.find(x=>x.id===first.id).transaction.state,'superseded_by_update');await assert.rejects(engine.restore(first.id),/superseded build/);
+ assert.ok(fs.existsSync(path.join(game,first.archive.bundle_filename)));await engine.apply(prepared.id);await engine.restore(prepared.id);assert.deepEqual(fs.readFileSync(f.index),originalNewIndex);
+});

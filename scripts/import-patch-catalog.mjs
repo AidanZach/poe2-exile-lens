@@ -1,0 +1,13 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {ROOT,readJson} from '../app/core.mjs';
+const index=readJson(path.join(ROOT,'REPOSITORY_INDEX.json'));const repo=index.repositories.find(r=>r.repository==='kengzzzz/tiny-poe2smoother');
+const source=fs.readFileSync(path.join(repo.local_path,'src/patches/catalog.rs'),'utf8');
+const block=source.slice(source.indexOf('pub fn all_patches()'),source.indexOf('const fn on('));
+const groups={'camera':'Camera & map','minimap':'Camera & map','atlas-fog':'Camera & map','atmosphere':'Environment','shadow':'Environment','light':'Environment','post-process':'Environment','black-screen':'Environment','effects':'Effects','particles':'Effects','delirium':'Effects','mtx-soft':'Effects','disable-sounds':'Sound','skill-sounds':'Sound','monster-sounds':'Sound','color-mods':'Interface','compact-mod-lines':'Interface','monster-hp-bar':'Interface'};
+const patches=[...block.matchAll(/name: "([^"]+)",\s+title: "([^"]+)",\s+description: "([^"]+)"/g)].map(m=>({id:m[1],title:m[2],description:m[3],group:groups[m[1]],source_support:'implementation_present',local_status:m[1]==='camera'?'extracted_asset_staging':'integration_pending',live_apply:false}));
+if(patches.length!==18)throw new Error('Patch catalog changed; manual review required');
+const result={schema_version:1,source:{repository:repo.repository,url:repo.url,commit:repo.commit,file:'src/patches/catalog.rs',license:'MIT; codec dependencies have separate terms'},patches,unverified:[{id:'encounter-icons',title:'Encounter / minimap icons',reason:'Shown in commercial references; no verified equivalent integrated.'},{id:'fov-angle',title:'Independent FOV angle',reason:'Camera source changes zoom distance, not an independently verified FOV angle.'}]};
+fs.writeFileSync(path.join(ROOT,'data/patches.json'),JSON.stringify(result,null,2)+'\n');
+fs.copyFileSync(path.join(repo.local_path,'LICENSE'),path.join(ROOT,'third_party/tiny-poe2smoother-LICENSE.txt'));
+console.log(JSON.stringify({patches:patches.length,source:result.source.commit}));

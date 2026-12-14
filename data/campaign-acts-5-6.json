@@ -1,0 +1,2310 @@
+{
+  "schema_version": 2,
+  "dataset_version": "acts5-6-1.0-research-2026-12-13",
+  "target_patch": "1.0.0",
+  "game_build_compatibility": "unverified",
+  "locale": "en",
+  "authorship": "Original concise reference cues; no upstream walkthrough prose or images copied.",
+  "sources": [
+    {
+      "id": "act5",
+      "title": "PoE2DB — Act 5",
+      "url": "https://poe2db.tw/us/Act_5",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "act6",
+      "title": "PoE2DB — Act 6 area and quest tables",
+      "url": "https://poe2db.tw/us/Act_6",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "siege",
+      "title": "The Siege of Oriath",
+      "url": "https://poe2db.tw/us/The_Siege_of_Oriath",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "supply",
+      "title": "Restoring the Supply",
+      "url": "https://poe2db.tw/us/Restoring_the_Supply",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "veronica",
+      "title": "Dear Veronica",
+      "url": "https://poe2db.tw/us/Dear_Veronica",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "pleasure",
+      "title": "Pleasure and Pain",
+      "url": "https://poe2db.tw/us/Pleasure_and_Pain",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "blighted",
+      "title": "The Blighted",
+      "url": "https://poe2db.tw/us/The_Blighted",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "rat",
+      "title": "The Rat Eater",
+      "url": "https://poe2db.tw/us/The_Rat_Eater",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "arms",
+      "title": "A Call to Arms — Act 5 section",
+      "url": "https://poe2db.tw/us/A_Call_to_Arms",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "servants",
+      "title": "Eternal Servants",
+      "url": "https://poe2db.tw/us/Eternal_Servants",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "blood",
+      "title": "Blood Beneath the Tombs",
+      "url": "https://poe2db.tw/us/Blood_Beneath_the_Tombs",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "pinned",
+      "title": "Pinned Down — incomplete quest record",
+      "url": "https://poe2db.tw/us/Pinned_Down",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "asala",
+      "title": "Saving the Sekhema",
+      "url": "https://poe2db.tw/us/Saving_the_Sekhema",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "doryani",
+      "title": "Saving the Thaumaturge",
+      "url": "https://poe2db.tw/us/Saving_the_Thaumaturge",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "tavakai",
+      "title": "Saving the Chieftain",
+      "url": "https://poe2db.tw/us/Saving_the_Chieftain",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "edge",
+      "title": "The Edge of Oblivion",
+      "url": "https://poe2db.tw/us/The_Edge_of_Oblivion",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "guide5",
+      "title": "Act 5 walkthrough — pathofexile.gg",
+      "url": "https://pathofexile.gg/path-of-exile-2-act-5-walkthrough/",
+      "checked_at": "2026-12-13",
+      "kind": "community_guide",
+      "local_client_verified": false
+    },
+    {
+      "id": "guide6",
+      "title": "Act 6 walkthrough — pathofexile.gg",
+      "url": "https://pathofexile.gg/path-of-exile-2-act-6-walkthrough/",
+      "checked_at": "2026-12-13",
+      "kind": "community_guide",
+      "local_client_verified": false
+    },
+    {
+      "id": "audit",
+      "title": "Reward disagreement audit — BuffForge",
+      "url": "https://buffforge.com/path-of-exile-2/campaign-checklist/",
+      "checked_at": "2026-12-13",
+      "kind": "community_guide",
+      "local_client_verified": false
+    },
+    {
+      "id": "exiledb",
+      "title": "ExileDB campaign data — claimed client build 1.0.0.2",
+      "url": "https://exiledb.com/tools/campaign",
+      "checked_at": "2026-12-13",
+      "kind": "community_guide",
+      "local_client_verified": false
+    },
+    {
+      "id": "vial",
+      "title": "Mysterious Vial metadata",
+      "url": "https://poe2db.tw/us/Mysterious_Vial",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "skull",
+      "title": "Gemcrust Skull metadata",
+      "url": "https://poe2db.tw/us/Gemcrust_Skull",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "doctrine",
+      "title": "Twilight Doctrine metadata",
+      "url": "https://poe2db.tw/us/Twilight_Doctrine",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "estate",
+      "title": "Garrisoned Estate",
+      "url": "https://poe2db.tw/us/Garrisoned_Estate",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "watchtower",
+      "title": "Twilight Watchtower variants",
+      "url": "https://poe2db.tw/us/Twilight_Watchtower",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "quarry",
+      "title": "Enslavement Quarry",
+      "url": "https://poe2db.tw/us/Enslavement_Quarry",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "temple",
+      "title": "Heretical Temple",
+      "url": "https://poe2db.tw/us/Heretical_Temple",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "beast",
+      "title": "The Beast — multiple forms",
+      "url": "https://poe2db.tw/us/The_Beast",
+      "checked_at": "2026-12-13",
+      "kind": "published_game_data",
+      "local_client_verified": false
+    },
+    {
+      "id": "installed-reward-audit",
+      "title": "Installed Steam build 27353744 — quest item and reward table audit",
+      "url": "local:campaign-installed",
+      "checked_at": "2026-12-13",
+      "kind": "installed_game_data",
+      "local_client_verified": true
+    },
+    {
+      "id": "user-video-act5",
+      "title": "POE2guides — Act 5 permanent buffs, verified by user",
+      "url": "https://www.youtube.com/watch?v=ni300S-kN-s",
+      "checked_at": "2026-12-13",
+      "kind": "user_verified_video_reference",
+      "independently_viewed": false,
+      "local_client_verified": false
+    },
+    {
+      "id": "user-video-act6",
+      "title": "POE2guides — Act 6 permanent rewards, verified by user",
+      "url": "https://www.youtube.com/watch?v=7_ZybvLkVak",
+      "checked_at": "2026-12-13",
+      "kind": "user_verified_video_reference",
+      "independently_viewed": false,
+      "local_client_verified": false
+    },
+    {
+      "id": "user-video-beast",
+      "title": "Recoil Mojo — The Beast boss guide, supplied by user",
+      "url": "https://www.youtube.com/watch?v=24kBxKCO21Q",
+      "checked_at": "2026-12-13",
+      "kind": "user_verified_video_reference",
+      "independently_viewed": false,
+      "local_client_verified": false
+    },
+    {
+      "id": "user-video-walkthrough",
+      "title": "ZiggyD — Acts 5 and 6 first playthrough, supplied by user",
+      "url": "https://www.youtube.com/watch?v=miC-5JEQv-g",
+      "checked_at": "2026-12-13",
+      "kind": "user_verified_video_reference",
+      "independently_viewed": false,
+      "local_client_verified": false
+    }
+  ],
+  "automation": {
+    "zone_follow": "unique_local_log_alias",
+    "task_completion": "unknown_until_exact_local_event_mapping",
+    "reward_claims": "never_infer_from_visits_or_bosses",
+    "geometry": "unknown"
+  },
+  "acts": [
+    {
+      "id": "act5",
+      "name": "Act V · Oriath",
+      "zones": [
+        {
+          "id": "act5/oriath-harbour",
+          "source_id": "oriath-harbour",
+          "name": "Oriath Harbour",
+          "act": "act5",
+          "area_level": 54,
+          "level_hint": "54",
+          "role": "main",
+          "aliases": [
+            "Oriath Harbour"
+          ],
+          "tasks": [
+            {
+              "id": "act5-oriath-harbour-arrival",
+              "text": "Hooded One → free Cedrus → Odyg.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Odyg, the Watch Sergeant"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/hideaway"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/hideaway",
+          "source_id": "hideaway",
+          "name": "The Hideaway",
+          "act": "act5",
+          "area_level": 60,
+          "level_hint": "60",
+          "role": "town",
+          "aliases": [
+            "The Hideaway",
+            "Hideaway"
+          ],
+          "tasks": [
+            {
+              "id": "act5-hideaway-briefing",
+              "text": "Speak with Cedrus and the Hooded One.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-hideaway-well",
+              "text": "Ask Elwynian about the well; return here for the Vial after repairing the supply.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "supply"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-hideaway-veronica",
+              "text": "Return Veronica to Cedrus or Elwynian; use the reward book.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 weapon-set passive points",
+                  "kind": "perm",
+                  "stat": "weapon_set_passive_points",
+                  "value": 2,
+                  "source_refs": [
+                    "veronica",
+                    "guide5"
+                  ],
+                  "evidence": "corroborated_published_reference"
+                }
+              ],
+              "source_refs": [
+                "veronica"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-hideaway-varric",
+              "text": "Varric offers additional battles when their quests become available.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "arms",
+                "servants"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Town return point for several quests; a visit does not establish which rewards you have claimed."
+          ],
+          "bosses": [],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/slums-of-theopolis"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/slums-of-theopolis",
+          "source_id": "slums-of-theopolis",
+          "name": "Slums of Theopolis",
+          "act": "act5",
+          "area_level": 54,
+          "level_hint": "54",
+          "role": "main",
+          "aliases": [
+            "Slums of Theopolis"
+          ],
+          "tasks": [
+            {
+              "id": "act5-slums-of-theopolis-cisterns",
+              "text": "Continue toward the Cisterns.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "No waypoint shown in the published area table."
+          ],
+          "bosses": [
+            "Ursea, Matron of the Slumborn"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/cisterns"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/cisterns",
+          "source_id": "cisterns",
+          "name": "The Cisterns",
+          "act": "act5",
+          "area_level": 55,
+          "level_hint": "55",
+          "role": "main",
+          "aliases": [
+            "The Cisterns",
+            "Cisterns"
+          ],
+          "tasks": [
+            {
+              "id": "act5-cisterns-vermin",
+              "text": "Defeat the Vermin Lord.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-cisterns-waterwheel",
+              "text": "Clear Roach Nests at the Waterwheel; return to Elwynian and drink the Mysterious Vial.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+5% maximum Life",
+                  "kind": "perm",
+                  "stat": "maximum_life_percent",
+                  "value": 5,
+                  "source_refs": [
+                    "guide5",
+                    "audit"
+                  ],
+                  "evidence": "corroborated_published_reference",
+                  "item": "Mysterious Vial"
+                }
+              ],
+              "source_refs": [
+                "supply",
+                "guide5",
+                "vial"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-cisterns-rafe",
+              "text": "Investigate Rafe’s forbidden-treasure lead here.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "rat"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "The Vermin Lord"
+          ],
+          "source_refs": [
+            "act5",
+            "user-video-act5"
+          ],
+          "next": [
+            "act5/plaza-of-patrons"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/plaza-of-patrons",
+          "source_id": "plaza-of-patrons",
+          "name": "Plaza of Patrons",
+          "act": "act5",
+          "area_level": 55,
+          "level_hint": "55",
+          "role": "main",
+          "aliases": [
+            "Plaza of Patrons"
+          ],
+          "tasks": [
+            {
+              "id": "act5-plaza-of-patrons-arena",
+              "text": "Speak with summoned Cedrus about Veronica; detour to the Grand Arena for the reward.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "veronica"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-plaza-of-patrons-pantheon",
+              "text": "Continue to the Pantheon.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "The Profane Colossus"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/eternal-pantheon",
+            "act5/grand-arena"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/grand-arena",
+          "source_id": "grand-arena",
+          "name": "The Grand Arena",
+          "act": "act5",
+          "area_level": 56,
+          "level_hint": "56",
+          "role": "reward_branch",
+          "aliases": [
+            "The Grand Arena",
+            "Grand Arena"
+          ],
+          "tasks": [
+            {
+              "id": "act5-grand-arena-thrax",
+              "text": "Kill Thrax and collect Veronica. Return to the Hideaway for the book.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "veronica"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Thrax, Cyclops of Trarthus"
+          ],
+          "source_refs": [
+            "act5",
+            "user-video-act5"
+          ],
+          "next": [
+            "act5/hideaway",
+            "act5/plaza-of-patrons"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/eternal-pantheon",
+          "source_id": "eternal-pantheon",
+          "name": "Eternal Pantheon",
+          "act": "act5",
+          "area_level": 56,
+          "level_hint": "56",
+          "role": "main",
+          "aliases": [
+            "Eternal Pantheon"
+          ],
+          "tasks": [
+            {
+              "id": "act5-eternal-pantheon-innocence",
+              "text": "Temple of Innocence: summon companions, follow them, speak to Innocence.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Phanos, Last Disciple of Auria"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/hallowed-tombs"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/hallowed-tombs",
+          "source_id": "hallowed-tombs",
+          "name": "The Hallowed Tombs",
+          "act": "act5",
+          "area_level": 56,
+          "level_hint": "56",
+          "role": "main",
+          "aliases": [
+            "The Hallowed Tombs",
+            "Hallowed Tombs"
+          ],
+          "tasks": [
+            {
+              "id": "act5-hallowed-tombs-gardens",
+              "text": "Continue to Cecilia’s gardens.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-hallowed-tombs-crypt",
+              "text": "Optional Spirit detour: Blighted Crypt.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "blighted",
+                "guide5"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-hallowed-tombs-blood",
+              "text": "If Blood Beneath the Tombs appears: summon Varric, use the Blood Basin, defeat the Sanguar Acolyte.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "blood"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Blood Beneath the Tombs has published interaction steps; its precise spawn/unlock conditions remain unverified."
+          ],
+          "bosses": [
+            "Caelus, Blighted Knight"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/gardens-of-cecilia",
+            "act5/blighted-crypt"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/blighted-crypt",
+          "source_id": "blighted-crypt",
+          "name": "Blighted Crypt",
+          "act": "act5",
+          "area_level": 58,
+          "level_hint": "58",
+          "role": "reward_branch",
+          "aliases": [
+            "Blighted Crypt"
+          ],
+          "tasks": [
+            {
+              "id": "act5-blighted-crypt-blight",
+              "text": "Summon Elwynian; clear the Blight encounter through the Heart and Blighted Revulsion.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "blighted"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-blighted-crypt-skull",
+              "text": "Collect and consume the Gemcrust Skull; return to Elwynian for the gem reward.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+40 Spirit",
+                  "kind": "perm",
+                  "stat": "spirit",
+                  "value": 40,
+                  "source_refs": [
+                    "guide5",
+                    "audit"
+                  ],
+                  "evidence": "corroborated_published_reference",
+                  "item": "Gemcrust Skull"
+                },
+                {
+                  "text": "Level 14 Uncut Skill Gem",
+                  "kind": "item",
+                  "source_refs": [
+                    "blighted"
+                  ]
+                }
+              ],
+              "source_refs": [
+                "blighted",
+                "skull"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Heart of the Blight",
+            "Blighted Revulsion"
+          ],
+          "source_refs": [
+            "act5",
+            "blighted",
+            "user-video-act5"
+          ],
+          "next": [
+            "act5/hallowed-tombs"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/gardens-of-cecilia",
+          "source_id": "gardens-of-cecilia",
+          "name": "Gardens of Cecilia",
+          "act": "act5",
+          "area_level": 57,
+          "level_hint": "57",
+          "role": "main",
+          "aliases": [
+            "Gardens of Cecilia"
+          ],
+          "tasks": [
+            {
+              "id": "act5-gardens-of-cecilia-estates",
+              "text": "Continue to the Fallen Estates.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/fallen-estates"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/fallen-estates",
+          "source_id": "fallen-estates",
+          "name": "Fallen Estates",
+          "act": "act5",
+          "area_level": 57,
+          "level_hint": "57",
+          "role": "main",
+          "aliases": [
+            "Fallen Estates"
+          ],
+          "tasks": [
+            {
+              "id": "act5-fallen-estates-gate",
+              "text": "At the gate, summon Cedrus and Elwynian; speak with Cedrus.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-fallen-estates-den",
+              "text": "Optional book detour: Den of Pleasure.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "pleasure"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/estate-high-templar",
+            "act5/den-of-pleasure"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/den-of-pleasure",
+          "source_id": "den-of-pleasure",
+          "name": "Den of Pleasure",
+          "act": "act5",
+          "area_level": 59,
+          "level_hint": "59",
+          "role": "reward_branch",
+          "aliases": [
+            "Den of Pleasure"
+          ],
+          "tasks": [
+            {
+              "id": "act5-den-of-pleasure-armando",
+              "text": "Defeat Armando; collect and use the Book of Specialisation.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [
+                {
+                  "text": "+2 weapon-set passive points",
+                  "kind": "perm",
+                  "stat": "weapon_set_passive_points",
+                  "value": 2,
+                  "source_refs": [
+                    "guide5",
+                    "audit"
+                  ],
+                  "evidence": "corroborated_published_reference"
+                },
+                {
+                  "text": "5 Rogue’s Markers",
+                  "kind": "item",
+                  "source_refs": [
+                    "act5"
+                  ]
+                }
+              ],
+              "source_refs": [
+                "pleasure"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Published quest entrances: Fallen Estates or the Undercroft."
+          ],
+          "bosses": [
+            "Armando, the Showman"
+          ],
+          "source_refs": [
+            "act5",
+            "user-video-act5"
+          ],
+          "next": [
+            "act5/fallen-estates",
+            "act5/undercroft"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/estate-high-templar",
+          "source_id": "estate-high-templar",
+          "name": "Estate of the High Templar",
+          "act": "act5",
+          "area_level": 58,
+          "level_hint": "58",
+          "role": "main",
+          "aliases": [
+            "Estate of the High Templar"
+          ],
+          "tasks": [
+            {
+              "id": "act5-estate-high-templar-busts",
+              "text": "Elwynian → collect four busts → dining-room plinths.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-estate-high-templar-siro",
+              "text": "Defeat Siro; descend.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Siro, the Tortured Beast"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/undercroft"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/undercroft",
+          "source_id": "undercroft",
+          "name": "The Undercroft",
+          "act": "act5",
+          "area_level": 58,
+          "level_hint": "58",
+          "role": "main",
+          "aliases": [
+            "The Undercroft",
+            "Undercroft"
+          ],
+          "tasks": [
+            {
+              "id": "act5-undercroft-cradle",
+              "text": "Continue to the Cradle.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-undercroft-rafe",
+              "text": "Find the Deranged Man/Rafe at the prison. Ask about all three leads: Crypt, Den, Cisterns.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "rat"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/cradle-nine",
+            "act5/den-of-pleasure"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/cradle-nine",
+          "source_id": "cradle-nine",
+          "name": "Cradle of the Nine",
+          "act": "act5",
+          "area_level": 59,
+          "level_hint": "59",
+          "role": "main",
+          "aliases": [
+            "Cradle of the Nine"
+          ],
+          "tasks": [
+            {
+              "id": "act5-cradle-nine-ceremony",
+              "text": "Summon Cedrus; witness the ceremony; speak with Essie.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-cradle-nine-paulius",
+              "text": "Defeat Paulius; investigate the sarcophagus and complete the Transference conversations.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act5-cradle-nine-doctrine",
+              "text": "Collect and consume Twilight Doctrine for experience.",
+              "required": false,
+              "optional": true,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "Experience; amount not verified",
+                  "kind": "xp",
+                  "source_refs": [
+                    "guide5"
+                  ]
+                }
+              ],
+              "source_refs": [
+                "doctrine",
+                "guide5"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Paulius, Protector of the Nine"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/procession-hall"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/procession-hall",
+          "source_id": "procession-hall",
+          "name": "The Procession Hall",
+          "act": "act5",
+          "area_level": 59,
+          "level_hint": "59",
+          "role": "main",
+          "aliases": [
+            "The Procession Hall",
+            "Procession Hall"
+          ],
+          "tasks": [
+            {
+              "id": "act5-procession-hall-nero",
+              "text": "Defeat Nero.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Nero, Pontifex of Utopia"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/noble-terraces"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/noble-terraces",
+          "source_id": "noble-terraces",
+          "name": "Noble Terraces",
+          "act": "act5",
+          "area_level": 60,
+          "level_hint": "60",
+          "role": "main",
+          "aliases": [
+            "Noble Terraces"
+          ],
+          "tasks": [
+            {
+              "id": "act5-noble-terraces-magnus",
+              "text": "Sea Gate: witness speech, defeat Magnus, use lever.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Magnus, Gavel of the Saviour"
+          ],
+          "source_refs": [
+            "act5"
+          ],
+          "next": [
+            "act5/square-saviour"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/square-saviour",
+          "source_id": "square-saviour",
+          "name": "Square of the Saviour",
+          "act": "act5",
+          "area_level": 60,
+          "level_hint": "60",
+          "role": "main",
+          "aliases": [
+            "Square of the Saviour"
+          ],
+          "tasks": [
+            {
+              "id": "act5-square-saviour-lumerius",
+              "text": "Hooded One → defeat Lumerius → witness Oriana’s arrival.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "siege"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Fight preparation: lightning and fire resistance; physical mitigation for the first phase."
+          ],
+          "bosses": [
+            "Lumerius, the Saviour"
+          ],
+          "source_refs": [
+            "act5",
+            "guide5"
+          ],
+          "next": [
+            "act6/all-that-remains"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/enslavement-quarry",
+          "source_id": "enslavement-quarry",
+          "name": "Enslavement Quarry",
+          "act": "act5",
+          "area_level": 55,
+          "level_hint": "55",
+          "role": "additional_battle",
+          "aliases": [
+            "Enslavement Quarry"
+          ],
+          "tasks": [
+            {
+              "id": "act5-enslavement-quarry-valen",
+              "text": "Travel with Varric after gathering supplies. Defeat the troops and Valen; use the Quarry Key for treasury loot.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "arms"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Additional battle; do not treat it as a prerequisite for the main campaign."
+          ],
+          "bosses": [
+            "Valen, the Dread Carnifex"
+          ],
+          "source_refs": [
+            "quarry",
+            "arms"
+          ],
+          "next": [
+            "act5/hideaway",
+            "act5/twilight-watchtower"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/twilight-watchtower",
+          "source_id": "twilight-watchtower",
+          "name": "Twilight Watchtower",
+          "act": "act5",
+          "area_level": null,
+          "level_hint": "unknown",
+          "role": "additional_battle",
+          "aliases": [
+            "Twilight Watchtower"
+          ],
+          "tasks": [
+            {
+              "id": "act5-twilight-watchtower-pruvius",
+              "text": "Varric’s next battle leads here; defeat Pruvius.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "arms"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Published Act 5 variants have levels 57 and 60; actual variant must come from the local area event."
+          ],
+          "bosses": [
+            "Pruvius, the Unbroken"
+          ],
+          "source_refs": [
+            "watchtower",
+            "arms"
+          ],
+          "next": [
+            "act5/hideaway"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/garrisoned-estate",
+          "source_id": "garrisoned-estate",
+          "name": "Garrisoned Estate",
+          "act": "act5",
+          "area_level": 58,
+          "level_hint": "58",
+          "role": "additional_battle",
+          "aliases": [
+            "Garrisoned Estate"
+          ],
+          "tasks": [
+            {
+              "id": "act5-garrisoned-estate-tirox",
+              "text": "Gather supplies, travel with Varric, defeat Tirox. Use the Estate Key for the treasury.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "servants"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Tirox, Gemling Commander"
+          ],
+          "source_refs": [
+            "estate",
+            "servants"
+          ],
+          "next": [
+            "act5/hideaway",
+            "act5/heretical-temple"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act5/heretical-temple",
+          "source_id": "heretical-temple",
+          "name": "Heretical Temple",
+          "act": "act5",
+          "area_level": 60,
+          "level_hint": "60",
+          "role": "additional_battle",
+          "aliases": [
+            "Heretical Temple"
+          ],
+          "tasks": [
+            {
+              "id": "act5-heretical-temple-kyros",
+              "text": "Prepare Varric’s next battle and defeat Kyros. Use the Temple Key for treasury loot.",
+              "required": false,
+              "optional": true,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "servants"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [
+            "Kyros, the Ruptured"
+          ],
+          "source_refs": [
+            "temple",
+            "servants"
+          ],
+          "next": [
+            "act5/hideaway"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    },
+    {
+      "id": "act6",
+      "name": "Act VI · The Beast",
+      "zones": [
+        {
+          "id": "act6/all-that-remains",
+          "source_id": "all-that-remains",
+          "name": "All That Remains",
+          "act": "act6",
+          "area_level": 64,
+          "level_hint": "64",
+          "role": "town",
+          "aliases": [
+            "All That Remains"
+          ],
+          "tasks": [
+            {
+              "id": "act6-all-that-remains-hooded",
+              "text": "Consult the Hooded One before entering the Expanse.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "edge"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/corrupted-expanse"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/corrupted-expanse",
+          "source_id": "corrupted-expanse",
+          "name": "Corrupted Expanse",
+          "act": "act6",
+          "area_level": 61,
+          "level_hint": "61",
+          "role": "hub",
+          "aliases": [
+            "Corrupted Expanse"
+          ],
+          "tasks": [
+            {
+              "id": "act6-corrupted-expanse-dreams",
+              "text": "Rescue Asala, Doryani and Tavakai, then return to the Hooded One for Oriana’s path.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "guide6"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Three rescue branches share this hub. The guide does not require a particular order or infer rescues from visits."
+          ],
+          "bosses": [],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/asala-dream",
+            "act6/doryani-dream",
+            "act6/tavakai-dream",
+            "act6/oriana-dream"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/asala-dream",
+          "source_id": "asala-dream",
+          "name": "Asala's Dream",
+          "act": "act6",
+          "area_level": 61,
+          "level_hint": "61",
+          "role": "rescue_branch",
+          "aliases": [
+            "Asala's Dream"
+          ],
+          "tasks": [
+            {
+              "id": "act6-asala-dream-explore",
+              "text": "Find the Hooded One and follow the rescue quest.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "asala"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act6-asala-dream-rescue",
+              "text": "Defeat Asala, the Divine Sekhema; open the cocoon and speak to Asala.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "asala"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Opening the cocoon and the final conversation are separate from defeating the boss."
+          ],
+          "bosses": [
+            "Asala, the Divine Sekhema"
+          ],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/corrupted-expanse"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/doryani-dream",
+          "source_id": "doryani-dream",
+          "name": "Doryani's Dream",
+          "act": "act6",
+          "area_level": 61,
+          "level_hint": "61",
+          "role": "rescue_branch",
+          "aliases": [
+            "Doryani's Dream"
+          ],
+          "tasks": [
+            {
+              "id": "act6-doryani-dream-explore",
+              "text": "Find the Hooded One and follow the rescue quest.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "doryani"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act6-doryani-dream-rescue",
+              "text": "Defeat Doryani, the Prodigium; open the cocoon and speak to Doryani.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "doryani"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Opening the cocoon and the final conversation are separate from defeating the boss."
+          ],
+          "bosses": [
+            "Doryani, the Prodigium"
+          ],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/corrupted-expanse"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/tavakai-dream",
+          "source_id": "tavakai-dream",
+          "name": "Tavakai's Dream",
+          "act": "act6",
+          "area_level": 61,
+          "level_hint": "61",
+          "role": "rescue_branch",
+          "aliases": [
+            "Tavakai's Dream"
+          ],
+          "tasks": [
+            {
+              "id": "act6-tavakai-dream-explore",
+              "text": "Find the Hooded One and follow the rescue quest.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "tavakai"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act6-tavakai-dream-rescue",
+              "text": "Defeat Tavakai, the Ngakuramakoi; open the cocoon and speak to Tavakai.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "tavakai"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Opening the cocoon and the final conversation are separate from defeating the boss."
+          ],
+          "bosses": [
+            "Tavakai, the Ngakuramakoi"
+          ],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/corrupted-expanse"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/oriana-dream",
+          "source_id": "oriana-dream",
+          "name": "Oriana's Dream",
+          "act": "act6",
+          "area_level": 63,
+          "level_hint": "63",
+          "role": "main",
+          "aliases": [
+            "Oriana's Dream"
+          ],
+          "tasks": [
+            {
+              "id": "act6-oriana-dream-oriana",
+              "text": "Find and hear Oriana, then defeat Oriana, the Fractured.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "edge"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act6-oriana-dream-book",
+              "text": "Collect and use the reward book.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "text": "+2 weapon-set passive points",
+                  "kind": "perm",
+                  "stat": "weapon_set_passive_points",
+                  "value": 2,
+                  "source_refs": [
+                    "guide6",
+                    "audit"
+                  ],
+                  "evidence": "corroborated_published_reference"
+                }
+              ],
+              "source_refs": [
+                "guide6"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Requires the three rescue quests."
+          ],
+          "bosses": [
+            "Oriana, the Fractured"
+          ],
+          "source_refs": [
+            "act6",
+            "user-video-act6"
+          ],
+          "next": [
+            "act6/domain-beast"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null,
+          "prerequisites": [
+            "saving-the-sekhema",
+            "saving-the-thaumaturge",
+            "saving-the-chieftain"
+          ]
+        },
+        {
+          "id": "act6/domain-beast",
+          "source_id": "domain-beast",
+          "name": "Domain of the Beast",
+          "act": "act6",
+          "area_level": 64,
+          "level_hint": "64",
+          "role": "main",
+          "aliases": [
+            "Domain of the Beast"
+          ],
+          "tasks": [
+            {
+              "id": "act6-domain-beast-nexus",
+              "text": "Proceed to the Nexus; Essences are an optional encounter here.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "edge",
+                "act6"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [],
+          "bosses": [],
+          "source_refs": [
+            "act6"
+          ],
+          "next": [
+            "act6/nexus-nightmare"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/nexus-nightmare",
+          "source_id": "nexus-nightmare",
+          "name": "Nexus of Nightmare",
+          "act": "act6",
+          "area_level": 64,
+          "level_hint": "64",
+          "role": "main",
+          "aliases": [
+            "Nexus of Nightmare"
+          ],
+          "tasks": [
+            {
+              "id": "act6-nexus-nightmare-beast",
+              "text": "Defeat the Beast and finish the Hooded One scene. Claim the final reward from Doryani in the Ziggurat Refuge.",
+              "required": true,
+              "optional": false,
+              "boss": true,
+              "rewards": [],
+              "source_refs": [
+                "edge"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            },
+            {
+              "id": "act6-nexus-nightmare-endgame",
+              "text": "Use world-map travel to the Ziggurat Refuge.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [],
+              "source_refs": [
+                "edge"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Three forms: allow for fire, cold and lightning damage; move out of targeted attacks and use openings after slams.",
+            "Your verified 1.0 route places the reward handoff at Doryani in the Ziggurat Refuge; the installed quest links to the +2-point book."
+          ],
+          "bosses": [
+            "The Beast"
+          ],
+          "source_refs": [
+            "act6",
+            "edge",
+            "guide6",
+            "beast",
+            "audit"
+          ],
+          "next": [
+            "act6/ziggurat-refuge"
+          ],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        },
+        {
+          "id": "act6/ziggurat-refuge",
+          "source_id": "ziggurat-refuge",
+          "name": "The Ziggurat Refuge",
+          "act": "act6",
+          "area_level": 65,
+          "level_hint": "65",
+          "role": "endgame_handoff",
+          "aliases": [
+            "The Ziggurat Refuge",
+            "Ziggurat Refuge"
+          ],
+          "tasks": [
+            {
+              "id": "act6-ziggurat-refuge-doryani",
+              "text": "After defeating the Beast, speak to Doryani and claim the Book of Specialisation. Use it for the passive points, then follow his Atlas introduction.",
+              "required": true,
+              "optional": false,
+              "boss": false,
+              "rewards": [
+                {
+                  "kind": "perm",
+                  "text": "+2 Weapon Set Passive Skill Points",
+                  "stat": "weapon_set_passive_points",
+                  "value": 2,
+                  "source_refs": [
+                    "installed-reward-audit",
+                    "user-video-act6"
+                  ],
+                  "evidence": "installed_item_description_and_quest_reward_link"
+                }
+              ],
+              "source_refs": [
+                "edge",
+                "guide6",
+                "user-video-act6"
+              ],
+              "evidence": "published_reference",
+              "completion_policy": "requires_unambiguous_local_event"
+            }
+          ],
+          "notes": [
+            "Endgame handoff; visiting this town alone is not proof of campaign completion."
+          ],
+          "bosses": [],
+          "source_refs": [
+            "act6",
+            "user-video-act6"
+          ],
+          "next": [],
+          "edge_type": "guide_choices_not_geographic_adjacency",
+          "layout": null
+        }
+      ]
+    }
+  ],
+  "quests": [
+    {
+      "id": "the-siege-of-oriath",
+      "name": "The Siege of Oriath",
+      "act": 5,
+      "role": "main",
+      "coverage": "published_steps",
+      "source_refs": [
+        "siege"
+      ],
+      "completion": null
+    },
+    {
+      "id": "infiltrating-oriath",
+      "name": "Infiltrating Oriath",
+      "act": 5,
+      "role": "unresolved",
+      "coverage": "catalog_only",
+      "source_refs": [
+        "act5"
+      ],
+      "completion": null
+    },
+    {
+      "id": "restoring-the-supply",
+      "name": "Restoring the Supply",
+      "act": 5,
+      "role": "optional",
+      "coverage": "published_steps",
+      "source_refs": [
+        "supply"
+      ],
+      "completion": null
+    },
+    {
+      "id": "dear-veronica",
+      "name": "Dear Veronica",
+      "act": 5,
+      "role": "optional",
+      "coverage": "published_steps",
+      "source_refs": [
+        "veronica"
+      ],
+      "completion": null
+    },
+    {
+      "id": "pinned-down",
+      "name": "Pinned Down",
+      "act": 5,
+      "role": "unresolved",
+      "coverage": "reward_table_only",
+      "source_refs": [
+        "pinned"
+      ],
+      "completion": null
+    },
+    {
+      "id": "pleasure-and-pain",
+      "name": "Pleasure and Pain",
+      "act": 5,
+      "role": "optional",
+      "coverage": "published_steps",
+      "source_refs": [
+        "pleasure"
+      ],
+      "completion": null
+    },
+    {
+      "id": "the-blighted",
+      "name": "The Blighted",
+      "act": 5,
+      "role": "optional",
+      "coverage": "published_steps",
+      "source_refs": [
+        "blighted"
+      ],
+      "completion": null
+    },
+    {
+      "id": "a-call-to-arms",
+      "name": "A Call to Arms",
+      "act": 5,
+      "role": "additional_battle",
+      "coverage": "published_steps",
+      "source_refs": [
+        "arms"
+      ],
+      "completion": null
+    },
+    {
+      "id": "eternal-servants",
+      "name": "Eternal Servants",
+      "act": 5,
+      "role": "additional_battle",
+      "coverage": "published_steps",
+      "source_refs": [
+        "servants"
+      ],
+      "completion": null
+    },
+    {
+      "id": "blood-beneath-the-tombs",
+      "name": "Blood Beneath the Tombs",
+      "act": 5,
+      "role": "additional_battle",
+      "coverage": "spawn_conditions_unverified",
+      "source_refs": [
+        "blood"
+      ],
+      "completion": null
+    },
+    {
+      "id": "the-rat-eater",
+      "name": "The Rat Eater",
+      "act": 5,
+      "role": "optional",
+      "coverage": "published_steps",
+      "source_refs": [
+        "rat"
+      ],
+      "completion": null
+    },
+    {
+      "id": "saving-the-sekhema",
+      "name": "Saving the Sekhema",
+      "act": 6,
+      "role": "main",
+      "coverage": "published_steps",
+      "source_refs": [
+        "asala"
+      ],
+      "completion": null
+    },
+    {
+      "id": "saving-the-thaumaturge",
+      "name": "Saving the Thaumaturge",
+      "act": 6,
+      "role": "main",
+      "coverage": "published_steps",
+      "source_refs": [
+        "doryani"
+      ],
+      "completion": null
+    },
+    {
+      "id": "saving-the-chieftain",
+      "name": "Saving the Chieftain",
+      "act": 6,
+      "role": "main",
+      "coverage": "published_steps",
+      "source_refs": [
+        "tavakai"
+      ],
+      "completion": null
+    },
+    {
+      "id": "the-edge-of-oblivion",
+      "name": "The Edge of Oblivion",
+      "act": 6,
+      "role": "main",
+      "coverage": "published_steps",
+      "source_refs": [
+        "edge"
+      ],
+      "completion": null
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "infiltrating-pinned",
+      "claim": "Exact current steps for Infiltrating Oriath and Pinned Down.",
+      "status": "insufficient_published_detail",
+      "source_refs": [
+        "act5",
+        "pinned"
+      ],
+      "resolution": "Match quest IDs and variants in the installed build; do not invent objectives from names."
+    },
+    {
+      "id": "watchtower-level",
+      "claim": "Twilight Watchtower campaign area level.",
+      "status": "multiple_variants",
+      "source_refs": [
+        "watchtower"
+      ],
+      "resolution": "Resolve from area ID and level in current local data."
+    },
+    {
+      "id": "runtime-progress",
+      "claim": "All quest and reward completion is available in Client.txt.",
+      "status": "unverified",
+      "source_refs": [],
+      "resolution": "Collect exact runtime fixtures; show unknown until supported."
+    }
+  ],
+  "inspection_targets": [
+    {
+      "label": "Mysterious Vial",
+      "path": "Metadata/Items/QuestItems/Gallows/Act5/WaterWheelVial",
+      "published_flag": "QuestFlagRewardPassiveWaterWheelVial-TitansHeadUsed",
+      "published_passive_hash": 48343,
+      "source_refs": [
+        "vial"
+      ]
+    },
+    {
+      "label": "Gemcrust Skull",
+      "path": "Metadata/Items/QuestItems/Gallows/Act3/SpiritDraught3",
+      "published_flag": "QuestFlagRewardPassiveGemcrustSkullUsed",
+      "published_passive_hash": 55625,
+      "source_refs": [
+        "skull"
+      ]
+    },
+    {
+      "label": "Twilight Doctrine",
+      "path": "Metadata/Items/QuestItems/Gallows/Act5/CradleScroll",
+      "source_refs": [
+        "doctrine"
+      ]
+    },
+    {
+      "label": "Cyclops reward",
+      "path": "Metadata/Items/QuestItems/Gallows/Act5/CyclopsBossSkillBook",
+      "source_refs": [
+        "installed-reward-audit"
+      ]
+    },
+    {
+      "label": "Act 5 second specialisation book",
+      "path": "Metadata/Items/QuestItems/Gallows/Act5/DwarvenPipeBossSkillBook",
+      "source_refs": [
+        "installed-reward-audit"
+      ]
+    },
+    {
+      "label": "Oriana reward",
+      "path": "Metadata/Items/QuestItems/Gallows/Act6/OrianaSkillBook",
+      "source_refs": [
+        "installed-reward-audit"
+      ]
+    },
+    {
+      "label": "Beast reward",
+      "path": "Metadata/Items/QuestItems/Gallows/Act6/BeastKilledSkillBook",
+      "source_refs": [
+        "installed-reward-audit"
+      ]
+    }
+  ],
+  "resolved": [
+    {
+      "id": "beast-book",
+      "status": "installed_definition_verified",
+      "build": "27353744",
+      "quest_id": "A6Beast",
+      "item_id": "Metadata/Items/QuestItems/Gallows/Act6/BeastKilledSkillBook",
+      "used_flag": "BeastKilledSkillBookUsed",
+      "completion": null
+    }
+  ],
+  "permanent_routes": [
+    {
+      "id": "act5-vial",
+      "act": "act5",
+      "zone_id": "act5/cisterns",
+      "related_zone_ids": [
+        "act5/hideaway"
+      ],
+      "title": "The Cisterns",
+      "reward": "+5% maximum Life",
+      "steps": [
+        "Clear the Roach Nests around the Waterwheel.",
+        "Return to Elwynian in the Hideaway for the Mysterious Vial.",
+        "Drink the Mysterious Vial to claim the permanent Life bonus."
+      ],
+      "item": "Mysterious Vial",
+      "source_refs": [
+        "user-video-act5"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    },
+    {
+      "id": "act5-thrax",
+      "act": "act5",
+      "zone_id": "act5/grand-arena",
+      "related_zone_ids": [
+        "act5/plaza-of-patrons",
+        "act5/hideaway"
+      ],
+      "title": "The Grand Arena",
+      "reward": "+2 weapon-set points",
+      "steps": [
+        "Defeat Thrax, Cyclops of Trarthus.",
+        "Collect Veronica and return her to Cedrus or Elwynian in the Hideaway.",
+        "Collect and use the Book of Specialisation."
+      ],
+      "item": "Book of Specialisation",
+      "source_refs": [
+        "user-video-act5"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    },
+    {
+      "id": "act5-skull",
+      "act": "act5",
+      "zone_id": "act5/blighted-crypt",
+      "related_zone_ids": [
+        "act5/hallowed-tombs"
+      ],
+      "title": "Blighted Crypt",
+      "reward": "+40 Spirit",
+      "steps": [
+        "Enter the Blighted Crypt from the Hallowed Tombs.",
+        "Destroy the Heart of the Blight and finish the encounter.",
+        "Pick up and consume the Gemcrust Skull."
+      ],
+      "item": "Gemcrust Skull",
+      "source_refs": [
+        "user-video-act5"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    },
+    {
+      "id": "act5-armando",
+      "act": "act5",
+      "zone_id": "act5/den-of-pleasure",
+      "related_zone_ids": [
+        "act5/fallen-estates",
+        "act5/undercroft"
+      ],
+      "title": "Den of Pleasure",
+      "reward": "+2 weapon-set points",
+      "steps": [
+        "Enter the Den of Pleasure.",
+        "Defeat Armando, the Showman.",
+        "Pick up and use the Book of Specialisation."
+      ],
+      "item": "Book of Specialisation",
+      "source_refs": [
+        "user-video-act5"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    },
+    {
+      "id": "act6-oriana",
+      "act": "act6",
+      "zone_id": "act6/oriana-dream",
+      "related_zone_ids": [],
+      "title": "Oriana’s Dream",
+      "reward": "+2 weapon-set points",
+      "steps": [
+        "Finish the Asala, Doryani and Tavakai rescue branches.",
+        "Defeat Oriana, the Fractured in Oriana’s Dream.",
+        "Pick up and use the Book of Specialisation."
+      ],
+      "item": "Book of Specialisation",
+      "source_refs": [
+        "user-video-act6"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    },
+    {
+      "id": "act6-beast",
+      "act": "act6",
+      "zone_id": "act6/ziggurat-refuge",
+      "related_zone_ids": [
+        "act6/nexus-nightmare"
+      ],
+      "title": "Beast → Ziggurat Refuge",
+      "reward": "+2 weapon-set points",
+      "steps": [
+        "Defeat the Beast in the Nexus of Nightmare.",
+        "Travel to the Ziggurat Refuge and speak with Doryani.",
+        "Claim and use the Book of Specialisation."
+      ],
+      "item": "Book of Specialisation",
+      "source_refs": [
+        "user-video-act6"
+      ],
+      "evidence": "user_verified_1_0_video",
+      "completion": null
+    }
+  ],
+  "campaign_reward_reference": {
+    "weapon_set_passive_points": 24,
+    "spirit": 100,
+    "scope": "all_six_acts_before_atlas",
+    "source_refs": [
+      "user-video-act5",
+      "user-video-act6"
+    ],
+    "evidence": "user_verified_1_0_video",
+    "completion": null
+  }
+}
