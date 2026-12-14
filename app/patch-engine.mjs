@@ -34,7 +34,7 @@ async function observedIndex(file){
     const sha256=await hashFile(file),after=await fsp.stat(file,{bigint:true});
     if([after.dev,after.ino,after.size,after.mtimeNs,after.ctimeNs].join(':')!==key)return {error:'Index is changing; wait for Steam to finish.'};
     const result={sha256};if(indexFingerprints.size>=32)indexFingerprints.clear();indexFingerprints.set(file,{key,result});return result;
-  }catch(error){return {error:error.code==='ENOENT'?'Selected index no longer exists.':error.message};}
+  }catch(error){return {missing:error.code==='ENOENT',error:error.code==='ENOENT'?'File no longer exists: '+path.basename(file):error.message};}
 }
 const normalizedPath=p=>process.platform==='win32'?path.resolve(p).replace(/^\\\\\?\\/,'').toLowerCase():path.resolve(p);
 const equalPath=(a,b)=>normalizedPath(a)===normalizedPath(b);
@@ -137,6 +137,9 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
         for(const feature of profile.enabled)if(!targets[feature])report.blockers.push(feature+': exact resource fields/transform are not verified; selection cannot be applied');
         if(profile.enabled.includes('minimap-blue-fog')&&!profile.enabled.includes('minimap'))report.blockers.push('Light blue fog requires minimap reveal in the same stage');
         if(profile.enabled.includes('camera-zones')&&!profile.enabled.includes('camera'))report.blockers.push('Zone zoom consistency requires the main Camera distance patch');
+        const baseline=await readArchive(profile.index_path,{limit:0},signal);
+        if(!Array.isArray(baseline.custom_bundles))throw Error('Reader did not establish the custom-bundle baseline');
+        if(baseline.custom_bundles.length)throw Error('This index already references Exile Lens bundles from another or missing transaction. Restore using the original Exile Lens installation and its backup before preparing new patches.');
         const byPath=await resolveTargets(profile,signal);
         const exact=[...new Set([...byPath.keys(),iconTablePath,...iconObjectPaths])];
         const extractDir=analysisRoot(profile.index_path);
@@ -254,7 +257,16 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
           const integrity=!m.archive?'not_prepared':current.error?'unavailable':matchesOriginal?'original':matchesPatched?'patched':'changed';
           let preparedBuild=m.game_build;try{preparedBuild??=(await jsonRead(path.join(dir,'build-evidence.json'))).game_build;}catch(e){if(e.code!=='ENOENT')throw e;}
           const currentBuild=installedBuild(m.profile.index_path),build_changed=buildChanged(preparedBuild,currentBuild);
-          stages.push(publicReport({id,status:m.status,created_at:m.created_at,profile:m.profile,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,index_error:current?.error??(integrity==='changed'?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:!!t&&!inactiveStates.includes(t.state)&&(matchesOriginal||matchesPatched),can_recheck:!!t&&!inactiveStates.includes(t.state)&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
+          const isActive=!!t&&!inactiveStates.includes(t.state);
+          let payload=null,backup=null,resource_error=null,restore_error=null;
+          if(isActive&&m.archive){
+            payload=await observedIndex(path.join(path.dirname(m.profile.index_path),m.archive.bundle_filename));
+            backup=await observedIndex(path.join(dir,'restore.index.bin'));
+            if(matchesPatched&&payload.sha256!==m.archive.bundle_sha256)resource_error='Installed patch bundle is missing or changed. Restore the original before launching POE2.';
+            if(backup.sha256!==m.archive.original_index_sha256)restore_error='Restore backup is missing or changed. Retain this folder and inspect the transaction before recovery.';
+            else if(!payload.missing&&payload.sha256!==m.archive.bundle_sha256)restore_error='Installed patch bundle changed outside this transaction. Automatic cleanup is refused.';
+          }
+          stages.push(publicReport({id,status:m.status,created_at:m.created_at,profile:m.profile,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
         }catch(e){if(e.code!=='ENOENT')throw e;}
       }
       stages.sort((a,b)=>b.created_at.localeCompare(a.created_at));
@@ -292,6 +304,16 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       const profile=validateProfile(input);await guard();
       const active=await currentTransactions(profile.index_path);
       if(active.length>1)throw Error('Multiple transactions need recovery before switching');
+      if(active[0]?.state==='applied'){
+        const {dir,m,index}=await loadStage(active[0].id),previous=validateProfile(m.profile);
+        if(equalPath(profile.index_path,previous.index_path)&&profile.zoom===previous.zoom&&JSON.stringify([...profile.enabled].sort())===JSON.stringify([...previous.enabled].sort())&&JSON.stringify(profile.options)===JSON.stringify(previous.options)){
+          assertBuildStable(m.game_build,installedBuild(index));
+          await verify(index,m.archive.patched_index_sha256);
+          await verify(path.join(path.dirname(index),m.archive.bundle_filename),m.archive.bundle_sha256);
+          await verify(path.join(dir,'restore.index.bin'),m.archive.original_index_sha256);
+          return {id:m.id,status:'unchanged',game_files_modified:false};
+        }
+      }
       const prior=active[0],journalFile=path.join(base,'switch-'+randomUUID()+'.json');
       const progress={profile,prior_id:prior?.id??null,state:'starting',next_id:null};
       await jsonWrite(journalFile,progress);

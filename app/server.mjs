@@ -4,7 +4,7 @@ import path from 'node:path';
 import {randomBytes,timingSafeEqual} from 'node:crypto';
 import {ROOT,readJson,core} from './core.mjs';
 import {campaign} from './store.mjs';
-import {ingest} from './ingest.mjs';
+import {watchLog} from './log-source.mjs';
 import {host,inspectConfig,benchmarkCsv} from './inspect.mjs';
 import {patchState,savePatchProfile,patchPlan,patchPresets,savePatchPreset} from './patches.mjs';
 import {createArchiveJobs} from './archive-tool.mjs';
@@ -12,7 +12,8 @@ import {createPatchEngine,createPatchJobs} from './patch-engine.mjs';
 import {createCaptureJobs} from './capture.mjs';
 import {campaignWithEvidence} from './campaign-evidence.mjs';
 
-export async function serve(store,{port=4782,watch=true}={}) {
+export async function serve(store,{port=4782,watch=true,onShutdown=()=>{}}={}) {
+  const version=readJson(path.join(ROOT,'package.json')).version;
   const archiveJobs=createArchiveJobs();
   const patchEngine=createPatchEngine(),patchJobs=createPatchJobs(patchEngine);
   const captureJobs=createCaptureJobs({context:async()=>{
@@ -24,7 +25,7 @@ export async function serve(store,{port=4782,watch=true}={}) {
   const token=randomBytes(32).toString('hex');
   const staticFiles=new Map([['/',['index.html','text/html']],['/app.js',['app.js','text/javascript']],['/style.css',['style.css','text/css']]]);
   for(const [url,file,type] of [['/companion/','companion/index.html','text/html'],['/companion/app.js','companion/app.js','text/javascript'],['/companion/style.css','companion/style.css','text/css']])staticFiles.set(url,[file,type]);
-  let address;
+  let address,closing=false,closePromise;
   const server=http.createServer(async(req,res)=>{
     res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
     res.setHeader('Content-Security-Policy',"default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'");
@@ -48,7 +49,7 @@ export async function serve(store,{port=4782,watch=true}={}) {
         if(url.pathname==='/api/patch-job')return send(200,patchJobs.status());
         if(url.pathname==='/api/patch-stages')return send(200,await patchEngine.status());
         if(url.pathname==='/api/research') {const index=readJson(path.join(ROOT,'REPOSITORY_INDEX.json'),{repositories:[]});return send(200,{repositories:index.repositories.map(({repository,url,commit,license,fork,parent,source_file_count,status})=>({repository,url,commit,license,fork,parent,source_file_count,status}))});}
-        if(url.pathname==='/api/health')return send(200,{name:'exile-lens',version:'0.1.0',root:ROOT,game_file_writes:'explicit_staged_apply_and_restore_only'});
+        if(url.pathname==='/api/health')return send(200,{name:'exile-lens',version:version,root:ROOT,game_file_writes:'explicit_staged_apply_and_restore_only'});
         return send(404,{error:'Not found'});
       }
       if(req.method!=='POST')return send(405,{error:'Method not allowed'});
@@ -58,6 +59,13 @@ export async function serve(store,{port=4782,watch=true}={}) {
       let size=0;const chunks=[];
       for await(const chunk of req) {size+=chunk.length;if(size>2*1024*1024)return send(413,{error:'Request exceeds 2 MiB'});chunks.push(chunk);}
       const body=JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      if(closing)return send(503,{error:'Service is shutting down; active work is finishing.'});
+      if(url.pathname==='/api/shutdown'){
+        closing=true;
+        send(202,{status:'shutting_down',message:'Waiting for active operations before exiting.'});
+        setImmediate(()=>close().then(onShutdown).catch(error=>console.error('Shutdown failed:',error.message)));
+        return;
+      }
       if(url.pathname==='/api/asset-analysis')return send(202,archiveJobs.start(body));
       if(url.pathname==='/api/patch-stage')return send(202,patchJobs.start('stage',body));
       if(url.pathname==='/api/patch-verify')return send(202,patchJobs.start('verify',body));
@@ -83,13 +91,9 @@ export async function serve(store,{port=4782,watch=true}={}) {
   server.requestTimeout=10000;server.headersTimeout=10000;server.timeout=10000;
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve);});
   address=server.address().port;
-  const tick=()=>{
-    const log=store.setting('log_path')??host().installations.find(x=>x.client_log)?.client_log;
-    if(!log){store.set('watcher',{status:'waiting_for_game_log',checked_at:new Date().toISOString()});return;}
-    try{store.set('log_path',log);ingest(store,log);}catch(error){store.set('watcher',{status:'error',message:error.message,checked_at:new Date().toISOString()});}
-  };
+  const tick=()=>watchLog(store);
   if(watch)tick();
   const timer=watch?setInterval(tick,2000):null;
-  const close=async()=>{if(timer)clearInterval(timer);await Promise.all([archiveJobs.close(),patchJobs.close(),captureJobs.close()]);await new Promise(resolve=>server.close(resolve));};
+  const close=()=>closePromise??=(async()=>{closing=true;if(timer)clearInterval(timer);await Promise.all([archiveJobs.close(),patchJobs.close(),captureJobs.close()]);await new Promise(resolve=>server.close(resolve));})();
   return {server,port:address,url:`http://127.0.0.1:${address}`,close};
 }

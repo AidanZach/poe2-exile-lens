@@ -2,7 +2,7 @@
 
 Compact Windows overlay with Tab-map reveal, light-blue unexplored fog, map icons, Atlas fog, camera-distance patches and a campaign guide that follows Client.txt. Acts 5 and 6 include specific reward locations and claim steps.
 
-**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.1/Exile-Lens-v0.1.0-preview.1-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.1)**
+**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.2/Exile-Lens-v0.1.0-preview.2-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.2)**
 
 ## Fastest installation
 
@@ -32,7 +32,7 @@ First launch performs local Steam/log/config discovery. After installing or movi
 powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\discover-host.ps1
 ```
 
-If Steam detection misses a custom install, choose the main index in Visuals. If the log is elsewhere, stop the existing service and run `runtime\node.exe app/cli.mjs serve --port 4782 --log "D:\Game\logs\Client.txt"`, then launch the overlay. Keep that service running. Do not post `HOST_MANIFEST.json`, `state/` or `logs/` in public issues.
+If Steam detection misses a custom install, choose the main index in Visuals. The watcher follows that installation's `logs/Client.txt` and detects it when the game creates it. If the log is elsewhere, stop the existing service and run `runtime\node.exe app/cli.mjs serve --port 4782 --log "D:\Game\logs\Client.txt"`, then launch the overlay. This explicit override takes priority over automatic discovery. Keep that service running. Do not post `HOST_MANIFEST.json`, `state/` or `logs/` in public issues.
 
 ## Map, fog and zoom
 
@@ -106,13 +106,17 @@ Map reveal was user-confirmed. Exact zoom appearance and complete distant-icon c
 
 Live FPS capture is not ready: the inspected NVIDIA component produced no frames, including with a one-time elevated helper. CSV analysis works; no FPS improvement is claimed.
 
+See the [public preview audit](PUBLIC_READINESS.md) for fixed failures, current limits and the remaining gameplay checks. Preview 2 reports missing/changed patch bundles and restore backups; it does not treat a past APPLIED journal entry as proof that the files are still intact.
+
 ## Package and maintain
 
 ```powershell
 cargo build --release --locked --offline
 cargo build --release --manifest-path native/Cargo.toml --locked --offline
-node scripts/package-release.mjs v0.1.0-preview.1
+node scripts/package-release.mjs v0.1.0-preview.2
 ```
+
+Before replacing an older version, close the overlay and stop its local service while no patch operation is running. Preserve `state/` in the same installation folder. Preview 2's `Stop-ExileLens.ps1` requests graceful shutdown and finishes active operations before exiting; it never force-kills the service. There is no in-app updater.
 
 Packaging uses an explicit allowlist, includes dependency notices and a SHA-256 inventory, and excludes user state, game bundles, logs and research checkouts. ZIP that output and publish its checksum. Runtime paths resolve from the extracted folder, not the build machine. Preserve state during updates; restore before relocating.
 

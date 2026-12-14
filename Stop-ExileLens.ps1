@@ -1,9 +1,11 @@
 $ErrorActionPreference = 'Stop'
 $infoPath = Join-Path $PSScriptRoot 'state\server.json'
-if (!(Test-Path -LiteralPath $infoPath)) { Write-Output 'No launcher process recorded.'; return }
-$info = Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json
-$process = Get-CimInstance Win32_Process -Filter "ProcessId=$($info.pid)"
-if ($process -and $process.Name -eq 'node.exe' -and $process.CommandLine -match 'app/cli\.mjs.*serve.*--port' -and $process.CreationDate.ToUniversalTime() -gt ([DateTime]$info.started_at).ToUniversalTime().AddSeconds(-10)) {
-    Stop-Process -Id $info.pid
-    Write-Output 'Stopped Exile Lens.'
-} else { Write-Output 'Recorded process is no longer running or does not match Exile Lens.' }
+$port = 4782
+if (Test-Path -LiteralPath $infoPath) { $port = (Get-Content -LiteralPath $infoPath -Raw | ConvertFrom-Json).port }
+if ($port -lt 1 -or $port -gt 65535) { throw 'Invalid service port.' }
+$url = "http://127.0.0.1:$port"
+try { $health = Invoke-RestMethod -Uri "$url/api/health" -TimeoutSec 3 } catch { Write-Output 'Local service is not responding; no process was terminated.'; return }
+if ($health.name -ne 'exile-lens' -or !$health.root -or [IO.Path]::GetFullPath($health.root).TrimEnd('\') -ne [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')) { throw 'This port belongs to another application or installation. No process was stopped.' }
+$session = Invoke-RestMethod -Uri "$url/api/session" -TimeoutSec 3
+Invoke-RestMethod -Uri "$url/api/shutdown" -Method Post -ContentType 'application/json' -Headers @{'X-Exile-Token'=$session.token} -Body '{}' -TimeoutSec 5 | Out-Null
+Write-Output 'Shutdown requested. Exile Lens finishes active Apply/Restore work before the service exits. Quit the overlay from its tray menu.'

@@ -40,19 +40,26 @@ export function openStore(directory=path.join(ROOT,'state')) {
     },
     status() {
       const currentProfile=profile(); const character=setting(`character:${currentProfile}`,'');
+      const logPath=setting('log_path');
+      let source=logPath?path.resolve(logPath):null;
+      if(source){try{source=fs.realpathSync(source);}catch{}}
+      const sourceFilter=source?' AND source=?':'';
+      const sourceArgs=source?[source]:[];
       const latest=kind=>{const row=db.prepare('SELECT payload FROM events WHERE profile=? AND kind=? ORDER BY logged_at DESC,rowid DESC LIMIT 1').get(currentProfile,kind);return row?JSON.parse(row.payload):null;};
       const zoneEvent=latest('zone');
       // A newly launched/loading scene invalidates the previous area's live label.
       // Retain the historical event and all guide data for reference browsing.
-      const sceneRow=db.prepare("SELECT kind,payload FROM events WHERE profile=? AND kind IN ('zone','scene_reset') ORDER BY logged_at DESC,rowid DESC LIMIT 1").get(currentProfile);
-      const currentZoneEvent=sceneRow?.kind==='zone'?JSON.parse(sceneRow.payload):null;
+      const sceneRow=db.prepare("SELECT kind,payload FROM events WHERE profile=? AND kind IN ('zone','scene_reset')"+sourceFilter+" ORDER BY logged_at DESC,rowid DESC LIMIT 1").get(currentProfile,...sourceArgs);
+      const watcher=setting('watcher',{status:'not_started'});
+      const currentZoneEvent=sceneRow?.kind==='zone'&&watcher.status==='watching'?JSON.parse(sceneRow.payload):null;
+      const areaRow=db.prepare("SELECT payload FROM events WHERE profile=? AND kind='area'"+sourceFilter+" ORDER BY logged_at DESC,rowid DESC LIMIT 1").get(currentProfile,...sourceArgs);
       const levelRow=character?db.prepare("SELECT payload FROM events WHERE profile=? AND kind='level' AND json_extract(payload,'$.character')=? ORDER BY logged_at DESC,rowid DESC LIMIT 1").get(currentProfile,character):null;
       const completed=db.prepare('SELECT id FROM tasks WHERE profile=? AND done=1').all(currentProfile).map(x=>x.id);
       const rewards=db.prepare("SELECT payload FROM events WHERE profile=? AND kind='reward' ORDER BY logged_at DESC,rowid DESC LIMIT 20").all(currentProfile).map(x=>JSON.parse(x.payload));
       const recent=db.prepare('SELECT payload FROM events WHERE profile=? ORDER BY logged_at DESC,rowid DESC LIMIT 25').all(currentProfile).map(x=>JSON.parse(x.payload));
       const runs=db.prepare('SELECT *,revenue-cost AS net FROM runs WHERE profile=? ORDER BY id DESC LIMIT 30').all(currentProfile);
       const profitability=db.prepare('SELECT currency,COUNT(*) AS runs,SUM(revenue-cost) AS net,SUM(minutes) AS minutes,60*SUM(revenue-cost)/SUM(minutes) AS net_per_hour FROM runs WHERE profile=? GROUP BY currency').all(currentProfile);
-      return {schema_version:1,profile:currentProfile,character:character||null,zone_event:zoneEvent,current_zone_event:currentZoneEvent,current_zone_match:matchZone(currentZoneEvent?.zone??''),zone_match:matchZone(zoneEvent?.zone??''),level_event:levelRow?JSON.parse(levelRow.payload):null,area_event:latest('area'),completed,rewards,recent,runs,profitability,encounters:db.prepare('SELECT * FROM encounters WHERE profile=? ORDER BY id DESC LIMIT 30').all(currentProfile),event_count:db.prepare('SELECT COUNT(*) AS n FROM events WHERE profile=?').get(currentProfile).n,death_count:character?db.prepare("SELECT COUNT(*) AS n FROM events WHERE profile=? AND kind='death' AND json_extract(payload,'$.character')=?").get(currentProfile,character).n:null,log_path:setting('log_path'),watcher:setting('watcher',{status:'not_started'}),dataset_version:campaign.dataset_version,game_build_compatibility:campaign.game_build_compatibility};
+      return {schema_version:1,profile:currentProfile,character:character||null,zone_event:zoneEvent,current_zone_event:currentZoneEvent,current_zone_match:matchZone(currentZoneEvent?.zone??''),zone_match:matchZone(zoneEvent?.zone??''),level_event:levelRow?JSON.parse(levelRow.payload):null,area_event:currentZoneEvent&&areaRow?JSON.parse(areaRow.payload):null,completed,rewards,recent,runs,profitability,encounters:db.prepare('SELECT * FROM encounters WHERE profile=? ORDER BY id DESC LIMIT 30').all(currentProfile),event_count:db.prepare('SELECT COUNT(*) AS n FROM events WHERE profile=?').get(currentProfile).n,death_count:character?db.prepare("SELECT COUNT(*) AS n FROM events WHERE profile=? AND kind='death' AND json_extract(payload,'$.character')=?").get(currentProfile,character).n:null,log_path:setting('log_path'),watcher:setting('watcher',{status:'not_started'}),dataset_version:campaign.dataset_version,game_build_compatibility:campaign.game_build_compatibility};
     }
   };
 }

@@ -9,4 +9,5 @@ test('camera selection never claims live application and distinguishes installed
  const disabled=cameraState({...profile,enabled:[]},active,false);assert.equal(disabled.pending,true);assert.equal(disabled.selected,'Off');
  const damaged=cameraState(profile,{...active,integrity:'changed'},false);assert.equal(damaged.applied,'Unverified');assert.equal(damaged.pending,true);
  assert.equal(cameraState(profile,null,false).pending,true);
+ assert.equal(cameraState({...profile,enabled:[]},null,false).applied,'Not inspected');
 });

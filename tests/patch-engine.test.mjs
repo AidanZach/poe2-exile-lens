@@ -91,6 +91,31 @@ test('background patch jobs reject concurrent mutations and wait for active work
  finish({status:'applied'});await jobs.close();assert.equal(jobs.status().status,'complete');assert.throws(()=>jobs.start('restore',{}),/closing/);
 });
 
+test('a new installation refuses to patch an index owned by a missing transaction',async t=>{
+ const f=fixture(t),e=engine(),r=await stage(f,e);await e.apply(r.id);
+ const journal=path.join(ROOT,'state','patches',r.id,'transaction.json'),saved=journal+'.saved',before=sha(f.index);
+ fs.renameSync(journal,saved);
+ try{
+  await assert.rejects(e.stage({...r.profile,zoom:2}),/Restore using the original Exile Lens installation/);
+  assert.equal(sha(f.index),before);
+  for(const s of (await e.status(f.index)).stages)if(!f.ids.includes(s.id))f.ids.push(s.id);
+ }finally{fs.renameSync(saved,journal);}
+ await e.restore(r.id);
+});
+
+test('status detects a lost bundle and corrupt backup, and unchanged Apply does not restage',async t=>{
+ const f=fixture(t),e=engine(),r=await stage(f,e);await e.apply(r.id);
+ const status=async()=>(await e.status(f.index)).stages.find(x=>x.id===r.id);
+ const before=(await e.status(f.index)).stages.length;
+ assert.equal((await e.switch(r.profile)).status,'unchanged');assert.equal((await e.status(f.index)).stages.length,before);
+ const payload=path.join(f.dir,r.archive.bundle_filename),bytes=fs.readFileSync(payload);fs.unlinkSync(payload);
+ assert.match((await status()).resource_error,/missing or changed/);assert.equal((await status()).can_restore,true);
+ fs.writeFileSync(payload,bytes);assert.equal((await status()).resource_error,null);
+ fs.appendFileSync(path.join(ROOT,'state','patches',r.id,'restore.index.bin'),'corrupt');
+ assert.match((await status()).restore_error,/backup/);assert.equal((await status()).can_restore,false);
+ await assert.rejects(e.switch(r.profile),/Fingerprint mismatch/);
+});
+
 test('icon schema checks exact row width, marker, booleans and string bounds without guessing visibility',()=>{
  const row=Buffer.alloc(42),id=Buffer.from('Checkpoint\0','utf16le'),label=Buffer.from('Checkpoint\0','utf16le');
  row.writeBigUInt64LE(8n,0);row.writeInt32LE(2,8);row.writeInt32LE(2,12);row.writeInt32LE(250,18);row.writeBigUInt64LE(BigInt(8+id.length),26);

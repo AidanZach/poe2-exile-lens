@@ -44,9 +44,9 @@ try {
     else if(command==='encounter')emit(store.encounter(jsonInput()));
     else if(command==='ingest')emit(ingest(store,args[0],{fromStart:args.includes('--from-start')}));
     else if(command==='serve') {
-      if(flag('--log'))store.set('log_path',path.resolve(flag('--log')));
+      if(flag('--log')){store.set('log_path',path.resolve(flag('--log')));store.set('log_source_mode','explicit');}
       const port=Number(flag('--port','4782'));if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid port');
-      const instance=await serve(store,{port});
+      const instance=await serve(store,{port,onShutdown:()=>store.db.close()});
       emit({event:'server_started',url:instance.url,pid:process.pid,at:new Date().toISOString()});
       for(const signal of ['SIGINT','SIGTERM'])process.once(signal,async()=>{await instance.close();store.db.close();process.exit(0);});
     } else throw new Error('Unknown command. Run node app/cli.mjs help');

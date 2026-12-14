@@ -11,7 +11,7 @@ if (!$webViewPresent) { throw 'Microsoft Edge WebView2 Runtime is missing. Insta
 $binary = Join-Path $root 'bin\exile-lens-overlay.exe'
 if (!(Test-Path -LiteralPath $binary) -or $Build) { $binary = Join-Path $root 'native\target\debug\exile-lens-overlay.exe' }
 $existing = Get-Process -Name 'exile-lens-overlay' -ErrorAction SilentlyContinue | Where-Object { $_.Path -eq $binary }
-if ($existing) { Write-Output 'Overlay already running. Press Ctrl+Shift+Space to show it.'; return }
+if ($existing) { & (Join-Path $root 'Start-ExileLens.ps1') -NoBrowser; Write-Output 'Overlay already running. Press Ctrl+Shift+Space to show it.'; return }
 if ($Build -or !(Test-Path -LiteralPath $binary)) {
     Push-Location $root
     try { & cargo build --manifest-path native/Cargo.toml --locked --offline; if ($LASTEXITCODE -ne 0) { throw 'Overlay build failed' } } finally { Pop-Location }

@@ -17,6 +17,7 @@ $health = $null
 try { $health = Invoke-RestMethod -Uri "$url/api/health" -TimeoutSec 2 } catch {}
 if ($health -and $health.name -ne 'exile-lens') { throw "Port $Port is in use by another application" }
 if ($health -and $health.root -and [IO.Path]::GetFullPath($health.root).TrimEnd('\') -ne [IO.Path]::GetFullPath($root).TrimEnd('\')) { throw 'Another Exile Lens folder is already serving this port. Stop that copy before launching this one.' }
+if ($health -and $health.version -ne (Get-Content -LiteralPath (Join-Path $root 'package.json') -Raw | ConvertFrom-Json).version) { throw 'An older Exile Lens service is still running. Close that version before launching the updated files. Do not stop it during an active patch operation.' }
 if (!$health) {
     New-Item -ItemType Directory -Path (Join-Path $root 'logs') -Force | Out-Null
     $node = Join-Path $root 'runtime\node.exe'
