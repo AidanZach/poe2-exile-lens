@@ -51,7 +51,7 @@ fn write_new(path: &Path, bytes: &[u8]) -> Result<()> {
 pub fn build(request: &Value) -> Result<Value> {
     let stage = fs::canonicalize(request["stage_dir"].as_str().ok_or("stage_dir required")?)
         .map_err(|e| e.to_string())?;
-    let project = fs::canonicalize(env!("CARGO_MANIFEST_DIR")).map_err(|e| e.to_string())?;
+    let project = crate::paths::root()?;
     let allowed = project.join("state").join("patches");
     if stage.parent() != Some(allowed.as_path())
         || fs::canonicalize(&allowed).map_err(|e| e.to_string())? != allowed

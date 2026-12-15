@@ -176,7 +176,7 @@ async function refreshTransactions(){
  const ready=stages.find(s=>s.can_apply&&sameSelection(s.profile,current));
  stagedId=ready?.id??null;restoreId=active?.id??null;
  const busy=job.status==='running';
- const state=transactionState(active,{busy,ready:!!ready,gameRunning:!!view.game_detected,same:!!active&&sameSelection(active.profile,current),hasSelection:current.enabled.length>0});
+ const state=transactionState(active,{busy,ready:!!ready,gameRunning:!!view.game_detected,same:!!active&&!active.transform_outdated&&sameSelection(active.profile,current),hasSelection:current.enabled.length>0});
  $('#switch-patches').disabled=!state.canSwitch;
  $('#switch-patches').textContent=state.unchanged?'Selections already applied':'Apply selections';
  $('#preview-patches').disabled=busy||!!active;$('#apply-patches').disabled=busy||!stagedId||!!restoreId||!!view.game_detected;$('#restore-patches').disabled=busy||!active?.can_restore||!!view.game_detected;
@@ -198,6 +198,7 @@ async function refreshTransactions(){
  if(job.status==='complete'&&job.action==='verify')lines.push('Verification passed: '+job.result.resource_count+' resources read back. Gameplay appearance remains unverified.');
  if(active?.resource_error)lines.push(active.resource_error);
  if(active?.restore_error)lines.push(active.restore_error);
+ if(active?.transform_outdated)lines.push('New patch logic is available. Apply selections with POE2 closed to rebuild this profile.');
  if(active)lines.push('Transaction: '+active.transaction.state,'Restore/recover ID: '+active.id,...(active.index_error?[active.index_error]:[]));
  if(active?.current_build?.build_id)lines.push('Steam build: '+active.current_build.build_id,'Prepared for: '+(active.game_build?.build_id??'baseline verification pending'));
  const shown=active??latest;

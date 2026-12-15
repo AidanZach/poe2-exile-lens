@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {ROOT} from '../app/core.mjs';
+import {makeArchive,camera} from './archive-fixture.mjs';
+const run=promisify(execFile);
+
+test('a relocated portable core extracts, stages, applies and restores outside its build root',async t=>{
+ const base=path.join(ROOT,'state','tests');fs.mkdirSync(base,{recursive:true});
+ const scratch=fs.mkdtempSync(path.join(base,'portable-')),relocated=path.join(scratch,'Friends install'),game=path.join(scratch,'Game');
+ t.after(()=>{assert.ok(fs.realpathSync(scratch).startsWith(fs.realpathSync(base)+path.sep));fs.rmSync(scratch,{recursive:true,force:true});});
+ fs.mkdirSync(relocated);fs.mkdirSync(game);
+ for(const name of ['app','data','package.json'])fs.cpSync(path.join(ROOT,name),path.join(relocated,name),{recursive:true});
+ fs.mkdirSync(path.join(relocated,'bin'));
+ const exe='exile-lens-core'+(process.platform==='win32'?'.exe':'');
+ fs.copyFileSync(path.join(ROOT,'target','debug',exe),path.join(relocated,'bin',exe));
+ const f=makeArchive(game,{entries:[['metadata/characters/character.ot',camera]]});
+ const original=fs.readFileSync(f.index);
+ const script=`import {createPatchEngine} from './app/patch-engine.mjs';
+ const engine=createPatchEngine({guard:async()=>{}});
+ const stage=await engine.stage({index_path:process.argv[1],enabled:['camera'],zoom:1.8});
+ if(stage.status!=='ready_for_test')throw Error(stage.blockers.join('; '));
+ await engine.apply(stage.id);const restored=await engine.restore(stage.id);
+ console.log(JSON.stringify({stage_dir:stage.manifest,restored:restored.byte_exact_restore}));`;
+ const result=await run(process.execPath,['--input-type=module','-e',script,f.index],{cwd:relocated,windowsHide:true,timeout:60000});
+ const report=JSON.parse(result.stdout);assert.equal(report.restored,true);assert.deepEqual(fs.readFileSync(f.index),original);
+ assert.ok(fs.readdirSync(path.join(relocated,'state','patches')).length>0);
+});

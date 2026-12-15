@@ -56,7 +56,7 @@
     {
       "id": "minimap-blue-fog",
       "title": "Light blue unexplored map",
-      "description": "Tint revealed but unexplored terrain light blue; keep explored colors. Requires minimap reveal.",
+      "description": "Transparent unexplored floor with light-blue outlines; removes the opaque frontier fill and preserves explored colors. Requires minimap reveal.",
       "group": "Camera & map",
       "source_support": "local_extension_of_inspected_shader",
       "local_status": "experimental_transform_ready",

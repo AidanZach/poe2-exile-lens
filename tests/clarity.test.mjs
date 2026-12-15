@@ -8,6 +8,7 @@ import {environment,emptyVisualBlocks,colorModifiers,protectedScene,postProcess}
 import {createPatchEngine} from '../app/patch-engine.mjs';
 import {readArchive,analysisRoot} from '../app/archive-tool.mjs';
 import {makeArchive,camera} from './archive-fixture.mjs';
+import {blending} from './minimap-fixture.mjs';
 import {transformResource,targets,scaleIcons,styleMap,blueFog} from '../app/patch-transforms.mjs';
 const utf16=t=>Buffer.concat([Buffer.from([255,254]),Buffer.from(t,'utf16le')]);
 test('zone overrides change only the zoom literal and reject unknown call shapes',()=>{
@@ -17,7 +18,7 @@ test('zone overrides change only the zoom literal and reject unknown call shapes
  assert.throws(()=>transformResource('camera-zones',utf16(text),{zoom:1.8},'metadata/cinematic.ot'),/allowlist/);
 });
 test('map contrast composes with blue fog without changing geometry and alpha gates',()=>{
- const shader='float4 walkable_color = float4(1.0f, 1.0f, 1.0f, 0.01f);\nfloat4 walkability_map_color = lerp(walkable_color, float4(0.5f, 0.5f, 1.0f, 0.5f), walkable_to_edge_ratio);\nfloat visibility = mask.r * 2.0f;\nfloat unexplored_edge = saturate(visibility * (1.0f - visibility) * 4.0f * saturate(2.0f - 2.0f * walkable_dist));\n';
+ const shader=blending;
  const options=normalizeOptions({map:{wall_brightness:1.4,floor_opacity:2}}).map;
  const a=styleMap(blueFog(shader,options),options),b=blueFog(styleMap(shader,options),options);assert.equal(a,b);assert.ok(a.indexOf('walkability_map_color.rgb *=')>a.indexOf('EXILE_LENS_BLUE_FOG'));assert.ok(a.includes('walkable_color.a * 2.0f'));assert.ok(a.includes('walkable_to_edge_ratio'));assert.equal(styleMap(shader,normalizeOptions().map),shader);
 });

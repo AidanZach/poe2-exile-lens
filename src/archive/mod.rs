@@ -124,7 +124,7 @@ pub fn inspect(request: &Value) -> Result<Value> {
         .unwrap_or(true);
     let output_dir = request.get("extract_dir").map(|v| -> Result<PathBuf> {
         let folder = fs::canonicalize(v.as_str().ok_or("extract_dir must be a path")?).map_err(|e|e.to_string())?;
-        let project = fs::canonicalize(env!("CARGO_MANIFEST_DIR")).map_err(|e|e.to_string())?;
+        let project = crate::paths::root()?;
         let expected = project.join("state/analysis");
         let allowed = fs::canonicalize(&expected).map_err(|e|e.to_string())?;
         if allowed != expected || folder.parent() != Some(allowed.as_path()) || folder.starts_with(root) || !folder.is_dir() {

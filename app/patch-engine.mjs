@@ -8,7 +8,7 @@ import {ROOT} from './core.mjs';
 import {readArchive,archiveCommand,analysisRoot} from './archive-tool.mjs';
 import {resolveTargets} from './patch-targets.mjs';
 import {validateProfile} from './patches.mjs';
-import {targets,pendingIcons,mapStyle,transformResource} from './patch-transforms.mjs';
+import {targets,pendingIcons,mapStyle,transformResource,transformRevision} from './patch-transforms.mjs';
 import {iconTablePath,iconObjectPaths,inspectIconTable} from './icon-inspect.mjs';
 import {installedBuild,buildChanged,assertBuildStable} from './game-build.mjs';
 
@@ -131,7 +131,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       if((await currentTransactions(profile.index_path)).length)throw Error('Restore the active patch before preparing different selections');
       if(inside(path.dirname(profile.index_path),base)||inside(base,profile.index_path))throw Error('Patch staging must be outside the archive directory');
       const id=randomUUID(),dir=path.join(base,id);await fsp.mkdir(dir);
-      const report={schema_version:1,id,created_at:new Date().toISOString(),profile,status:'analyzing',blockers:[],assets:[],icon_candidates:[],style:mapStyle,game_files_modified:false,installed_build_verified:false};
+      const report={schema_version:1,transform_revision:transformRevision,id,created_at:new Date().toISOString(),profile,status:'analyzing',blockers:[],assets:[],icon_candidates:[],style:mapStyle,game_files_modified:false,installed_build_verified:false};
       report.game_build=installedBuild(profile.index_path);assertBuildStable(report.game_build,report.game_build);
       try{
         for(const feature of profile.enabled)if(!targets[feature])report.blockers.push(feature+': exact resource fields/transform are not verified; selection cannot be applied');
@@ -266,7 +266,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
             if(backup.sha256!==m.archive.original_index_sha256)restore_error='Restore backup is missing or changed. Retain this folder and inspect the transaction before recovery.';
             else if(!payload.missing&&payload.sha256!==m.archive.bundle_sha256)restore_error='Installed patch bundle changed outside this transaction. Automatic cleanup is refused.';
           }
-          stages.push(publicReport({id,status:m.status,created_at:m.created_at,profile:m.profile,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
+          stages.push(publicReport({id,transform_revision:m.transform_revision??null,transform_outdated:m.transform_revision!==transformRevision,status:m.status,created_at:m.created_at,profile:m.profile,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.transform_revision===transformRevision&&m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
         }catch(e){if(e.code!=='ENOENT')throw e;}
       }
       stages.sort((a,b)=>b.created_at.localeCompare(a.created_at));
@@ -275,7 +275,11 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
   };
   return {
     stage:(...args)=>locked(()=>operations.stage(...args)),
-    apply:id=>locked(()=>operations.apply(id)),restore:id=>locked(()=>operations.restore(id)),status:operations.status,
+    apply:id=>locked(async()=>{
+      const {m}=await loadStage(id);
+      if(m.transform_revision!==transformRevision)throw Error('Patch logic has changed. Prepare these selections again before applying.');
+      return operations.apply(id);
+    }),restore:id=>locked(()=>operations.restore(id)),status:operations.status,
     verify:id=>locked(async()=>{
       await guard();
       const {dir,m,index}=await loadStage(id);const currentBuild=installedBuild(index);assertBuildStable(m.game_build,currentBuild);
@@ -306,7 +310,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       if(active.length>1)throw Error('Multiple transactions need recovery before switching');
       if(active[0]?.state==='applied'){
         const {dir,m,index}=await loadStage(active[0].id),previous=validateProfile(m.profile);
-        if(equalPath(profile.index_path,previous.index_path)&&profile.zoom===previous.zoom&&JSON.stringify([...profile.enabled].sort())===JSON.stringify([...previous.enabled].sort())&&JSON.stringify(profile.options)===JSON.stringify(previous.options)){
+        if(m.transform_revision===transformRevision&&equalPath(profile.index_path,previous.index_path)&&profile.zoom===previous.zoom&&JSON.stringify([...profile.enabled].sort())===JSON.stringify([...previous.enabled].sort())&&JSON.stringify(profile.options)===JSON.stringify(previous.options)){
           assertBuildStable(m.game_build,installedBuild(index));
           await verify(index,m.archive.patched_index_sha256);
           await verify(path.join(path.dirname(index),m.archive.bundle_filename),m.archive.bundle_sha256);

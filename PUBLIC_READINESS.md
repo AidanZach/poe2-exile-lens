@@ -1,6 +1,24 @@
 # Public preview audit — December 14, 2026
 
-Recommendation: suitable for a limited preview with the documented limits; not a claim of complete PoE2 tool parity.
+Recommendation: hold the public announcement until the pending fog, zoom and icon gameplay checks and a replacement release. The fixes below are available in source but are not included in the preview 2 download.
+
+## Unreleased fog and portability corrections
+
+- The previous tint transform retained the native frontier blend, which can add 50% opacity. The corrected transform removes that fill, makes unexplored walkable floor transparent and tints outlines light blue. Explored colours, geometry transparency keys and the game's opacity controls remain intact.
+- The reveal floor now changes only the visibility channel; unrelated channels remain untouched.
+- Patch preparations record a transform revision. Updated logic rebuilds an otherwise unchanged profile, and outdated prepared stages cannot be applied directly. Restore remains available for older transactions.
+- Archive extraction and staging now resolve their allowed directories from the actual executable location. Preview 2's core retained a build-machine path even though the overlay itself was portable. A relocated-folder test now exercises extraction, staging, Apply and byte-exact Restore.
+
+Validation: the two shader previews were generated from hash-verified installed originals and passed a standalone FXC syntax compile with stubbed engine macros and colour output. This does not establish game rendering. Automated archive tests use synthetic game assets. No installed game files have been changed for this correction yet.
+
+Pending gameplay checks:
+
+1. Capture the currently installed profile with the Tab map open before changing it.
+2. Compare the corrected fog at the same location and settings: transparent unexplored floor, readable light-blue outlines, no solid blue frontier veil.
+3. Compare camera distance 1.0 and 1.8 at fixed landmarks, relaunching after Apply. Check a zone transition for scripted zoom resets.
+4. Observe checkpoint and encounter icons before approaching them, then compare after discovery. Only observed icon categories can be marked verified; shader visibility changes cannot establish missing draw data.
+
+The current installed transaction and its backup are retained for the baseline comparison.
 
 ## Fixed for preview 2
 

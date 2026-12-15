@@ -24,6 +24,7 @@ export const targets={
   'color-mods':['data/statdescriptions/map_stat_descriptions.csd','data/statdescriptions/tablet_stat_descriptions.csd','data/statdescriptions/stat_descriptions.csd']
 };
 export const pendingIcons=['checkpoint-icons','breach-icons'];
+export const transformRevision=3;
 export const mapStyle={reveal:0.36,unexplored_rgb:[0.35,0.65,1.0],status:'experimental_until_game_render_test'};
 function one(code,regex,label){const matches=[...code.matchAll(regex)];if(matches.length!==1)throw Error('Expected exactly one '+label+'; found '+matches.length);return matches[0];}
 export function decodeResource(bytes,encoding){
@@ -37,12 +38,12 @@ export function decodeResource(bytes,encoding){
 }
 export function revealMinimap(text,style=mapStyle){
   const code=masked(text);
-  if(/\bres_color\s*=\s*max\s*\(/.test(code))throw Error('Visibility shader already has a reveal floor; restore/review before staging');
+  if(/\bres_color(?:\.r)?\s*=\s*max\s*\(/.test(code))throw Error('Visibility shader already has a reveal floor; restore/review before staging');
   const anchor=one(code,/\bres_color\s*=\s*float4\(\s*1\.0f\s*,\s*0\.0f\s*,\s*0\.0f\s*,\s*1\.0f\s*\)\s*;/g,'visibility assignment');
   // Apply the floor at the function return, outside conditional explored-tile branches.
   const end=one(code,/\breturn\s+res_color\s*;/g,'res_color return');
   if(end.index<anchor.index)throw Error('Unexpected visibility shader order');
-  const floor=`res_color = max(res_color, ${shaderFloat(style.reveal/2)}f);`;
+  const floor=`res_color.r = max(res_color.r, ${shaderFloat(style.reveal/2)}f);`;
   return text.slice(0,end.index)+floor+(text.includes('\r\n')?'\r\n':'\n')+'    '+text.slice(end.index);
 }
 export function blueFog(text,style=mapStyle){
@@ -52,12 +53,22 @@ export function blueFog(text,style=mapStyle){
   const color=one(code,/\bfloat4\s+walkability_map_color\s*=\s*lerp\(\s*walkable_color\s*,\s*float4\([^;]*?\)\s*,\s*walkable_to_edge_ratio\s*\)\s*;/g,'walkability color expression');
   one(code,/\bfloat4\s+walkable_color\s*=\s*float4\([^;]*\)\s*;/g,'walkable color definition');
   const edge=one(code,/\bfloat\s+unexplored_edge\s*=\s*saturate\(visibility \* \(1\.0f - visibility\) \* 4\.0f \* saturate\(2\.0f - 2\.0f \* walkable_dist\)\)\s*;/g,'unexplored edge expression');
-  if(!(color.index<definition.index&&definition.index<edge.index))throw Error('Unknown blending shader order');
-  // Preserve alpha/geometry and explored colours; tint only the revealed floor.
-  // Visibility is doubled by the source shader: 0.18 floor -> 0.36 visibility.
-  const insertion=`\n    // EXILE_LENS_BLUE_FOG: experimental, validate with explored and unexplored terrain\n    walkability_map_color.rgb = lerp(float3(${style.unexplored_rgb.map(v=>shaderFloat(v)+'f').join(', ')}), walkability_map_color.rgb, step(${shaderFloat(style.reveal+0.0001)}f, visibility));`;
-  const at=definition.index+definition[0].length;
-  return text.slice(0,at)+insertion.replaceAll('\n',text.includes('\r\n')?'\r\n':'\n')+text.slice(at);
+  const key=one(code,/\bgeometry_sample\.a\s*\*=\s*color_key_fade\s*;/g,'geometry transparency key');
+  const frontier=one(code,/\bwalkability_map_color\s*=\s*lerp\(\s*walkability_map_color\s*\*\s*float4\(\s*1\.0f\s*,\s*1\.0f\s*,\s*1\.0f\s*,\s*visibility\s*\)\s*,\s*float4\(\s*0\.0f\s*,\s*0\.5f\s*,\s*1\.0f\s*,\s*0\.5f\s*\)\s*,\s*pow\(\s*saturate\(unexplored_edge\)\s*,\s*25\.0f\s*\)\s*\)\s*;/g,'opaque unexplored frontier blend');
+  if(!(color.index<definition.index&&definition.index<edge.index&&edge.index<key.index&&key.index<frontier.index))throw Error('Unknown blending shader order');
+  const tint=`float3(${style.unexplored_rgb.map(v=>shaderFloat(v)+'f').join(', ')})`;
+  // The native frontier blend adds up to 50% alpha. Remove that fill rather
+  // than recolouring it. Unexplored floors have zero alpha; wall/geometry
+  // outlines retain their original alpha and the game's opacity controls.
+  const insertion=`\n    // EXILE_LENS_BLUE_FOG: transparent unexplored floor, light-blue outlines\n    float exile_lens_unexplored = 1.0f - step(${shaderFloat(style.reveal+0.0001)}f, visibility);\n    walkability_map_color.rgb = lerp(walkability_map_color.rgb, ${tint}, exile_lens_unexplored);\n    walkability_map_color.a *= lerp(1.0f, walkable_to_edge_ratio, exile_lens_unexplored);`;
+  const changes=[
+    {at:definition.index+definition[0].length,length:0,text:insertion},
+    {at:key.index+key[0].length,length:0,text:`\n    geometry_sample.rgb = lerp(geometry_sample.rgb, ${tint}, exile_lens_unexplored);`},
+    {at:frontier.index,length:frontier[0].length,text:'walkability_map_color *= float4(1.0f, 1.0f, 1.0f, visibility);'}
+  ];
+  let output=text;
+  for(const c of changes.sort((a,b)=>b.at-a.at))output=output.slice(0,c.at)+c.text.replaceAll('\n',text.includes('\r\n')?'\r\n':'\n')+output.slice(c.at+c.length);
+  return output;
 }
 export function atlasFog(text){
   const code=masked(text),changes=[];

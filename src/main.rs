@@ -1,5 +1,6 @@
 mod archive;
 mod parser;
+mod paths;
 mod tools;
 
 use serde_json::{json, Value};

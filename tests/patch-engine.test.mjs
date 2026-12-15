@@ -5,13 +5,13 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {ROOT} from '../app/core.mjs';
 import {makeArchive,camera} from './archive-fixture.mjs';
+import {blending} from './minimap-fixture.mjs';
 import {createPatchEngine,createPatchJobs} from '../app/patch-engine.mjs';
 import {readArchive} from '../app/archive-tool.mjs';
 import {inspectIconTable} from '../app/icon-inspect.mjs';
 import {revealMinimap,blueFog,atlasFog,decodeResource,targets,revealIconPixels,revealIconVertices} from '../app/patch-transforms.mjs';
 
 const visibility='float4 main() {\n float4 res_color = 0;\n if (revealed) { res_color = float4(1.0f, 0.0f, 0.0f, 1.0f); }\n return res_color;\n}\n';
-const blending='float4 main() {\n float4 walkable_color = float4(1.0f, 1.0f, 1.0f, 0.01f);\n float4 walkability_map_color = lerp(walkable_color, float4(0.5f, 0.5f, 1.0f, 0.5f), walkable_to_edge_ratio);\n float visibility = mask.r * 2.0f;\n float unexplored_edge = saturate(visibility * (1.0f - visibility) * 4.0f * saturate(2.0f - 2.0f * walkable_dist));\n return walkability_map_color;\n}\n';
 const iconPixel='float4 RenderTiles(const PS_INPUT input) : PIXEL_RETURN_SEMANTIC { return color; }\nfloat4 RenderIcons(const PS_INPUT input) : PIXEL_RETURN_SEMANTIC { if(input.subgraph_index!=subgraph_index) discard; if(dist>render_circle.z) discard; float4 texcolour = texture; float visibility = lerp(saturate(ReadVisibilitySample(poi_position).x * 2.0), 1.0, ignore_visibility); texcolour.a *= visibility * alpha_override; return OutputSDR(texcolour, sdr_scale); }';
 const iconVertex='VS_OUTPUT VShad(const VS_INPUT input) { float2 pos = input.position * input.visibility; VS_OUTPUT output; output.pos = mul( float4( pos, 0.0f, 1.0f ), transform ); output.texture_uv = input.texture_uv; return output; }';
 const graph='// metadata\n{"nodes":[{"text":"[ignore]","values":[1,2]}], "links":[1], "keep":42}';
@@ -25,11 +25,17 @@ function fixture(t,mode='fnv'){const dir=fs.mkdtempSync(path.join(base,'patch-')
 async function stage(f,e,enabled=['camera','minimap','minimap-blue-fog','map-icons','atlas-fog']){const r=await e.stage({index_path:f.index,zoom:1.8,enabled});f.ids.push(r.id);return r;}
 
 test('shader transforms reject drift, ignore comments and preserve explored colors/alpha',()=>{
- const reveal=revealMinimap(visibility);assert.match(reveal,/max\(res_color, 0.18f\)/);assert.ok(reveal.indexOf('max(')>reveal.indexOf('1.0f); }'));
+ const reveal=revealMinimap(visibility);assert.match(reveal,/res_color\.r = max\(res_color\.r, 0.18f\)/);assert.ok(reveal.indexOf('max(')>reveal.indexOf('1.0f); }'));
  assert.throws(()=>revealMinimap('// '+visibility.replaceAll('\n',' ')),/exactly one/);
  assert.throws(()=>revealMinimap(visibility+visibility),/exactly one/);
  assert.throws(()=>revealMinimap(reveal),/already/);
  const blue=blueFog(blending);assert.ok(blue.includes('step(0.3601f, visibility)'));assert.ok(blue.includes('walkability_map_color.rgb'));assert.ok(blue.includes('float4(0.5f, 0.5f, 1.0f, 0.5f)'));
+ assert.ok(!blue.includes('pow(saturate(unexplored_edge), 25.0f)'));assert.ok(blue.includes('geometry_sample.a *= color_key_fade;'));
+ assert.ok(blue.includes('walkability_map_color.a *= lerp(1.0f, walkable_to_edge_ratio, exile_lens_unexplored);'));
+ assert.ok(blue.includes('geometry_sample.a *= geometry_opacity;'));assert.ok(blue.includes('walkability_map_color.a *= walkability_opacity;'));
+ assert.throws(()=>blueFog(blending.replace('25.0f','24.0f')),/frontier/);
+ assert.throws(()=>blueFog(blending.replace('geometry_sample.a *= color_key_fade;','')),/transparency key/);
+ assert.throws(()=>blueFog(blue),/already patched/);
  assert.throws(()=>blueFog(blending.replace('float visibility','half visibility')),/definition/);
  assert.equal(atlasFog(graph),'// metadata\n{"nodes":[], "links":[], "keep":42}');
  assert.throws(()=>atlasFog('{"nodes":[],"nodes":[],"links":[]}'),/one Atlas/);
@@ -114,6 +120,23 @@ test('status detects a lost bundle and corrupt backup, and unchanged Apply does 
  fs.appendFileSync(path.join(ROOT,'state','patches',r.id,'restore.index.bin'),'corrupt');
  assert.match((await status()).restore_error,/backup/);assert.equal((await status()).can_restore,false);
  await assert.rejects(e.switch(r.profile),/Fingerprint mismatch/);
+});
+
+test('new transform revision rebuilds an otherwise identical applied profile',async t=>{
+ const f=fixture(t),e=engine(),r=await stage(f,e);await e.apply(r.id);
+ const file=path.join(ROOT,'state','patches',r.id,'manifest.json'),old=JSON.parse(fs.readFileSync(file));delete old.transform_revision;fs.writeFileSync(file,JSON.stringify(old));
+ assert.equal((await e.status(f.index)).stages.find(s=>s.id===r.id).transform_outdated,true);
+ const next=await e.switch(r.profile);f.ids.push(next.id);assert.equal(next.status,'applied');assert.notEqual(next.id,r.id);
+ assert.equal((await e.status(f.index)).stages.find(s=>s.id===next.id).transform_outdated,false);
+ await e.restore(next.id);
+});
+
+test('outdated prepared patches cannot be applied through the public operation',async t=>{
+ const f=fixture(t),e=engine(),r=await stage(f,e),before=fs.readFileSync(f.index);
+ const file=path.join(ROOT,'state','patches',r.id,'manifest.json'),old=JSON.parse(fs.readFileSync(file));delete old.transform_revision;fs.writeFileSync(file,JSON.stringify(old));
+ assert.equal((await e.status(f.index)).stages.find(s=>s.id===r.id).can_apply,false);
+ await assert.rejects(e.apply(r.id),/Prepare these selections again/);
+ assert.deepEqual(fs.readFileSync(f.index),before);assert.equal(fs.existsSync(path.join(f.dir,r.archive.bundle_filename)),false);
 });
 
 test('icon schema checks exact row width, marker, booleans and string bounds without guessing visibility',()=>{
