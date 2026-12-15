@@ -6,7 +6,8 @@ import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {ROOT} from './core.mjs';
 import {readArchive,archiveCommand,analysisRoot} from './archive-tool.mjs';
-import {resolveTargets} from './patch-targets.mjs';
+import {resolveTargets,featuresForPath} from './patch-targets.mjs';
+import {changedFeatures} from './patch-diff.mjs';
 import {validateProfile} from './patches.mjs';
 import {targets,pendingIcons,mapStyle,transformResource,transformRevision} from './patch-transforms.mjs';
 import {iconTablePath,iconObjectPaths,inspectIconTable} from './icon-inspect.mjs';
@@ -16,12 +17,12 @@ const run=promisify(execFile),base=path.join(ROOT,'state','patches');
 const digest=b=>createHash('sha256').update(b).digest('hex');
 const uuid=/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
 const hashPattern=/^[a-f0-9]{64}$/;
-const inactiveStates=['restored','cancelled','superseded_by_update'];
+const inactiveStates=['restored','cancelled','superseded_by_update','superseded_by_switch'];
 function publicReport(r){
   if(!r)return r;const out={...r};
   if(r.assets){out.assets=r.assets.slice(0,60);out.asset_count=r.assets.length;}
   if(r.verification){out.verification={...r.verification,resource_count:r.verification.resources?.length??0,resources:r.verification.resources?.slice(0,60)};}
-  if(r.archive)out.archive={...r.archive,assets:undefined,asset_count:r.archive.assets?.length??0};
+  if(r.archive)out.archive={...r.archive,assets:undefined,asset_count:r.archive.assets?.length??0,delta_assets:undefined,changed_asset_count:r.archive.delta_assets?.length??0};
   if(r.transaction)out.transaction=publicReport(r.transaction);
   return out;
 }
@@ -38,6 +39,7 @@ async function observedIndex(file){
 }
 const normalizedPath=p=>process.platform==='win32'?path.resolve(p).replace(/^\\\\\?\\/,'').toLowerCase():path.resolve(p);
 const equalPath=(a,b)=>normalizedPath(a)===normalizedPath(b);
+const sameProfile=(a,b)=>equalPath(a.index_path,b.index_path)&&a.zoom===b.zoom&&JSON.stringify([...a.enabled].sort())===JSON.stringify([...b.enabled].sort())&&JSON.stringify(a.options)===JSON.stringify(b.options);
 const inside=(parent,child)=>{const r=path.relative(parent,child);return r===''||(!r.startsWith('..'+path.sep)&&r!=='..'&&!path.isAbsolute(r));};
 async function regular(file){const stat=await fsp.lstat(file);if(!stat.isFile()||stat.isSymbolicLink())throw Error('Expected a regular file without links: '+file);return stat;}
 async function hashFile(file){const stat=await regular(file);if(stat.size>520*1024*1024)throw Error('Patch file exceeds 520 MiB');const h=createHash('sha256');for await(const chunk of fs.createReadStream(file))h.update(chunk);return h.digest('hex');}
@@ -103,11 +105,48 @@ async function currentTransactions(index){
     const dir=await stageDir(name),file=path.join(dir,'transaction.json');
     try{const t=await jsonRead(file);if(equalPath(t.index_path,index)&&!inactiveStates.includes(t.state))all.push(t);}catch(e){if(e.code!=='ENOENT')throw e;}
   }
-  return all;
+  // A prepared child owns recovery once its journal is durable. Its parent
+  // remains available for rollback but must not appear as a second operation.
+  const parents=new Set();
+  for(const child of all){
+    if(!child.parent_id)continue;
+    const parent=all.find(t=>t.id===child.parent_id);
+    if(parent){
+      if(child.original_index_sha256!==parent.original_index_sha256||child.apply_from_index_sha256!==parent.patched_index_sha256)throw Error('Invalid patch update lineage; retain backups for recovery');
+      parents.add(parent.id);
+    }
+  }
+  return all.filter(t=>!parents.has(t.id));
+}
+function managedBundles(m){
+  const bundles=m.archive.managed_bundles??[{filename:m.archive.bundle_filename,sha256:m.archive.bundle_sha256,stage_id:m.id}];
+  const seen=new Set();
+  for(const b of bundles){
+    if(!uuid.test(b.stage_id)||b.filename!=='exilelens_'+b.stage_id+'.bundle.bin'||!hashPattern.test(b.sha256)||seen.has(b.filename))throw Error('Invalid managed bundle manifest');
+    seen.add(b.filename);
+  }
+  if(!seen.has(m.archive.bundle_filename))throw Error('Own bundle missing from manifest');
+  return bundles;
+}
+async function cachedAsset(file,hash){
+  const parent=path.dirname(file),id=path.basename(parent);
+  if(!uuid.test(id)||!equalPath(parent,await stageDir(id))||!/^resource-\d{5}\.(original|replacement)$/.test(path.basename(file)))throw Error('Invalid cached resource path');
+  await verify(file,hash);return fsp.readFile(file);
+}
+async function retireParents(c){
+  let parentId=c.m.parent_id;const seen=new Set();
+  while(parentId){
+    if(seen.has(parentId))throw Error('Cyclic update lineage');seen.add(parentId);
+    const parent=await loadStage(parentId);
+    if(!equalPath(parent.index,c.index)||parent.m.archive.original_index_sha256!==c.m.archive.original_index_sha256)throw Error('Parent backup mismatch');
+    const t=await jsonRead(path.join(parent.dir,'transaction.json'));
+    if(!inactiveStates.includes(t.state))await jsonWrite(path.join(parent.dir,'transaction.json'),journal(parent,'superseded_by_switch',{next_id:c.m.id}));
+    parentId=parent.m.parent_id;
+  }
 }
 function journal(context,state,extra={}){
   const {m,index}=context;
-  return {schema_version:1,id:m.id,index_path:index,state,updated_at:new Date().toISOString(),original_index_sha256:m.archive.original_index_sha256,patched_index_sha256:m.archive.patched_index_sha256,bundle_filename:m.archive.bundle_filename,bundle_sha256:m.archive.bundle_sha256,...extra};
+  return {schema_version:1,id:m.id,index_path:index,state,updated_at:new Date().toISOString(),original_index_sha256:m.archive.original_index_sha256,patched_index_sha256:m.archive.patched_index_sha256,bundle_filename:m.archive.bundle_filename,bundle_sha256:m.archive.bundle_sha256,...(m.parent_id?{parent_id:m.parent_id,apply_from_index_sha256:m.archive.apply_from_index_sha256}:{}),...extra};
 }
 async function indexSwap(context,source,expected,desired,guard){
   const {m,index}=context,temp=path.join(path.dirname(index),'.exilelens-'+m.id+'.index.tmp');
@@ -168,7 +207,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
               // Disposable inputs are rehashed by the writer. The three final archive
               // artifacts, journal and restore backup are flushed before publication.
               const replacementFile=path.join(dir,stem+'.replacement');await fsp.writeFile(replacementFile,bytes,{flag:'wx'});await fsp.writeFile(path.join(dir,stem+'.original'),original,{flag:'wx'});
-              const entry={feature:features.join('+'),features,path:assetPath,source_record:asset.record,original_sha256:asset.sha256,replacement_sha256:digest(bytes),replacement_file:replacementFile,details};
+              const entry={feature:features.join('+'),features,path:assetPath,source_record:asset.record,original_sha256:asset.sha256,replacement_sha256:digest(bytes),original_file:path.join(dir,stem+'.original'),replacement_file:replacementFile,details};
               replacements.push(entry);report.assets.push(entry);
             }catch(e){report.blockers.push(features.join('+')+': '+assetPath+': '+e.message);}
         }
@@ -185,62 +224,172 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
         report.manifest=path.join(dir,'manifest.json');await jsonWrite(report.manifest,report);return report;
       }catch(e){report.status='failed';report.blockers.push(e.message);await jsonWrite(path.join(dir,'manifest.json'),report);throw e;}
     },
+    async revise(profile,prior){
+      const c=await loadStage(prior.id),{m,index}=c;
+      assertBuildStable(m.game_build,installedBuild(index));
+      await verify(index,m.archive.patched_index_sha256);
+      await verify(path.join(c.dir,'restore.index.bin'),m.archive.original_index_sha256);
+      for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
+      const features=changedFeatures(m.profile,profile);
+      if(!features.length){
+        await jsonWrite(path.join(c.dir,'manifest.json'),{...m,profile});
+        return {id:m.id,status:'unchanged',game_files_modified:false};
+      }
+      for(const f of profile.enabled)if(!targets[f])throw Error('Unsupported patch: '+f);
+      if(profile.enabled.includes('minimap-blue-fog')&&!profile.enabled.includes('minimap'))throw Error('Light blue fog requires minimap reveal');
+      if(profile.enabled.includes('camera-zones')&&!profile.enabled.includes('camera'))throw Error('Zone zoom consistency requires the main Camera distance patch');
+      const receiptFile=path.join(c.dir,'installed-verification.json'),receipt=await jsonRead(receiptFile);
+      const inherited=new Map(receipt.resources.map(a=>[a.path,a.sha256]));
+      for(const a of m.archive.assets)if(inherited.get(a.path)!==a.replacement_sha256)throw Error('Previous installed verification is incomplete');
+      const affected=await resolveTargets({...profile,enabled:features});
+      // Retain previously targeted paths if a feature's selection is removed.
+      for(const a of m.assets)if(a.features.some(f=>features.includes(f)))affected.set(a.path,a.features);
+      const previous=new Map(m.assets.map(a=>[a.path,a]));
+      const missing=[...affected.keys()].filter(p=>!previous.has(p));
+      let extraction=null,extracted=new Map();
+      if(missing.length){
+        extraction=analysisRoot(index);
+        const r=await readArchive(index,{expected_index_sha256:m.archive.patched_index_sha256,extract_paths:missing,include_bytes:false,extract_dir:extraction,limit:0});
+        extracted=new Map(r.extracted.map(a=>[a.requested,a]));
+      }
+      const id=randomUUID(),dir=path.join(base,id);await fsp.mkdir(dir);
+      const report={schema_version:2,id,parent_id:m.id,transform_revision:transformRevision,created_at:new Date().toISOString(),profile,game_build:m.game_build,status:'analyzing',blockers:[],assets:[],coverage:{},game_files_modified:false,installed_build_verified:false};
+      report.update={mode:'selective',changed_features:features,recompiled_resources:affected.size,changed_resources:0,reused_resources:0,parent_verification_sha256:await hashFile(receiptFile)};
+      try{
+        const aggregate=new Map(previous),replacements=[];
+        for(const assetPath of affected.keys()){
+          const old=previous.get(assetPath),source=extracted.get(assetPath);
+          if(!old&&source?.status!=='extracted')throw Error('Resource not found: '+assetPath);
+          const original=old?await cachedAsset(old.original_file??old.replacement_file.replace(/\.replacement$/,'.original'),old.original_sha256):await fsp.readFile(source.local_file);
+          if(!old&&digest(original)!==source.sha256)throw Error('Extracted resource fingerprint mismatch');
+          const current=old?await cachedAsset(old.replacement_file,old.replacement_sha256):original;
+          const selected=featuresForPath(profile,assetPath),details=[];let bytes=original;
+          for(const f of selected){const r=transformResource(f,bytes,profile,assetPath);bytes=r.bytes;details.push({feature:f,...r.details});}
+          if(bytes.equals(current))continue;
+          const stem='resource-'+String(replacements.length).padStart(5,'0'),replacement_file=path.join(dir,stem+'.replacement'),original_file=path.join(dir,stem+'.original');
+          await fsp.writeFile(replacement_file,bytes,{flag:'wx'});await fsp.writeFile(original_file,original,{flag:'wx'});
+          replacements.push({path:assetPath,original_sha256:digest(current),replacement_sha256:digest(bytes),replacement_file});
+          if(bytes.equals(original))aggregate.delete(assetPath);
+          else aggregate.set(assetPath,{feature:selected.join('+'),features:selected,path:assetPath,source_record:old?.source_record??source.record,original_sha256:digest(original),replacement_sha256:digest(bytes),original_file,replacement_file,details});
+        }
+        if(!replacements.length){
+          report.status='unchanged';await jsonWrite(path.join(dir,'manifest.json'),report);
+          await jsonWrite(path.join(c.dir,'manifest.json'),{...m,profile});
+          return {id:m.id,status:'unchanged',game_files_modified:false};
+        }
+        const delta=await archiveCommand('archive-build',{index_path:index,stage_dir:dir,expected_index_sha256:m.archive.patched_index_sha256,replacements});
+        await fsp.rename(path.join(dir,'original.index.bin'),path.join(dir,'previous.index.bin'));
+        await fsp.copyFile(path.join(c.dir,'restore.index.bin'),path.join(dir,'original.index.bin'),fs.constants.COPYFILE_EXCL);
+        await verify(path.join(dir,'original.index.bin'),m.archive.original_index_sha256);
+        report.assets=[...aggregate.values()];
+        report.update.changed_resources=replacements.length;
+        report.update.reused_resources=report.assets.filter(a=>!affected.has(a.path)).length;
+        report.archive={...delta,apply_from_index_sha256:delta.original_index_sha256,original_index_sha256:m.archive.original_index_sha256,original_index_bytes:m.archive.original_index_bytes,
+          managed_bundles:[...managedBundles(m),{filename:delta.bundle_filename,sha256:delta.bundle_sha256,stage_id:id}],delta_assets:delta.assets,
+          assets:report.assets.map(a=>({path:a.path,original_sha256:a.original_sha256,replacement_sha256:a.replacement_sha256}))};
+        for(const f of profile.enabled)report.coverage[f]={matched:features.includes(f)?[...affected.keys()].filter(p=>featuresForPath(profile,p).includes(f)).length:m.coverage?.[f]?.matched??0,changed:report.assets.filter(a=>a.details.some(d=>d.feature===f&&d.changed)).length};
+        assertBuildStable(report.game_build,installedBuild(index));await verify(index,m.archive.patched_index_sha256);
+        report.status='ready_for_test';report.manifest=path.join(dir,'manifest.json');await jsonWrite(report.manifest,report);return report;
+      }catch(error){report.status='failed';report.blockers.push(error.message);await jsonWrite(path.join(dir,'manifest.json'),report);throw error;}
+      finally{
+        if(extraction){for(const a of extracted.values())if(a.local_file&&equalPath(path.dirname(a.local_file),extraction)&&/^\d{5}\.bin$/.test(path.basename(a.local_file)))await fsp.unlink(a.local_file);await fsp.rmdir(extraction);}
+      }
+    },
     async apply(id){
       const c=await loadStage(id),{dir,m,index}=c;await guard();
       assertBuildStable(m.game_build,installedBuild(index));
       const active=await currentTransactions(index);
-      if(active.length)throw Error('An active/interrupted transaction exists; restore it before applying another stage: '+active.map(t=>t.id).join(', '));
-      await verify(index,m.archive.original_index_sha256);
+      const incremental=active.length===1&&active[0].id===m.parent_id&&active[0].state==='applied';
+      if(active.length&&!incremental)throw Error('An active/interrupted transaction exists; restore it before applying another stage: '+active.map(t=>t.id).join(', '));
+      const expected=incremental?m.archive.apply_from_index_sha256:m.archive.original_index_sha256;
+      await verify(index,expected);
       for(const [file,hash] of [['original.index.bin',m.archive.original_index_sha256],['patched.index.bin',m.archive.patched_index_sha256],[m.archive.bundle_filename,m.archive.bundle_sha256]])await verify(path.join(dir,file),hash);
+      const bundles=managedBundles(m);
+      for(const b of bundles)await verify(path.join(await stageDir(b.stage_id),b.filename),b.sha256);
+      if(incremental){
+        const parent=await loadStage(m.parent_id);
+        await verify(path.join(parent.dir,'installed-verification.json'),m.update.parent_verification_sha256);
+        await verify(path.join(dir,'previous.index.bin'),expected);
+        for(const b of managedBundles(parent.m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
+      }
       // Check original associated resources immediately before any mutation too.
-      const fresh=await readArchive(index,{extract_paths:m.archive.assets.map(a=>a.path),include_bytes:false,expected_index_sha256:m.archive.original_index_sha256,limit:0});
+      const checked=incremental?m.archive.delta_assets:m.archive.assets;
+      const fresh=await readArchive(index,{extract_paths:checked.map(a=>a.path),include_bytes:false,expected_index_sha256:expected,limit:0});
       const originalHashes=new Map(fresh.extracted.map(e=>[e.requested,e.sha256]));
-      for(const a of m.archive.assets)if(originalHashes.get(a.path)!==a.original_sha256)throw Error('Original resource changed: '+a.path);
+      for(const a of checked)if(originalHashes.get(a.path)!==a.original_sha256)throw Error('Original resource changed: '+a.path);
       const backup=path.join(dir,'restore.index.bin');
       try{await verify(backup,m.archive.original_index_sha256);}catch(e){if(e.code!=='ENOENT')throw e;await publishNew(path.join(dir,'original.index.bin'),backup,m.archive.original_index_sha256);}
       const transaction=path.join(dir,'transaction.json');await jsonWrite(transaction,journal(c,'prepared'));
       await checkpoint('prepared');
-      const payload=path.join(path.dirname(index),m.archive.bundle_filename);
-      await guard();assertBuildStable(m.game_build,installedBuild(index));await verify(index,m.archive.original_index_sha256);
-      await publishNew(path.join(dir,m.archive.bundle_filename),payload,m.archive.bundle_sha256);
+      await guard();assertBuildStable(m.game_build,installedBuild(index));await verify(index,expected);
+      for(const b of bundles){
+        const payload=path.join(path.dirname(index),b.filename);
+        if(incremental&&b.stage_id!==m.id){await verify(payload,b.sha256);continue;}
+        await publishNew(path.join(await stageDir(b.stage_id),b.filename),payload,b.sha256);
+      }
       await jsonWrite(transaction,journal(c,'payload_written'));await checkpoint('payload_written');
-      await indexSwap(c,path.join(dir,'patched.index.bin'),m.archive.original_index_sha256,m.archive.patched_index_sha256,async()=>{await guard();assertBuildStable(m.game_build,installedBuild(index));});
+      await indexSwap(c,path.join(dir,'patched.index.bin'),expected,m.archive.patched_index_sha256,async()=>{await guard();assertBuildStable(m.game_build,installedBuild(index));});
       await checkpoint('index_swapped');
       let verification;
       try{
-        const installed=await readArchive(index,{extract_paths:m.archive.assets.map(a=>a.path),include_bytes:false,expected_index_sha256:m.archive.patched_index_sha256,limit:0});
+        const installed=await readArchive(index,{extract_paths:checked.map(a=>a.path),include_bytes:false,expected_index_sha256:m.archive.patched_index_sha256,limit:0});
         const installedHashes=new Map(installed.extracted.map(e=>[e.requested,e.sha256]));
-        for(const a of m.archive.assets)if(installedHashes.get(a.path)!==a.replacement_sha256)throw Error('Installed replacement mismatch: '+a.path);
-        verification={verified_at:new Date().toISOString(),index_sha256:installed.index_sha256,resources:installed.extracted.map(a=>({path:a.requested,sha256:a.sha256})),archive_verified:true,gameplay_verified:false};
+        for(const a of checked)if(installedHashes.get(a.path)!==a.replacement_sha256)throw Error('Installed replacement mismatch: '+a.path);
+        verification={verified_at:new Date().toISOString(),index_sha256:installed.index_sha256,resources:m.archive.assets.map(a=>({path:a.path,sha256:a.replacement_sha256})),readback_resource_count:installed.extracted.length,inherited_resource_count:incremental?m.archive.assets.filter(a=>!installedHashes.has(a.path)).length:0,archive_verified:true,gameplay_verified:false};
         await jsonWrite(path.join(dir,'installed-verification.json'),verification);
       }catch(error){
         await jsonWrite(transaction,journal(c,'verification_failed',{error:error.message}));
         throw Error('Installed archive verification failed. Restore this transaction: '+id+'. '+error.message);
       }
       await jsonWrite(transaction,journal(c,'applied',{verification}));
-      return {id,status:'applied',backup,verification,game_files_modified:true,installed_build_verified:false};
+      await retireParents(c);
+      return {id,status:'applied',backup,verification,update:m.update??null,game_files_modified:true,installed_build_verified:false};
+    },
+    async rollbackUpdate(id){
+      const c=await loadStage(id),{m,dir,index}=c;await guard();
+      const parent=await loadStage(m.parent_id);assertBuildStable(parent.m.game_build,installedBuild(index));
+      const before=parent.m.archive.patched_index_sha256,current=await hashFile(index);
+      if(![before,m.archive.patched_index_sha256].includes(current))throw Error('Index changed outside this update; automatic rollback refused');
+      for(const b of managedBundles(parent.m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
+      await verify(path.join(dir,'previous.index.bin'),before);
+      const payload=path.join(path.dirname(index),m.archive.bundle_filename);let exists=true;
+      try{await verify(payload,m.archive.bundle_sha256);}catch(e){if(e.code!=='ENOENT')throw e;exists=false;}
+      if(current!==before)await indexSwap(c,path.join(dir,'previous.index.bin'),current,before,async()=>{await guard();assertBuildStable(parent.m.game_build,installedBuild(index));});
+      await guard();await verify(index,before);
+      if(exists)await fsp.unlink(payload);
+      const temp=path.join(path.dirname(index),'.exilelens-'+id+'.index.tmp');
+      try{const hash=await hashFile(temp);if([before,m.archive.patched_index_sha256].includes(hash))await fsp.unlink(temp);}catch(e){if(e.code!=='ENOENT')throw e;}
+      await jsonWrite(path.join(dir,'transaction.json'),journal(c,'cancelled',{previous_profile_retained:true}));
+      const verification=await jsonRead(path.join(parent.dir,'installed-verification.json'));
+      await jsonWrite(path.join(parent.dir,'transaction.json'),journal(parent,'applied',{verification}));
     },
     async restore(id){
       const c=await loadStage(id),{dir,m,index}=c,transaction=path.join(dir,'transaction.json');await guard();
       const restoreBuild=installedBuild(index);assertBuildStable(null,restoreBuild);
       const previous=await jsonRead(transaction);
       if(previous.state==='superseded_by_update')throw Error('This backup belongs to a superseded build. It will not be restored over the current game.');
+      const active=await currentTransactions(index);
+      if(active.some(t=>t.id!==id))throw Error('Use Restore on the latest active transaction; earlier backups are retained.');
       if(previous.id!==id||!equalPath(previous.index_path,index))throw Error('Transaction identity mismatch');
       const current=await hashFile(index),original=m.archive.original_index_sha256,patched=m.archive.patched_index_sha256;
-      if(![original,patched].includes(current))throw Error('Index changed outside this transaction (possibly a game update). Restore refused; backup retained at '+dir);
+      if(![original,patched,m.archive.apply_from_index_sha256].filter(Boolean).includes(current))throw Error('Index changed outside this transaction (possibly a game update). Restore refused; backup retained at '+dir);
       const backup=path.join(dir,'restore.index.bin');await verify(backup,original);
       // Refuse cleanup of a custom bundle changed by any other program.
-      const payload=path.join(path.dirname(index),m.archive.bundle_filename);
-      let payloadExists=true;try{await verify(payload,m.archive.bundle_sha256);}catch(e){if(e.code==='ENOENT')payloadExists=false;else throw e;}
+      const payloads=[];
+      for(const b of managedBundles(m)){
+        const payload=path.join(path.dirname(index),b.filename);
+        try{await verify(payload,b.sha256);payloads.push({path:payload,sha256:b.sha256});}catch(e){if(e.code!=='ENOENT')throw e;}
+      }
       await jsonWrite(transaction,journal(c,'restoring'));
-      if(current===patched)await indexSwap(c,backup,patched,original,async()=>{await guard();assertBuildStable(restoreBuild,installedBuild(index));});
+      if(current!==original)await indexSwap(c,backup,current,original,async()=>{await guard();assertBuildStable(restoreBuild,installedBuild(index));});
       await checkpoint('index_restored');
       await guard();assertBuildStable(restoreBuild,installedBuild(index));await verify(index,original);
-      if(payloadExists){await verify(payload,m.archive.bundle_sha256);await fsp.unlink(payload);}
+      for(const payload of payloads){await verify(payload.path,payload.sha256);await fsp.unlink(payload.path);}
       const temp=path.join(path.dirname(index),'.exilelens-'+id+'.index.tmp'),retained=[];
-      try{const hash=await hashFile(temp);if([original,patched].includes(hash))await fsp.unlink(temp);else retained.push(temp);}catch(e){if(e.code!=='ENOENT')throw e;}
+      try{const hash=await hashFile(temp);if([original,patched,m.archive.apply_from_index_sha256].includes(hash))await fsp.unlink(temp);else retained.push(temp);}catch(e){if(e.code!=='ENOENT')throw e;}
+      await retireParents(c);
       await jsonWrite(transaction,journal(c,'restored',{retained_temp_files:retained}));
-      return {id,status:'restored',original_index_sha256:original,byte_exact_restore:true,retained_temp_files:retained,game_files_modified:current===patched||payloadExists};
+      return {id,status:'restored',original_index_sha256:original,byte_exact_restore:true,retained_temp_files:retained,game_files_modified:current!==original||payloads.length>0};
     },
     async status(indexPath){
       await ensureBase();const stages=[];
@@ -254,6 +403,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
           const current=m.archive?await observedIndex(m.profile.index_path):null;
           const matchesOriginal=current?.sha256===m.archive?.original_index_sha256;
           const matchesPatched=current?.sha256===m.archive?.patched_index_sha256;
+          const matchesPrevious=!!m.archive?.apply_from_index_sha256&&current?.sha256===m.archive.apply_from_index_sha256;
           const integrity=!m.archive?'not_prepared':current.error?'unavailable':matchesOriginal?'original':matchesPatched?'patched':'changed';
           let preparedBuild=m.game_build;try{preparedBuild??=(await jsonRead(path.join(dir,'build-evidence.json'))).game_build;}catch(e){if(e.code!=='ENOENT')throw e;}
           const currentBuild=installedBuild(m.profile.index_path),build_changed=buildChanged(preparedBuild,currentBuild);
@@ -262,11 +412,14 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
           if(isActive&&m.archive){
             payload=await observedIndex(path.join(path.dirname(m.profile.index_path),m.archive.bundle_filename));
             backup=await observedIndex(path.join(dir,'restore.index.bin'));
-            if(matchesPatched&&payload.sha256!==m.archive.bundle_sha256)resource_error='Installed patch bundle is missing or changed. Restore the original before launching POE2.';
+            for(const b of managedBundles(m)){
+              const p=await observedIndex(path.join(path.dirname(m.profile.index_path),b.filename));
+              if(matchesPatched&&p.sha256!==b.sha256)resource_error='Installed patch bundle is missing or changed. Restore the original before launching POE2.';
+              if(!p.missing&&p.sha256!==b.sha256)restore_error='Installed patch bundle changed outside this transaction. Automatic cleanup is refused.';
+            }
             if(backup.sha256!==m.archive.original_index_sha256)restore_error='Restore backup is missing or changed. Retain this folder and inspect the transaction before recovery.';
-            else if(!payload.missing&&payload.sha256!==m.archive.bundle_sha256)restore_error='Installed patch bundle changed outside this transaction. Automatic cleanup is refused.';
           }
-          stages.push(publicReport({id,transform_revision:m.transform_revision??null,transform_outdated:m.transform_revision!==transformRevision,status:m.status,created_at:m.created_at,profile:m.profile,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.transform_revision===transformRevision&&m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
+          stages.push(publicReport({id,transform_revision:m.transform_revision??null,transform_outdated:m.transform_revision!==transformRevision,status:m.status,created_at:m.created_at,profile:m.profile,update:m.update??null,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'&&!matchesPrevious?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.transform_revision===transformRevision&&m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched||matchesPrevious)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
         }catch(e){if(e.code!=='ENOENT')throw e;}
       }
       stages.sort((a,b)=>b.created_at.localeCompare(a.created_at));
@@ -283,7 +436,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
     verify:id=>locked(async()=>{
       await guard();
       const {dir,m,index}=await loadStage(id);const currentBuild=installedBuild(index);assertBuildStable(m.game_build,currentBuild);
-      await verify(index,m.archive.patched_index_sha256);await verify(path.join(path.dirname(index),m.archive.bundle_filename),m.archive.bundle_sha256);await verify(path.join(dir,'restore.index.bin'),m.archive.original_index_sha256);
+      await verify(index,m.archive.patched_index_sha256);for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);await verify(path.join(dir,'restore.index.bin'),m.archive.original_index_sha256);
       const result=await readArchive(index,{extract_paths:m.archive.assets.map(a=>a.path),include_bytes:false,expected_index_sha256:m.archive.patched_index_sha256,limit:0});
       const hashes=new Map(result.extracted.map(a=>[a.requested,a.sha256]));for(const a of m.archive.assets)if(hashes.get(a.path)!==a.replacement_sha256)throw Error('Installed resource mismatch: '+a.path);
       const report={id,status:'verified',verified_at:new Date().toISOString(),resource_count:m.archive.assets.length,index_sha256:result.index_sha256,game_build:currentBuild,archive_verified:true,gameplay_verified:false,game_files_modified:false};
@@ -300,6 +453,7 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
         const scan=await readArchive(index,{expected_index_sha256:current,limit:0});
         if(!Array.isArray(scan.custom_bundles)||scan.custom_bundles.length)throw Error('The new index still references custom bundles; automatic update recovery is refused.');
         await guard();assertBuildStable(after,installedBuild(index));await verify(index,current);
+        await retireParents(c);
         await jsonWrite(path.join(dir,'transaction.json'),journal(c,'superseded_by_update',{new_build:after,new_index_sha256:current,backup_retained:true,custom_bundle_retained:true}));
       }
       const report=await operations.stage(profile);return {...report,update_recheck:true};
@@ -310,12 +464,29 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       if(active.length>1)throw Error('Multiple transactions need recovery before switching');
       if(active[0]?.state==='applied'){
         const {dir,m,index}=await loadStage(active[0].id),previous=validateProfile(m.profile);
-        if(m.transform_revision===transformRevision&&equalPath(profile.index_path,previous.index_path)&&profile.zoom===previous.zoom&&JSON.stringify([...profile.enabled].sort())===JSON.stringify([...previous.enabled].sort())&&JSON.stringify(profile.options)===JSON.stringify(previous.options)){
+        if(m.transform_revision===transformRevision&&sameProfile(profile,previous)){
           assertBuildStable(m.game_build,installedBuild(index));
           await verify(index,m.archive.patched_index_sha256);
-          await verify(path.join(path.dirname(index),m.archive.bundle_filename),m.archive.bundle_sha256);
+          for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
           await verify(path.join(dir,'restore.index.bin'),m.archive.original_index_sha256);
           return {id:m.id,status:'unchanged',game_files_modified:false};
+        }
+        if(m.transform_revision===transformRevision&&profile.enabled.length&&managedBundles(m).length<16){
+          let next;
+          try{
+            next=await operations.revise(profile,active[0]);
+            if(next.status==='unchanged')return next;
+            return await operations.apply(next.id);
+          }catch(error){
+            let recovery='previous_profile_retained';
+            if(next?.id){
+              try{await operations.rollbackUpdate(next.id);}catch(e){recovery='recovery_required: '+e.message;}
+            }else{
+              try{await verify(index,m.archive.patched_index_sha256);for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);await verify(path.join(dir,'restore.index.bin'),m.archive.original_index_sha256);}
+              catch(e){recovery='recovery_required: '+e.message;}
+            }
+            throw Error(error.message+' · '+recovery);
+          }
         }
       }
       const prior=active[0],journalFile=path.join(base,'switch-'+randomUUID()+'.json');
@@ -325,7 +496,11 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
         if(prior)await operations.restore(prior.id);
         progress.state='original_restored';await jsonWrite(journalFile,progress);
         if(!profile.enabled.length){progress.state='complete';await jsonWrite(journalFile,progress);return {status:'restored',journal:journalFile};}
-        await guard();const stage=await operations.stage(profile);progress.next_id=stage.id;
+        await guard();
+        // A friend may already have used Prepare. Reuse only a matching,
+        // current-build stage; apply rechecks every archive fingerprint.
+        const prepared=(await operations.status(profile.index_path)).stages.find(s=>s.can_apply&&sameProfile(validateProfile(s.profile),profile));
+        const stage=prepared??await operations.stage(profile);progress.next_id=stage.id;
         if(stage.status!=='ready_for_test')throw Error(stage.blockers.join('; '));
         progress.state='prepared';await jsonWrite(journalFile,progress);
         const result=await operations.apply(stage.id);progress.state='complete';await jsonWrite(journalFile,progress);return {...result,journal:journalFile};

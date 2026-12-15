@@ -1,0 +1,15 @@
+{
+  "validated_at": "2026-12-15T01:25:48Z",
+  "source_steam_build": "27379638",
+  "method": "Isolated snapshot of the applied installed archive; source game files left unchanged",
+  "zoom_sequence": [2.1, 1.2, 2.1],
+  "changed_resources_per_update": 16,
+  "retained_resources_per_update": 19415,
+  "new_bundle_bytes_per_update": 20952,
+  "retained_full_profile_bundle_bytes": 38699353,
+  "end_to_end_seconds_including_extra_camera_readback": [53.72, 55.90],
+  "full_resource_readback_verified": 19431,
+  "byte_exact_original_index_restore": true,
+  "all_snapshot_patch_bundles_removed_on_restore": true,
+  "gameplay_verified_by_this_test": false
+}

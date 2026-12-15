@@ -18,7 +18,7 @@ export async function serve(store,{port=4782,watch=true,onShutdown=()=>{}}={}) {
   const patchEngine=createPatchEngine(),patchJobs=createPatchJobs(patchEngine);
   const captureJobs=createCaptureJobs({context:async()=>{
     const profile=store.setting('patch_profile'),stages=profile?.index_path?(await patchEngine.status(profile.index_path)).stages:[];
-    const active=stages.find(s=>s.transaction&&!['restored','cancelled','superseded_by_update'].includes(s.transaction.state));
+    const active=stages.find(s=>s.transaction&&!['restored','cancelled','superseded_by_update','superseded_by_switch'].includes(s.transaction.state));
     const config=inspectConfig(),status=store.status();
     return {stage_id:active?.id??null,patch_profile:active?.profile??null,archive_integrity:active?.integrity??'no_active_patch',game_build:active?.current_build??null,renderer:config.renderer_comparison?.current??null,graphics_settings:config.settings,zone:status.current_zone_event?.zone??null,zone_source:'local_log'};
   }});

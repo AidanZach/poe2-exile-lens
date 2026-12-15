@@ -2,6 +2,12 @@ import {targets} from './patch-transforms.mjs';
 import {protectedScene} from './clarity-transforms.mjs';
 import {readArchive} from './archive-tool.mjs';
 export const dynamicFeatures=['atmosphere','weather','mtx-soft'];
+export function featuresForPath(profile,assetPath){
+ const p=assetPath.toLowerCase();
+ return Object.keys(targets).filter(f=>profile.enabled.includes(f)&&(targets[f].includes(p)||
+  (!protectedScene(p)&&((['weather','atmosphere'].includes(f)&&p.endsWith('.env'))||
+  (f==='mtx-soft'&&p.includes('/microtransactions/')&&!/portal|characterselect|charactercreate/.test(p)&&/\.(pet|trl|epk)$/.test(p))))));
+}
 export async function resolveTargets(profile,signal){
  const wanted=new Set(profile.enabled),byPath=new Map();
  const add=(p,f)=>{const features=byPath.get(p)??[];if(!features.includes(f))features.push(f);byPath.set(p,features);};

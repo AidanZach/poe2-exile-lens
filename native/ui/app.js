@@ -1,5 +1,5 @@
 import {cameraState} from './camera-state.js';
-import {transactionState} from './patch-state.js';
+import {transactionState,restoreMessage} from './patch-state.js';
 const mapControls={'map-reveal':'reveal','wall-brightness':'wall_brightness','floor-opacity':'floor_opacity','icon-scale':'icon_scale'};
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -171,7 +171,7 @@ function sameSelection(a,b){return a.index_path.replaceAll('\\','/').toLowerCase
 async function refreshTransactions(){
  const [job,data]=await Promise.all([api('/api/patch-job'),api('/api/patch-stages')]);
  const current=patchProfile(),stages=data.stages.filter(s=>s.profile.index_path.replaceAll('\\','/').toLowerCase()===current.index_path.replaceAll('\\','/').toLowerCase());
- const active=stages.find(s=>s.transaction&&!['restored','cancelled','superseded_by_update'].includes(s.transaction.state));
+ const active=stages.find(s=>s.transaction&&!['restored','cancelled','superseded_by_update','superseded_by_switch'].includes(s.transaction.state));
  activeTransaction=active;renderCamera();
  const ready=stages.find(s=>s.can_apply&&sameSelection(s.profile,current));
  stagedId=ready?.id??null;restoreId=active?.id??null;
@@ -179,7 +179,9 @@ async function refreshTransactions(){
  const state=transactionState(active,{busy,ready:!!ready,gameRunning:!!view.game_detected,same:!!active&&!active.transform_outdated&&sameSelection(active.profile,current),hasSelection:current.enabled.length>0});
  $('#switch-patches').disabled=!state.canSwitch;
  $('#switch-patches').textContent=state.unchanged?'Selections already applied':'Apply selections';
- $('#preview-patches').disabled=busy||!!active;$('#apply-patches').disabled=busy||!stagedId||!!restoreId||!!view.game_detected;$('#restore-patches').disabled=busy||!active?.can_restore||!!view.game_detected;
+ $('#preview-patches').disabled=busy||!!active;$('#apply-patches').disabled=busy||!stagedId||!!restoreId||!!view.game_detected;
+ $('#restore-patches').disabled=false;
+ $('#restore-patches').title=restoreMessage(active,{busy,gameRunning:!!view.game_detected})??'Restore all original game files, including every selective update.';
  $('#verify-patches').disabled=busy||!active||active.integrity!=='patched'||!!state.issue||!!active?.build_changed||!!view.game_detected;
  $('#recheck-patches').disabled=busy||!active?.can_recheck||!!view.game_detected;
  $('#save-next').disabled=busy;
@@ -187,7 +189,13 @@ async function refreshTransactions(){
  $('#patch-summary').classList.toggle('working',busy);
  const installedMap=state.installed?normalOptions(active.profile.options).map:null;
  $('#map-installed').textContent=installedMap?`Installed · reveal ${active.profile.enabled.includes('minimap')?'on':'off'} · unexplored brightness ${installedMap.reveal.toFixed(2)} · walls ${installedMap.wall_brightness.toFixed(1)}× · icons ${installedMap.icon_scale.toFixed(1)}×`:'No verified installed map profile.';
- $('#patch-summary').textContent=busy?job.action+' in progress…':active?.build_changed?'Steam build changed. Close POE2 and use Recheck after update.':active?'Patches '+active.transaction.state:ready?'Prepared · '+(ready.asset_count??ready.assets.length)+' file patches':view.game_detected?'Close POE2 to apply or restore.':'Prepare your selected changes.';
+ $('#patch-summary').textContent=busy?job.action+' in progress…':active?.build_changed?'Steam build changed. Close POE2 and use Recheck after update.':active?'Patches '+active.transaction.state:ready?'NOT APPLIED · '+(ready.asset_count??ready.assets.length)+' prepared patches. Close POE2 → Apply selections → relaunch.':view.game_detected?'Selected settings are not applied. Close POE2 to apply.':'Select changes, then Apply selections.';
+ const installedFeatures=new Set(state.installed?active.profile.enabled:[]);
+ for(const box of document.querySelectorAll('[data-patch]')){
+  if(box.disabled)continue;
+  const text=box.closest('label').querySelector('small');
+  text.textContent=installedFeatures.has(box.dataset.patch)?(box.checked?'Enabled in installed profile':'Installed — selected to remove'):(box.checked?'Selected — not applied':'File patch available');
+ }
  if(busy){$('#patch-result').textContent=job.action+' in progress…';return;}
  const latest=stages.find(s=>sameSelection(s.profile,current));
  const issue=active?state.issue:latest?.index_error;
@@ -199,6 +207,7 @@ async function refreshTransactions(){
  if(active?.resource_error)lines.push(active.resource_error);
  if(active?.restore_error)lines.push(active.restore_error);
  if(active?.transform_outdated)lines.push('New patch logic is available. Apply selections with POE2 closed to rebuild this profile.');
+ if(active?.update?.mode==='selective')lines.push('Last update: '+active.update.changed_resources+' changed resources · '+active.update.reused_resources+' retained. Unchanged bundles were preserved.');
  if(active)lines.push('Transaction: '+active.transaction.state,'Restore/recover ID: '+active.id,...(active.index_error?[active.index_error]:[]));
  if(active?.current_build?.build_id)lines.push('Steam build: '+active.current_build.build_id,'Prepared for: '+(active.game_build?.build_id??'baseline verification pending'));
  const shown=active??latest;
@@ -209,7 +218,7 @@ async function refreshTransactions(){
 }
 $('#browse-index').onclick=handle(async()=>{const selected=await invoke('select_index',{initial:$('#index-path').value||null});if(!selected)return;$('#index-path').value=selected;await api('/api/patch-profile',patchProfile());await api('/api/asset-analysis',{index_path:selected});await refreshAnalysis();await refreshTransactions();});
 $('#apply-patches').onclick=handle(async()=>{await refreshTransactions();if(!stagedId||restoreId)throw Error('Stage the current selections first');await api('/api/patch-apply',{id:stagedId});await refreshTransactions();});
-$('#restore-patches').onclick=handle(async()=>{await refreshTransactions();if(!restoreId)throw Error('No active transaction for this index');await api('/api/patch-restore',{id:restoreId});await refreshTransactions();});
+$('#restore-patches').onclick=handle(async()=>{await refreshTransactions();const job=await api('/api/patch-job');const reason=restoreMessage(activeTransaction,{busy:job.status==='running',gameRunning:!!view.game_detected});if(reason){message(reason,true);return;}await api('/api/patch-restore',{id:restoreId});await refreshTransactions();});
 $('#verify-patches').onclick=handle(async()=>{await refreshTransactions();if(!restoreId)throw Error('No active patch to verify');await api('/api/patch-verify',{id:restoreId});await refreshTransactions();});
 $('#recheck-patches').onclick=handle(async()=>{await api('/api/patch-recheck',patchProfile());await refreshTransactions();});
 $('#save-next').onclick=handle(async()=>{await api('/api/patch-profile',patchProfile());message('Selections saved. Close POE2, Apply selections, then relaunch.');});
@@ -228,7 +237,7 @@ for(const el of document.querySelectorAll('.patch-options input')){el.oninput=up
 for(const button of document.querySelectorAll('[data-tint]'))button.onclick=handle(async()=>{button.dataset.tint.split(',').forEach((v,i)=>$('#tint-'+['red','green','blue'][i]).value=v);updateOptionLabels();await refreshTransactions();});
 async function loadPresets(){const {presets}=await api('/api/patch-presets');$('#patch-presets').innerHTML=presets.map((p,i)=>'<button class="quiet" data-preset="'+i+'">'+esc(p.name)+'</button>').join('')||'<p class="note">No saved presets.</p>';for(const b of $('#patch-presets').querySelectorAll('button'))b.onclick=handle(async()=>{const p=presets[Number(b.dataset.preset)].profile;$('#zoom').value=p.zoom;$('#zoom-value').textContent=p.zoom.toFixed(1)+'×';for(const c of document.querySelectorAll('[data-patch]'))c.checked=p.enabled.includes(c.dataset.patch);fillPatchOptions(p.options);await refreshTransactions();message('Preset loaded. Apply selections to use it.');});}
 $('#save-preset').onclick=handle(async()=>{await api('/api/patch-presets',{name:$('#preset-name').value,profile:patchProfile()});await loadPresets();message('Preset saved.');});
-$('#switch-patches').onclick=handle(async()=>{await refreshTransactions();const p=patchProfile();await api('/api/patch-profile',p);if(stagedId&&!restoreId)await api('/api/patch-apply',{id:stagedId});else await api('/api/patch-switch',p);await refreshTransactions();});
+$('#switch-patches').onclick=handle(async()=>{const p=patchProfile();await api('/api/patch-profile',p);await api('/api/patch-switch',p);await refreshTransactions();});
 
 async function refreshCapture(){const j=await api('/api/capture');$('#capture-start').disabled=j.status==='running'||!j.available||!j.access?.can_capture||j.validation?.status==='failed'||!view.game_detected;$('#capture-status').textContent=j.status==='running'?'Capturing '+j.seconds+' seconds…':j.status==='failed'?j.error:j.status==='complete'?j.result.average_fps.toFixed(1)+' average FPS · '+j.result.one_percent_low_fps.toFixed(1)+' FPS 1% low · '+j.result.p99_frame_ms.toFixed(2)+' ms p99\n'+j.result.samples+' frames · '+j.result.file:j.validation?.status==='failed'?'FPS capture unavailable: the installed NVIDIA component exited without frame data, including with admin access.':!j.available?'Inspected PresentMon component unavailable.':!j.access?.can_capture?'Windows frame-trace access requires a separately approved capture helper.':view.game_detected?'Capture component detected; measurement requires a successful sample.':'Start POE2 to capture.';}
 $('#capture-start').onclick=handle(async()=>{await api('/api/capture',{seconds:30});await refreshCapture();});

@@ -1,4 +1,17 @@
-# v0.1.0-preview.3
+# v0.1.0-preview.4
+
+Faster patch changes and clearer installation state:
+
+- Zoom changes update only the affected camera resources, retaining existing map and clarity bundles. Other controls update their affected resources and preserve settings that share a shader or environment file. Rebuilds use pristine originals, including when reducing zoom.
+- Apply reuses a matching prepared stage. Selecting or preparing features is explicitly labelled as not applied.
+- Full Restore covers every selective update. Interrupted updates can roll back to the prior profile or restore the original index. The button stays available and explains any game-running, busy or backup blocker.
+- Launching again shows an existing hidden overlay instead of leaving it inaccessible. The launcher prefers the current source build and does not start a duplicate host.
+
+Validation: 71 Node tests, 14 core Rust tests and 5 native-host tests pass. Coverage includes downward zoom, shared-resource composition, interrupted updates, complete Restore, bundle compaction, full-rebuild rollback and a relocated portable installation. A separate snapshot of installed build 27379638 passed 2.1 → 1.2 → 2.1 changes (16 resources / 21 KB per update), full readback of 19,431 resources and byte-exact Restore. Checked snapshot updates took 54–56 seconds including an extra camera readback; index validation still takes time. Source game files stayed unchanged. Camera zoom changes were user-confirmed; Act 5 fog appearance and complete distant-icon coverage still need gameplay checks on the affected installation.
+
+**Update:** quit the overlay and run Stop-ExileLens.ps1 with no patch operation in progress. Extract over the same folder, preserving **state/**, then launch Exile-Lens.exe. Preview 3 patches remain active. Close POE2 before Apply/Restore and relaunch it afterward. A PREPARED badge means the game has not been patched by that preparation.
+
+## v0.1.0-preview.3
 
 Transparent map fog and portable patching fixes:
 

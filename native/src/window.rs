@@ -24,6 +24,10 @@ pub fn start(app: tauri::AppHandle, win: WebviewWindow) {
         let mut previous_size = None;
         let mut previous_game = None;
         loop {
+            let request = crate::paths::root().join("state/overlay-show.request");
+            if take_show_request(&request) {
+                let _ = crate::native_action(app.clone(), "show".into(), None);
+            }
             let game = game_window();
             if previous_game != Some(game.is_some()) {
                 let guide = app.state::<Runtime>().0.lock().unwrap().guide;
@@ -107,4 +111,34 @@ pub fn start(app: tauri::AppHandle, win: WebviewWindow) {
             }));
         }
     });
+}
+
+fn take_show_request(path: &std::path::Path) -> bool {
+    use std::io::Read;
+    let Ok(file) = std::fs::File::open(path) else {
+        return false;
+    };
+    let mut request = String::new();
+    if file.take(64).read_to_string(&mut request).is_err() || request.trim() != "show" {
+        return false;
+    }
+    std::fs::remove_file(path).is_ok()
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn reopen_requests_are_consumed_once_and_cannot_run_other_commands() {
+        let stamp = std::time::SystemTime::now()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!("exile-show-{stamp}.request"));
+        std::fs::write(&path, "show\n").unwrap();
+        assert!(super::take_show_request(&path));
+        assert!(!super::take_show_request(&path));
+        std::fs::write(&path, "quit").unwrap();
+        assert!(!super::take_show_request(&path));
+        std::fs::remove_file(path).unwrap();
+    }
 }

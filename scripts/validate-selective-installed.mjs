@@ -1,0 +1,58 @@
+// Read an existing applied installation, then mutate only a separate snapshot.
+// Never writes to the source game's index, bundles, profile or transaction.
+import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash,randomUUID} from 'node:crypto';
+import {execFile} from 'node:child_process';
+import {promisify} from 'node:util';
+import {ROOT} from '../app/core.mjs';
+const run=promisify(execFile),id=process.argv[2];
+if(!/^[a-f0-9-]{36}$/.test(id??''))throw Error('Pass the current applied stage ID');
+const source=path.join(ROOT,'state','patches',id),m=JSON.parse(fs.readFileSync(path.join(source,'manifest.json')));
+const transaction=JSON.parse(fs.readFileSync(path.join(source,'transaction.json')));
+if(transaction.state!=='applied'||m.parent_id)throw Error('Use an applied initial full-profile stage');
+const hash=file=>createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+const sourceHash=hash(m.profile.index_path);assert.equal(sourceHash,m.archive.patched_index_sha256);
+const scratch=path.join(ROOT,'state','validation','selective-'+randomUUID()),app=path.join(scratch,'App'),game=path.join(scratch,'Game');
+fs.mkdirSync(app,{recursive:true});fs.mkdirSync(game);
+for(const name of ['app','data','package.json'])fs.cpSync(path.join(ROOT,name),path.join(app,name),{recursive:true});
+fs.mkdirSync(path.join(app,'bin'));
+fs.copyFileSync(path.join(ROOT,'target','release','exile-lens-core.exe'),path.join(app,'bin','exile-lens-core.exe'));
+const stage=path.join(app,'state','patches',id);fs.mkdirSync(stage,{recursive:true});
+for(const name of ['original.index.bin','patched.index.bin','restore.index.bin','installed-verification.json',m.archive.bundle_filename])fs.copyFileSync(path.join(source,name),path.join(stage,name));
+const cameras=m.assets.filter(a=>a.features.some(f=>['camera','camera-zones'].includes(f)));
+for(const a of cameras)for(const file of [a.original_file??a.replacement_file.replace(/\.replacement$/,'.original'),a.replacement_file])fs.copyFileSync(file,path.join(stage,path.basename(file)));
+const index=path.join(game,'_.index.bin');fs.copyFileSync(m.profile.index_path,index);
+fs.copyFileSync(path.join(path.dirname(m.profile.index_path),m.archive.bundle_filename),path.join(game,m.archive.bundle_filename));
+const rewritten={...m,profile:{...m.profile,index_path:index},game_build:null,manifest:path.join(stage,'manifest.json'),assets:m.assets.map(a=>({...a,original_file:path.join(stage,path.basename(a.original_file??a.replacement_file.replace(/\.replacement$/,'.original'))),replacement_file:path.join(stage,path.basename(a.replacement_file))}))};
+fs.writeFileSync(path.join(stage,'manifest.json'),JSON.stringify(rewritten));
+fs.writeFileSync(path.join(stage,'transaction.json'),JSON.stringify({...transaction,index_path:index}));
+const script=`import fs from 'node:fs';
+import path from 'node:path';
+import assert from 'node:assert/strict';
+import {createHash} from 'node:crypto';
+import {createPatchEngine} from './app/patch-engine.mjs';
+import {readArchive} from './app/archive-tool.mjs';
+const hash=f=>createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const m=JSON.parse(fs.readFileSync(process.argv[2])),e=createPatchEngine({guard:async()=>{}}),profile=m.profile;
+const originalBundle=path.join(path.dirname(profile.index_path),m.archive.bundle_filename),bundleHash=hash(originalBundle),updates=[];
+for(const zoom of [1.2,profile.zoom]){
+ const start=performance.now(),result=await e.switch({...profile,zoom});
+ assert.equal(result.update.changed_resources,16);assert.equal(hash(originalBundle),bundleHash);
+ const resource=(await readArchive(profile.index_path,{extract_paths:['metadata/characters/character.ot'],include_bytes:true,limit:0})).extracted[0];
+ assert.ok(Buffer.from(resource.bytes_hex,'hex').toString('utf16le').includes('5000.0, 5000.0, '+zoom.toFixed(1)+')'));
+ const next=JSON.parse(fs.readFileSync(path.join('state','patches',result.id,'manifest.json')));
+ updates.push({zoom,seconds:(performance.now()-start)/1000,bundle_bytes:next.archive.bundle_bytes,...result.update,readback:result.verification.readback_resource_count});
+}
+const current=(await e.status(profile.index_path)).stages.find(s=>s.transaction?.state==='applied');
+const verified=await e.verify(current.id),restored=await e.restore(current.id);
+assert.equal(hash(profile.index_path),m.archive.original_index_sha256);
+assert.deepEqual(fs.readdirSync(path.dirname(profile.index_path)),['_.index.bin']);
+console.log(JSON.stringify({updates,verified_resources:verified.resource_count,byte_exact_restore:restored.byte_exact_restore,original_bundle_bytes:m.archive.bundle_bytes}));`;
+fs.writeFileSync(path.join(app,'validate.mjs'),script);
+const result=await run(process.execPath,['validate.mjs',path.join(stage,'manifest.json')],{cwd:app,windowsHide:true,timeout:1800000,maxBuffer:4*1024*1024});
+assert.equal(hash(m.profile.index_path),sourceHash);
+const report={created_at:new Date().toISOString(),mode:'isolated_snapshot_of_installed_archive',source_build:m.game_build?.build_id,source_game_files_unchanged:true,...JSON.parse(result.stdout),scratch};
+fs.writeFileSync(path.join(scratch,'report.json'),JSON.stringify(report,null,2));
+console.log(JSON.stringify(report,null,2));

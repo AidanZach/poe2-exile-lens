@@ -23,7 +23,10 @@ test('a relocated portable core extracts, stages, applies and restores outside i
  const engine=createPatchEngine({guard:async()=>{}});
  const stage=await engine.stage({index_path:process.argv[1],enabled:['camera'],zoom:1.8});
  if(stage.status!=='ready_for_test')throw Error(stage.blockers.join('; '));
- await engine.apply(stage.id);const restored=await engine.restore(stage.id);
+ await engine.apply(stage.id);
+ const revised=await engine.switch({index_path:process.argv[1],enabled:['camera'],zoom:1.2});
+ if(revised.update?.changed_resources!==1)throw Error('Portable selective update failed');
+ const restored=await engine.restore(revised.id);
  console.log(JSON.stringify({stage_dir:stage.manifest,restored:restored.byte_exact_restore}));`;
  const result=await run(process.execPath,['--input-type=module','-e',script,f.index],{cwd:relocated,windowsHide:true,timeout:60000});
  const report=JSON.parse(result.stdout);assert.equal(report.restored,true);assert.deepEqual(fs.readFileSync(f.index),original);

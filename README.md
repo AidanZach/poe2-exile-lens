@@ -2,7 +2,7 @@
 
 Compact Windows overlay with Tab-map reveal, transparent unexplored floors and light-blue outlines, map icons, Atlas fog, camera-distance patches and a campaign guide that follows Client.txt. Acts 5 and 6 include specific reward locations and claim steps.
 
-**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.3/Exile-Lens-v0.1.0-preview.3-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.3)**
+**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.4/Exile-Lens-v0.1.0-preview.4-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.4)**
 
 ## Fastest installation
 
@@ -46,6 +46,12 @@ Open the **sliders button in the guide header → Visuals**. Choose camera dista
 4. To undo, close POE2 and click **Restore**.
 
 **Save for later** preserves selections without applying them. First launch selects no patches. Apply builds changes from your own installed resources, validates their format, creates a custom bundle and backs up the original index. Restore checks fingerprints and refuses unrelated or updated indices.
+
+**PREPARED is not APPLIED.** Checked boxes are selections. A friend's new installation must complete Apply before launching the game; preparing files alone changes nothing in POE2.
+
+Changing zoom now rebuilds only camera resources: 16 with zone consistency enabled. Other setting changes rebuild their affected resources, preserving shared settings and existing bundles. Values are rebuilt from original bytes, so lowering zoom does not compound the earlier change. A matching prepared stage is reused. Patch-logic updates or 16 accumulated bundles trigger a full rebuild. Every update still requires POE2 to be closed and relaunched.
+
+**Restore** remains visible and clickable. It restores the original index and removes all owned bundles across selective updates. If the game is open, an operation is running, or a backup fails validation, it explains what must happen first. Keep the entire `state/` folder. Double-clicking Exile-Lens.exe again shows the existing overlay after it has been hidden.
 
 After a Steam update, **Recheck after update** can retire the obsolete transaction and prepare against the new build. It does not automatically apply or overwrite the updated index. Older transactions without recorded build evidence require inspection.
 
@@ -100,9 +106,9 @@ UI changes are embedded in the native executable: close the overlay and run `Sta
 
 ## Validation and current limits
 
-Steam build **27353744** was inspected. The 14-control profile changed 19,431 unique resources and passed complete readback plus byte-exact Restore/reapply. The 23 priority map/camera resources were freshly read back. Tests cover archive bounds, schema drift, apply/restore, interruption recovery, Steam update handling, log following and reward evidence.
+Steam builds **27353744** and **27379638** were inspected. The 14-control profile changed 19,431 unique resources and passed complete readback. Preview 4's isolated snapshot of build 27379638 passed 2.1 → 1.2 → 2.1 zoom updates, retaining 19,415 resources and writing a 21 KB bundle for each 16-resource camera change, followed by full readback and byte-exact Restore. Tests cover archive bounds, schema drift, apply/restore, interruption recovery, Steam update handling, log following and reward evidence.
 
-Map reveal was user-confirmed. Exact zoom appearance and complete distant-icon coverage need further gameplay checks. Future builds and other machines are not guaranteed. Broad destructive visual options remain disabled. GGPK and high/low index variants are unsupported: select the main index.
+Map reveal and a downward zoom change were user-confirmed. Act 5 fog appearance on another installation and complete distant-icon coverage still need gameplay checks. Future builds and other machines are not guaranteed. Broad destructive visual options remain disabled. GGPK and high/low index variants are unsupported: select the main index.
 
 Live FPS capture is not ready: the inspected NVIDIA component produced no frames, including with a one-time elevated helper. CSV analysis works; no FPS improvement is claimed.
 
@@ -113,12 +119,12 @@ See the [public preview audit](PUBLIC_READINESS.md) for fixed failures, current 
 ```powershell
 cargo build --release --locked --offline
 cargo build --release --manifest-path native/Cargo.toml --locked --offline
-node scripts/package-release.mjs v0.1.0-preview.3
+node scripts/package-release.mjs v0.1.0-preview.4
 ```
 
 Before replacing an older version, close the overlay and stop its local service while no patch operation is running. Preserve `state/` in the same installation folder. Preview 2's `Stop-ExileLens.ps1` requests graceful shutdown and finishes active operations before exiting; it never force-kills the service. There is no in-app updater.
 
-To update to Preview 3, extract the ZIP into the existing Exile Lens folder and replace program files while retaining `state/`. Restart Exile-Lens.exe. With POE2 closed, use **Apply selections** to rebuild an existing profile with the corrected fog logic, then relaunch POE2. Installing the update alone does not change game files. If moving to another folder instead, restore with the old installation first.
+To update to Preview 4, extract the ZIP into the existing Exile Lens folder and replace program files while retaining `state/`. Restart Exile-Lens.exe. Existing Preview 3 patches remain active; your next settings change uses selective updating. Older patch logic is rebuilt by **Apply selections** with POE2 closed. Installing the update alone does not change game files. If moving to another folder instead, restore with the old installation first.
 
 Packaging uses an explicit allowlist, includes dependency notices and a SHA-256 inventory, and excludes user state, game bundles, logs and research checkouts. ZIP that output and publish its checksum. Runtime paths resolve from the extracted folder, not the build machine. Preserve state during updates; restore before relocating.
 

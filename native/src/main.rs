@@ -66,6 +66,19 @@ fn native_action(app: tauri::AppHandle, action: String, value: Option<f64>) -> R
         .get_webview_window("overlay")
         .ok_or("Overlay window unavailable")?;
     match action.as_str() {
+        "show" => {
+            {
+                let state = app.state::<Runtime>();
+                let mut s = state.0.lock().unwrap();
+                s.hidden_by_user = false;
+                s.click_through = false;
+                s.desktop_preview = true;
+            }
+            win.set_ignore_cursor_events(false)
+                .map_err(|e| e.to_string())?;
+            win.unminimize().map_err(|e| e.to_string())?;
+            win.show().map_err(|e| e.to_string())?;
+        }
         "hide" => {
             app.state::<Runtime>().0.lock().unwrap().hidden_by_user = true;
             win.hide().map_err(|e| e.to_string())?;

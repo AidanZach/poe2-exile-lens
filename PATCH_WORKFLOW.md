@@ -5,11 +5,11 @@
 The native overlay opens as a **300 × 260 campaign guide**. The sliders button in its header opens **Camera & map**. It detects the Steam installation, remembers the selected index and provides a Windows **Choose index.bin…** dialog. The campaign companion and its stored data are preserved.
 
 1. Choose `Bundles2/_.index.bin`. Selecting it runs read-only analysis in the background.
-2. Choose features and camera distance, then **Prepare patches**. This extracts the actual resources, checks their structure, builds replacement bytes and verifies a rewritten index/custom bundle. The report lists every resource, original/replacement SHA-256 and blocker. Staging does not write to the game.
-3. With POE2 and its launcher closed, **Apply** publishes the custom bundle and atomically replaces the selected index. It rechecks the index and original resource hashes immediately beforehand. Existing game bundles are never rewritten. Apply then reads all seven replacements back through the installed index and writes an installed-verification receipt.
-4. **Restore** puts back the byte-exact original index and removes the owned custom bundle after checking its hash. This also recovers interrupted transactions. If Steam or another program changed the index, restore refuses to overwrite it and retains the backup.
+2. Choose features and camera distance. Optional **Stage & review** prepares files without changing the game. PREPARED and checked selections do not mean APPLIED.
+3. With POE2 and its launcher closed, **Apply selections** prepares and applies the selection, or reuses matching prepared files. It publishes a custom bundle and atomically replaces the selected index after fingerprint checks. Initial Apply reads every replacement back; selective updates read back changed resources and retain the earlier verification for unchanged resources, with index and complete bundle hashes checked again.
+4. **Restore** puts back the byte-exact original index and removes every owned custom bundle after checking its hash. This also recovers interrupted transactions. The button is always available and explains blockers. If Steam or another program changed the index, restore refuses to overwrite it and retains the backup.
 
-Five controls patch seven resources: camera distance, minimap terrain reveal, experimental light-blue unexplored tint, shared native Map icons, and Atlas fog. Map icons revision 2 patches three installed shaders: pixel fog/opacity suppression and two visibility-scaled vertex positions. It affects all submitted native icon types together and preserves texture alpha and map clipping. Removing the client opacity multiplier may expose inactive markers; it cannot create icons the game does not submit. Full-area encounter reveal remains unverified. Independent per-category controls remain disabled. Selecting an unsupported feature blocks the whole stage; no silent partial apply occurs. Independent FOV angle and scripted camera overrides are not implemented.
+The current full profile supports 14 controls, including camera distance and zone consistency, map reveal and styling, native icons, Atlas fog and selective combat clarity. Map icons patches three shaders: pixel fog/opacity suppression and two visibility-scaled vertex positions. It affects submitted native icon types together and preserves texture alpha and map clipping. Removing the client opacity multiplier may expose inactive markers; it cannot create icons the game does not submit. Full-area encounter reveal remains unverified. Independent per-category controls remain disabled. Selecting an unsupported feature blocks the whole stage; no silent partial apply occurs. Camera distance is not an independent FOV angle.
 
 ## Storage and failure behavior
 
@@ -19,7 +19,15 @@ The index uses a stored-block Kraken container. No proprietary encoder DLL or up
 
 Atomic publication uses NTFS hard links for completed temporary files, and same-directory rename for the index swap. Unsupported filesystem permissions fail before the index swap. Files are flushed before publication. Interrupted temporary files may remain; they are not active game bundles. Hash-verified recovery, not filesystem-wide power-loss atomicity, is the guarantee. Keep the game/Steam updater closed throughout the operation; process checks cannot eliminate every race with independently started programs.
 
-Only one patch mutation runs at a time. A local process lock plus on-disk journals survive service restarts. Shutdown waits for mutation jobs. An active/interrupted transaction must be restored before another stage is applied. A restored stage can be reapplied if its original index fingerprint still matches. Changed selections require fresh preparation.
+Only one patch mutation runs at a time. A local process lock plus on-disk journals survive service restarts. Shutdown waits for mutation jobs. Interrupted transactions require recovery before switching. A restored stage can be reapplied if its original index fingerprint still matches.
+
+## Selective updates
+
+Apply compares the installed profile with the selected feature values. It recomposes affected resources from their cached originals, including all enabled transforms that share those resources. A zoom-only change touches 16 resources with zone consistency enabled. The new bundle redirects those records; prior bundles and other records are retained. The original index backup is retained in every update stage.
+
+Do not delete earlier stage folders: unchanged resource caches and bundle sources remain part of the active profile. The update manifest records parent stages and all managed bundles. Interrupted updates roll back only the new bundle when possible; full Restore returns to the original index. Patch-logic changes and a 16-bundle limit use the full rebuild path. A public Verify performs a fresh readback of every currently modified resource.
+
+For maintainer validation, `node scripts/validate-selective-installed.mjs INITIAL_APPLIED_STAGE_ID` copies an applied full-profile archive into `state/validation/`, runs zoom changes and Restore there, and confirms the source index was untouched. This is an archive test, not a gameplay test.
 
 ## CLI and API
 

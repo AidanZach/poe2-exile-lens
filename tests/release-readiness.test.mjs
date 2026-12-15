@@ -6,7 +6,7 @@ import {ROOT} from '../app/core.mjs';
 import {openStore} from '../app/store.mjs';
 import {watchLog} from '../app/log-source.mjs';
 import {serve} from '../app/server.mjs';
-import {transactionState} from '../native/ui/patch-state.js';
+import {transactionState,restoreMessage} from '../native/ui/patch-state.js';
 import {cameraState} from '../native/ui/camera-state.js';
 
 function fixture(t){
@@ -64,4 +64,14 @@ test('external changes and interrupted transactions never display APPLIED or an 
  }
  assert.equal(transactionState({...active,restore_error:'Missing backup'}).badge,'NEEDS ATTENTION');
  assert.equal(transactionState({...active,transaction:{state:'index_swapped'}}).badge,'RECOVERY NEEDED');
+});
+
+test('Restore stays actionable and explains game, backup and operation blockers',()=>{
+ assert.equal(restoreMessage({can_restore:true}),null);
+ assert.match(restoreMessage(null),/No active patch/);
+ assert.match(restoreMessage({can_restore:true},{gameRunning:true}),/Close POE2/);
+ assert.match(restoreMessage({can_restore:true},{busy:true}),/still running/);
+ assert.match(restoreMessage({build_changed:true}),/Steam replaced/);
+ assert.equal(restoreMessage({restore_error:'Backup changed'}),'Backup changed');
+ assert.equal(transactionState(null,{ready:true}).badge,'PREPARED');
 });
