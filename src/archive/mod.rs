@@ -111,7 +111,23 @@ pub fn inspect(request: &Value) -> Result<Value> {
         );
     }
     let path = fs::canonicalize(path).map_err(|e| e.to_string())?;
-    let root = path.parent().ok_or("Index directory missing")?;
+    // A saved original index can validate current game bundles without swapping
+    // the live index. Bundle containment checks apply to this directory too.
+    let bundle_directory = request
+        .get("bundle_directory")
+        .map(|value| -> Result<PathBuf> {
+            let directory =
+                fs::canonicalize(value.as_str().ok_or("bundle_directory must be a path")?)
+                    .map_err(|e| e.to_string())?;
+            if !directory.is_dir() {
+                return Err("bundle_directory must be a directory".into());
+            }
+            Ok(directory)
+        })
+        .transpose()?;
+    let root = bundle_directory
+        .as_deref()
+        .unwrap_or(path.parent().ok_or("Index directory missing")?);
     let limit = integer(request, "limit", 100, MAX_RESOURCES)?;
     let skip = integer(request, "offset", 0, 16_000_000)?;
     let queries = strings(request, "queries", 32)?;
@@ -308,7 +324,7 @@ pub fn inspect(request: &Value) -> Result<Value> {
         return Err("Index changed during analysis; discard this snapshot and retry".into());
     }
     Ok(
-        json!({"schema_version":1,"status":"decoded","index_path":path,"index_sha256":fingerprint,"header":header,
+        json!({"schema_version":1,"status":"decoded","index_path":path,"bundle_directory":root,"index_sha256":fingerprint,"header":header,
         "hash_mode":index.mode,"bundle_count":index.bundles.len(),"file_count":index.records.len(),"directory_count":index.directory_count(),
         "custom_bundles":index.bundles.iter().filter(|b|b.name.starts_with("exilelens_")).map(|b|format!("{}.bundle.bin",b.name)).collect::<Vec<_>>(),
         "path_count":path_count,"paths_without_records":unresolved,"records_without_paths":references.iter().filter(|n|**n==0).count(),

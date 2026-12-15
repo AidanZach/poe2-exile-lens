@@ -1,0 +1,33 @@
+{
+  "validated_at": "2026-12-15T01:41:39Z",
+  "steam_build": "27398086",
+  "previous_steam_build": "27379638",
+  "update_scope_observed": "Steam committed two executable files; the patched archive index remained byte-identical",
+  "installed_replacements_verified": 19431,
+  "original_resources_verified_from_current_game_bundles": 19431,
+  "priority_map_camera_resources_verified": 23,
+  "selected_controls": 14,
+  "installed_zoom": 2.1,
+  "game_index_unchanged": true,
+  "restore_backup_unchanged": true,
+  "restore_available": true,
+  "act5_area_references_matched": 22,
+  "act6_area_references_matched": 9,
+  "permanent_reward_routes": 6,
+  "node_tests_passed": 76,
+  "core_rust_tests_passed": 14,
+  "doctor_ready": true,
+  "snapshot_zoom_sequence": [2.1, 1.2, 2.1],
+  "snapshot_changed_resources_per_zoom_update": 16,
+  "snapshot_full_readback_verified": 19431,
+  "snapshot_byte_exact_restore": true,
+  "portable_zip_hotfix_apply_restore_passed": true,
+  "gameplay_verified_by_automation": false,
+  "user_confirmed_gameplay": {
+    "tab_map_transparency": true,
+    "checked_map_icons": true,
+    "zoom_2_1": true,
+    "complete_undiscovered_encounter_coverage": "not_established"
+  },
+  "character_reward_completion_inferred": false
+}

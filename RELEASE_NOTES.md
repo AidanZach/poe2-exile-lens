@@ -1,4 +1,20 @@
-# v0.1.0-preview.4
+# v0.1.0-preview.5
+
+Fixes the build-warning dead end after a Steam hotfix changes the executable without replacing the patched archive.
+
+- **Recheck after update** now validates unchanged patched indices against the completed new build.
+- It reads back all active replacements and original resources from current game bundles, including resources restored by a previous toggle. Changed originals, altered backups and pending Steam updates still block acceptance.
+- Successful revalidation updates Exile Lens metadata while preserving the installed settings, original backup and all game files. Selective Apply and full Restore continue to work afterward.
+
+Validation: 76 Node tests and 14 core Rust tests pass; core lint and formatting checks pass. Fixture tests cover unchanged-index hotfixes, changed bytes hidden beneath a patch, interrupted updates, original-index replacement, selective changes and full Restore. Runtime rendering in a new game executable still requires a gameplay check.
+
+Installed build **27398086** passed readback of **19,431 replacements and 19,431 original resources** without changing game files or the restore backup. The 14-control profile remains installed at 2.1× zoom. The campaign audit resolved all 31 Act 5/6 guide areas and six permanent-reward routes; character reward completion is not inferred.
+
+The user confirmed Tab-map transparency, checked icons and 2.1× zoom look correct after the hotfix. A separate snapshot passed 2.1 → 1.2 → 2.1 zoom updates, full readback and byte-exact Restore. The extracted Windows ZIP passed hotfix revalidation, selective Apply/Restore, six-act API and doctor checks. Complete undiscovered-encounter coverage and other machines remain separate checks.
+
+**Update:** quit the overlay and stop its local service while no patch job is running. Extract the full ZIP over the same folder, preserving **state/**. Launch Exile-Lens.exe; with POE2 closed, use **Recheck after update** if the build changed. No full repatch is needed when all archive checks pass.
+
+## v0.1.0-preview.4
 
 Faster patch changes and clearer installation state:
 

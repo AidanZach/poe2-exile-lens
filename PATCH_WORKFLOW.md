@@ -23,6 +23,8 @@ Only one patch mutation runs at a time. A local process lock plus on-disk journa
 
 ## Selective updates
 
+Steam hotfixes may change the executable and build number without changing the archive. **Recheck after update** handles this by reading every replacement and its original resource from the current game bundles through the saved original index. It also checks resources previously restored by selective toggles, backup fingerprints, owned bundles and Steam's completed build. Only matching evidence updates compatibility metadata; the live index and bundles remain untouched. Changed source bytes require Restore and fresh preparation. This establishes archive compatibility, not rendering behavior in a changed game executable.
+
 Apply compares the installed profile with the selected feature values. It recomposes affected resources from their cached originals, including all enabled transforms that share those resources. A zoom-only change touches 16 resources with zone consistency enabled. The new bundle redirects those records; prior bundles and other records are retained. The original index backup is retained in every update stage.
 
 Do not delete earlier stage folders: unchanged resource caches and bundle sources remain part of the active profile. The update manifest records parent stages and all managed bundles. Interrupted updates roll back only the new bundle when possible; full Restore returns to the original index. Patch-logic changes and a 16-bundle limit use the full rebuild path. A public Verify performs a fresh readback of every currently modified resource.

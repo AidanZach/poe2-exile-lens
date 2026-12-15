@@ -363,6 +363,45 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       const verification=await jsonRead(path.join(parent.dir,'installed-verification.json'));
       await jsonWrite(path.join(parent.dir,'transaction.json'),journal(parent,'applied',{verification}));
     },
+    async revalidateBuild(c,after){
+      const {m,dir,index}=c,backup=path.join(dir,'restore.index.bin');
+      await verify(index,m.archive.patched_index_sha256);
+      await verify(backup,m.archive.original_index_sha256);
+      for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
+      // Include paths restored by a later toggle too: their records may still
+      // point at an owned bundle even though they no longer count as modified.
+      const baseline=new Map();
+      for(const b of managedBundles(m)){
+        const stage=await loadStage(b.stage_id);
+        if(!equalPath(stage.index,index)||stage.m.archive.original_index_sha256!==m.archive.original_index_sha256)throw Error('Retained bundle belongs to a different baseline');
+        for(const a of stage.m.archive.assets){
+          if(baseline.has(a.path)&&baseline.get(a.path)!==a.original_sha256)throw Error('Conflicting original resource baseline');
+          baseline.set(a.path,a.original_sha256);
+        }
+      }
+      const currentHashes=new Map(m.archive.assets.map(a=>[a.path,a.replacement_sha256]));
+      const names=[...baseline.keys()];
+      const installed=await readArchive(index,{extract_paths:names,include_bytes:false,expected_index_sha256:m.archive.patched_index_sha256,limit:0});
+      const patchedHashes=new Map(installed.extracted.map(a=>[a.requested,a.sha256]));
+      for(const name of names)if(patchedHashes.get(name)!==(currentHashes.get(name)??baseline.get(name)))throw Error('Installed replacement changed: '+name);
+      // Reading the original index against current game bundles detects an
+      // update hidden beneath our replacement records. It never swaps the index.
+      const original=await readArchive(backup,{bundle_directory:path.dirname(index),extract_paths:names,include_bytes:false,expected_index_sha256:m.archive.original_index_sha256,limit:0});
+      if(!equalPath(original.bundle_directory??'',path.dirname(index)))throw Error('Archive reader lacks original-bundle validation; update the complete app');
+      const originalHashes=new Map(original.extracted.map(a=>[a.requested,a.sha256]));
+      for(const name of names)if(originalHashes.get(name)!==baseline.get(name))throw Error('Original resource changed under the patch: '+name+'. Restore, then prepare this build again.');
+      await guard();assertBuildStable(after,installedBuild(index));await verify(index,m.archive.patched_index_sha256);await verify(backup,m.archive.original_index_sha256);
+      for(const b of managedBundles(m))await verify(path.join(path.dirname(index),b.filename),b.sha256);
+      const verified_at=new Date().toISOString();
+      const verification={verified_at,index_sha256:installed.index_sha256,resources:m.archive.assets.map(a=>({path:a.path,sha256:a.replacement_sha256})),readback_resource_count:names.length,original_resource_count:names.length,archive_verified:true,gameplay_verified:false};
+      const revalidation={verified_at,previous_build:m.game_build,current_build:after,resources:names.length,original_resources:names.length,game_files_modified:false};
+      await jsonWrite(path.join(dir,'installed-verification.json'),verification);
+      const updated={...m,game_build:after,build_revalidations:[...(m.build_revalidations??[]),revalidation]};
+      await jsonWrite(path.join(dir,'manifest.json'),updated);
+      await jsonWrite(path.join(dir,'build-evidence.json'),{...revalidation,game_build:after});
+      await jsonWrite(path.join(dir,'transaction.json'),journal({...c,m:updated},'applied',{verification}));
+      return {id:m.id,status:'revalidated',update_recheck:true,game_build:after,resource_count:names.length,original_resource_count:names.length,game_files_modified:false,gameplay_verified:false};
+    },
     async restore(id){
       const c=await loadStage(id),{dir,m,index}=c,transaction=path.join(dir,'transaction.json');await guard();
       const restoreBuild=installedBuild(index);assertBuildStable(null,restoreBuild);
@@ -419,7 +458,8 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
             }
             if(backup.sha256!==m.archive.original_index_sha256)restore_error='Restore backup is missing or changed. Retain this folder and inspect the transaction before recovery.';
           }
-          stages.push(publicReport({id,transform_revision:m.transform_revision??null,transform_outdated:m.transform_revision!==transformRevision,status:m.status,created_at:m.created_at,profile:m.profile,update:m.update??null,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'&&!matchesPrevious?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.transform_revision===transformRevision&&m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched||matchesPrevious)&&!restore_error&&!currentBuild.update_pending,can_recheck:isActive&&integrity==='changed'&&build_changed&&!currentBuild.update_pending}));
+          const can_recheck=isActive&&build_changed&&!currentBuild.update_pending&&(integrity==='changed'||matchesOriginal||(matchesPatched&&t.state==='applied'&&!resource_error&&!restore_error));
+          stages.push(publicReport({id,transform_revision:m.transform_revision??null,transform_outdated:m.transform_revision!==transformRevision,status:m.status,created_at:m.created_at,profile:m.profile,update:m.update??null,blockers:m.blockers,assets:m.assets,coverage:m.coverage,game_build:preparedBuild,current_build:currentBuild,build_changed,manifest:path.join(dir,'manifest.json'),transaction:t,integrity,resource_error,restore_error,index_error:current?.error??(integrity==='changed'&&!matchesPrevious?'Index changed after preparation. Restore will not overwrite unrelated changes.':null),can_apply:m.transform_revision===transformRevision&&m.status==='ready_for_test'&&(!t||t.state==='restored')&&matchesOriginal&&!build_changed&&!currentBuild.update_pending,can_restore:isActive&&(matchesOriginal||matchesPatched||matchesPrevious)&&!restore_error&&!currentBuild.update_pending,can_recheck}));
         }catch(e){if(e.code!=='ENOENT')throw e;}
       }
       stages.sort((a,b)=>b.created_at.localeCompare(a.created_at));
@@ -447,9 +487,12 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
       const active=await currentTransactions(profile.index_path);if(active.length>1)throw Error('Recover multiple active transactions before rechecking');
       if(active.length){
         const c=await loadStage(active[0].id),{m,dir,index}=c,current=await hashFile(index);
-        if([m.archive.original_index_sha256,m.archive.patched_index_sha256].includes(current))throw Error('The index still matches this transaction. Use Apply selections or Restore normally.');
         let before=m.game_build;try{before??=(await jsonRead(path.join(dir,'build-evidence.json'))).game_build;}catch(e){if(e.code!=='ENOENT')throw e;}
         const after=installedBuild(index);if(!buildChanged(before,after)||after.update_pending)throw Error('A completed Steam build change is not established; unrelated index changes cannot be accepted.');
+        if(current===m.archive.patched_index_sha256){
+          if(active[0].state!=='applied')throw Error('Recover the interrupted transaction before validating this update');
+          return operations.revalidateBuild(c,after);
+        }
         const scan=await readArchive(index,{expected_index_sha256:current,limit:0});
         if(!Array.isArray(scan.custom_bundles)||scan.custom_bundles.length)throw Error('The new index still references custom bundles; automatic update recovery is refused.');
         await guard();assertBuildStable(after,installedBuild(index));await verify(index,current);
