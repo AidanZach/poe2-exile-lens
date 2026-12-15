@@ -1,8 +1,8 @@
 # Public preview audit — December 14, 2026
 
-Recommendation: hold the public announcement until the pending fog, zoom and icon gameplay checks and a replacement release. The fixes below are available in source but are not included in the preview 2 download.
+Preview 3 includes the corrections below. Fog appearance, zoom distance and undiscovered-icon coverage still require the gameplay checks listed here; do not present them as verified in-game.
 
-## Unreleased fog and portability corrections
+## Fixed for preview 3
 
 - The previous tint transform retained the native frontier blend, which can add 50% opacity. The corrected transform removes that fill, makes unexplored walkable floor transparent and tints outlines light blue. Explored colours, geometry transparency keys and the game's opacity controls remain intact.
 - The reveal floor now changes only the visibility channel; unrelated channels remain untouched.

@@ -1,8 +1,8 @@
 # Exile Lens — POE2 map tools and campaign overlay
 
-Compact Windows overlay with Tab-map reveal, light-blue unexplored fog, map icons, Atlas fog, camera-distance patches and a campaign guide that follows Client.txt. Acts 5 and 6 include specific reward locations and claim steps.
+Compact Windows overlay with Tab-map reveal, transparent unexplored floors and light-blue outlines, map icons, Atlas fog, camera-distance patches and a campaign guide that follows Client.txt. Acts 5 and 6 include specific reward locations and claim steps.
 
-**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.2/Exile-Lens-v0.1.0-preview.2-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.2)**
+**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.3/Exile-Lens-v0.1.0-preview.3-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.3)**
 
 ## Fastest installation
 
@@ -12,7 +12,7 @@ Compact Windows overlay with Tab-map reveal, light-blue unexplored fog, map icon
 
 Node.js and both app executables are included. **No npm install, Rust, Git, account login or build tools are needed.** Requires Windows x64 and [Microsoft WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/); the launcher reports a missing runtime.
 
-This is an unsigned initial preview. The launcher starts its bundled PowerShell script hidden, using a process-only execution policy; it does not change your system policy or request administrator access. Keep the installation folder: `state/` contains progress and patch restore data. Restore patches before deleting or moving an installation with active patches.
+This is an unsigned preview. The launcher starts its bundled PowerShell script hidden, using a process-only execution policy; it does not change your system policy or request administrator access. Keep the installation folder: `state/` contains progress and patch restore data. Restore patches before deleting or moving an installation with active patches.
 
 ## Give this to your coding agent
 
@@ -113,10 +113,12 @@ See the [public preview audit](PUBLIC_READINESS.md) for fixed failures, current 
 ```powershell
 cargo build --release --locked --offline
 cargo build --release --manifest-path native/Cargo.toml --locked --offline
-node scripts/package-release.mjs v0.1.0-preview.2
+node scripts/package-release.mjs v0.1.0-preview.3
 ```
 
 Before replacing an older version, close the overlay and stop its local service while no patch operation is running. Preserve `state/` in the same installation folder. Preview 2's `Stop-ExileLens.ps1` requests graceful shutdown and finishes active operations before exiting; it never force-kills the service. There is no in-app updater.
+
+To update to Preview 3, extract the ZIP into the existing Exile Lens folder and replace program files while retaining `state/`. Restart Exile-Lens.exe. With POE2 closed, use **Apply selections** to rebuild an existing profile with the corrected fog logic, then relaunch POE2. Installing the update alone does not change game files. If moving to another folder instead, restore with the old installation first.
 
 Packaging uses an explicit allowlist, includes dependency notices and a SHA-256 inventory, and excludes user state, game bundles, logs and research checkouts. ZIP that output and publish its checksum. Runtime paths resolve from the extracted folder, not the build machine. Preserve state during updates; restore before relocating.
 

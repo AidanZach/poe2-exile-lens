@@ -3,7 +3,7 @@ import path from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {ROOT} from '../app/core.mjs';
-const tag=process.argv[2]??'v0.1.0-preview.2';
+const tag=process.argv[2]??'v0.1.0-preview.3';
 if(process.platform!=='win32'||process.arch!=='x64'||process.versions.node!=='26.15.0')throw Error('This release recipe pins Windows x64 Node 26.15.0 and its accompanying license. Review both before changing the runtime.');
 if(!/^v\d+\.\d+\.\d+(?:-[a-z0-9.]+)?$/.test(tag))throw Error('Invalid release tag');
 const out=path.join(ROOT,'dist',`Exile-Lens-${tag}-windows-x64`);
