@@ -2,7 +2,7 @@
 
 Compact Windows overlay with Tab-map reveal, transparent unexplored floors and light-blue outlines, map icons, Atlas fog, camera-distance patches and a campaign guide that follows Client.txt. Acts 5 and 6 include specific reward locations and claim steps.
 
-**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.5/Exile-Lens-v0.1.0-preview.5-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.5)**
+**[Download Windows x64 ZIP](https://github.com/AidanZach/poe2-exile-lens/releases/download/v0.1.0-preview.6/Exile-Lens-v0.1.0-preview.6-windows-x64.zip)** · **[Release and checksums](https://github.com/AidanZach/poe2-exile-lens/releases/tag/v0.1.0-preview.6)**
 
 ## Fastest installation
 
@@ -49,6 +49,8 @@ Open the **sliders button in the guide header → Visuals**. Choose camera dista
 
 **PREPARED is not APPLIED.** Checked boxes are selections. A friend's new installation must complete Apply before launching the game; preparing files alone changes nothing in POE2.
 
+If Apply fails, its exact error stays beside the controls, including after restarting. Use **Copy error details** to share the app version, Steam build, selected controls and failure reason. The copy removes Windows user-folder names; review it before sharing. An unfinished Steam update blocks Apply even on a new installation. Finish the update, close POE2 and retry. A completed update on an already patched installation may need **Recheck after update**. Archive analysis alone does not establish that Apply succeeded.
+
 Changing zoom now rebuilds only camera resources: 16 with zone consistency enabled. Other setting changes rebuild their affected resources, preserving shared settings and existing bundles. Values are rebuilt from original bytes, so lowering zoom does not compound the earlier change. A matching prepared stage is reused. Patch-logic updates or 16 accumulated bundles trigger a full rebuild. Every update still requires POE2 to be closed and relaunched.
 
 **Restore** remains visible and clickable. It restores the original index and removes all owned bundles across selective updates. If the game is open, an operation is running, or a backup fails validation, it explains what must happen first. Keep the entire `state/` folder. Double-clicking Exile-Lens.exe again shows the existing overlay after it has been hidden.
@@ -78,7 +80,10 @@ These are rewards to claim, **not detected character completion**. Installed tab
 | Ctrl+Shift+X | Mouse pass-through |
 | Header sliders button | Open controls |
 | Header minus | Collapse to a 38-pixel header |
+| Header X / Alt+F4 | Quit overlay and its local service |
 | Tray menu | Recover visibility or quit |
+
+Closing waits for active analysis, patch and capture operations to finish safely. The overlay then exits with its WebView processes. Use Ctrl+Shift+Space to hide it while keeping it running. Launch Exile-Lens.exe again to reopen after quitting.
 
 The original browser companion remains at http://127.0.0.1:4782 with shared local data. Windowed/borderless game mode is the practical starting point; exclusive fullscreen and every DPI combination have not been validated.
 
@@ -121,12 +126,12 @@ See the [public preview audit](PUBLIC_READINESS.md) for fixed failures, current 
 ```powershell
 cargo build --release --locked --offline
 cargo build --release --manifest-path native/Cargo.toml --locked --offline
-node scripts/package-release.mjs v0.1.0-preview.5
+node scripts/package-release.mjs v0.1.0-preview.6
 ```
 
 Before replacing an older version, close the overlay and stop its local service while no patch operation is running. Preserve `state/` in the same installation folder. Preview 2's `Stop-ExileLens.ps1` requests graceful shutdown and finishes active operations before exiting; it never force-kills the service. There is no in-app updater.
 
-To update to Preview 5, extract the ZIP into the existing Exile Lens folder and replace program files while retaining `state/`. Restart Exile-Lens.exe. Existing Preview 3/4 patches remain active; use **Recheck after update** with POE2 closed if a Steam build warning appears. Older patch logic is rebuilt by **Apply selections**. Installing the update alone does not change game files. If moving to another folder instead, restore with the old installation first.
+To update to Preview 6, quit the old overlay from its tray menu and run its `Stop-ExileLens.ps1`. Extract the ZIP into the existing Exile Lens folder and replace program files while retaining `state/`. Restart Exile-Lens.exe. Existing Preview 3–5 patches remain active; use **Recheck after update** with POE2 closed if a Steam build warning appears. Older patch logic is rebuilt by **Apply selections**. Installing the update alone does not change game files. If moving to another folder instead, restore with the old installation first. From Preview 6 onward, X also stops the local service.
 
 Packaging uses an explicit allowlist, includes dependency notices and a SHA-256 inventory, and excludes user state, game bundles, logs and research checkouts. ZIP that output and publish its checksum. Runtime paths resolve from the extracted folder, not the build machine. Preserve state during updates; restore before relocating.
 

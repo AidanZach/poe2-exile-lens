@@ -555,16 +555,18 @@ export function createPatchEngine({guard=assertGameClosed,checkpoint=async()=>{}
     })
   };
 }
-export function createPatchJobs(engine=createPatchEngine()){
-  let job={status:'idle'},pending=null,closing=false;
+export function createPatchJobs(engine=createPatchEngine(),{load=()=>null,save=()=>{}}={}){
+  let job=load()??{status:'idle'},pending=null,closing=false;
+  if(job.status==='running')job={...job,status:'failed',error:'The previous service stopped before reporting completion. Check the transaction and Restore status before retrying.'};
+  const persist=()=>{try{save(job);}catch(error){console.error('Could not retain patch result:',error.message);}};
   return {
     status:()=>structuredClone(job),
     start(action,input){
       if(closing||job.status==='running')throw Error('A patch operation is already running or service is closing');
       if(!['stage','apply','restore','switch','verify','recheck'].includes(action))throw Error('Unknown patch action');
-      const id=randomUUID();job={id,action,status:'running',started_at:new Date().toISOString()};
+      const id=randomUUID(),context={id,action,index_path:input.index_path??null,started_at:new Date().toISOString()};job={...context,status:'running'};persist();
       // No abort during mutation: shutdown waits for completion/journal preservation.
-      pending=Promise.resolve().then(()=>engine[action](['stage','switch','recheck'].includes(action)?input:input.id)).then(result=>{job={id,action,status:'complete',result:publicReport(result)};},error=>{job={id,action,status:'failed',error:error.message};});
+      pending=Promise.resolve().then(()=>engine[action](['stage','switch','recheck'].includes(action)?input:input.id)).then(result=>{job={...context,status:'complete',finished_at:new Date().toISOString(),result:publicReport(result)};persist();},error=>{job={...context,status:'failed',finished_at:new Date().toISOString(),error:error.message};persist();});
       return structuredClone(job);
     },
     async close(){closing=true;await pending;}

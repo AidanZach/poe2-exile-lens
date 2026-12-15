@@ -41,6 +41,15 @@ const POSTS: &[&str] = &[
 
 fn request(route: &str, body: Option<&Value>, token: Option<&str>) -> Result<Value, String> {
     let addr: SocketAddr = "127.0.0.1:4782".parse().unwrap();
+    request_at(addr, route, body, token)
+}
+
+pub(crate) fn request_at(
+    addr: SocketAddr,
+    route: &str,
+    body: Option<&Value>,
+    token: Option<&str>,
+) -> Result<Value, String> {
     let mut socket = TcpStream::connect_timeout(&addr, Duration::from_secs(2))
         .map_err(|_| "Local service is not running. Start Exile Lens first.".to_string())?;
     socket
@@ -57,7 +66,7 @@ fn request(route: &str, body: Option<&Value>, token: Option<&str>) -> Result<Val
     let auth = token
         .map(|t| format!("X-Exile-Token: {t}\r\n"))
         .unwrap_or_default();
-    let header=format!("{verb} {route} HTTP/1.1\r\nHost: 127.0.0.1:4782\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: {}\r\n{auth}\r\n",payload.len());
+    let header=format!("{verb} {route} HTTP/1.1\r\nHost: {addr}\r\nConnection: close\r\nContent-Type: application/json\r\nContent-Length: {}\r\n{auth}\r\n",payload.len());
     socket
         .write_all(header.as_bytes())
         .and_then(|_| socket.write_all(payload.as_bytes()))

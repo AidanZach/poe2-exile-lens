@@ -8,4 +8,4 @@ try { $health = Invoke-RestMethod -Uri "$url/api/health" -TimeoutSec 3 } catch {
 if ($health.name -ne 'exile-lens' -or !$health.root -or [IO.Path]::GetFullPath($health.root).TrimEnd('\') -ne [IO.Path]::GetFullPath($PSScriptRoot).TrimEnd('\')) { throw 'This port belongs to another application or installation. No process was stopped.' }
 $session = Invoke-RestMethod -Uri "$url/api/session" -TimeoutSec 3
 Invoke-RestMethod -Uri "$url/api/shutdown" -Method Post -ContentType 'application/json' -Headers @{'X-Exile-Token'=$session.token} -Body '{}' -TimeoutSec 5 | Out-Null
-Write-Output 'Shutdown requested. Exile Lens finishes active Apply/Restore work before the service exits. Quit the overlay from its tray menu.'
+Write-Output 'Shutdown requested. Exile Lens finishes active operations before the service exits. Click X or use tray Quit to close the overlay too.'

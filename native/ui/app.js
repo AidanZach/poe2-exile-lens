@@ -1,5 +1,5 @@
 import {cameraState} from './camera-state.js';
-import {transactionState,restoreMessage} from './patch-state.js';
+import {transactionState,restoreMessage,patchFailure,patchDiagnostics} from './patch-state.js';
 const mapControls={'map-reveal':'reveal','wall-brightness':'wall_brightness','floor-opacity':'floor_opacity','icon-scale':'icon_scale'};
 const $=selector=>document.querySelector(selector);
 const esc=value=>String(value??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -8,12 +8,19 @@ const api=(route,body)=>invoke('api',{route,body:body??null});
 const native=(action,value=null)=>invoke('native_action',{action,value});
 let view={},status,campaign,zones=[],selected,following=true,signature='',loaded=false,polling=false;
 let stagedId=null,restoreId=null,selectIndexOnStart=false,activeTransaction=null;
+let appVersion='unknown',patchDiagnosticText='';
 let zoneAct=0,campaignAuditJob=null;
 let messageTimer,configLoaded=false,patchLoaded=false,historySignature='';
 function message(text,error=false){const el=$('#message');el.textContent=text;el.hidden=false;el.classList.toggle('error',error);clearTimeout(messageTimer);messageTimer=setTimeout(()=>el.hidden=true,error?12000:4500);}
 function handle(fn){return async event=>{event?.preventDefault();const button=event?.submitter;try{if(button)button.disabled=true;await fn(event);}catch(error){message(String(error?.message??error),true);}finally{if(button)button.disabled=false;}};}
 function renderView(next){
+  const previousError=view.shutdown_error;
   view=next;document.body.classList.toggle('compact',view.compact);document.body.classList.toggle('guide-mode',view.guide!==false);document.body.classList.toggle('passthrough',view.click_through);
+  $('#quit').disabled=!!view.closing;
+  document.querySelector('main').inert=!!view.closing;
+  document.querySelector('nav').inert=!!view.closing;
+  if(view.closing){message('Closing Exile Lens… Waiting for active file operations to finish safely.');clearTimeout(messageTimer);}
+  else if(view.shutdown_error&&view.shutdown_error!==previousError)message(view.shutdown_error,true);
   document.documentElement.style.setProperty('--panel-opacity',view.opacity);
   $('#compact').textContent=view.compact?'+':'−';$('#compact').title=view.compact?'Expand':'Collapse';
   $('#mode').textContent=view.click_through?'MOUSE PASS-THROUGH · CTRL SHIFT X':view.game_detected?'GAME OVERLAY':'DESKTOP PREVIEW · GAME NOT RUNNING';
@@ -122,7 +129,7 @@ $('#drag').addEventListener('pointerdown',event=>{
 $('#drag').addEventListener('pointermove',async()=>{if(dragPointer===null||dragMoving)return;dragMoving=true;try{await dragReady;await invoke('drag_overlay',{phase:'move'});}finally{dragMoving=false;}});
 for(const type of ['pointerup','pointercancel','lostpointercapture'])$('#drag').addEventListener(type,()=>{if(dragPointer===null)return;dragPointer=null;dragReady.then(()=>invoke('drag_overlay',{phase:'end'})).catch(()=>{});});
 $('#open-controls').onclick=handle(async()=>document.querySelector('[data-tab="patches"]').click());
-$('#compact').onclick=handle(()=>native('compact'));$('#hide').onclick=handle(()=>native('hide'));
+$('#compact').onclick=handle(()=>native('compact'));$('#quit').onclick=handle(()=>native('quit'));
 $('#pass-through').onclick=handle(()=>native('click-through'));
 $('#opacity').oninput=()=>document.documentElement.style.setProperty('--panel-opacity',$('#opacity').value);
 $('#opacity').onchange=handle(()=>native('opacity',Number($('#opacity').value)));
@@ -155,6 +162,7 @@ $('#benchmark-form').onsubmit=handle(async()=>{const file=$('#benchmark-file').f
 $('#layout-form').onsubmit=handle(async()=>{const points=$('#layout-points').value.trim().split('\n').map(line=>{const [x,y,...label]=line.split(',');return {x:Number(x),y:Number(y),label:label.join(',').trim()};});const result=await api('/api/layout',{points,rotation:Number($('#rotation').value),mirror:$('#mirror').checked});$('#layout-result').textContent=result.points.map(p=>`${p.x.toFixed(3)}, ${p.y.toFixed(3)} · ${p.label??''}`).join('\n')+'\nTemplate only; no map match established.';});
 $('#research-load').onclick=handle(async()=>{const data=await api('/api/research');$('#research-list').innerHTML=data.repositories.map(r=>`<div class="record"><b>${esc(r.repository)}</b><br>${esc(r.license??'No license identified')} · ${r.source_file_count} source files<br><small>${esc(r.commit?.slice(0,12))}</small></div>`).join('');});
 async function initialize(){
+  appVersion=(await api('/api/health')).version;$('#app-version').textContent='Exile Lens '+appVersion;
   campaign=await api('/api/campaign');zones=campaign.acts.flatMap(a=>a.zones);selected=zones[0];
   renderZonePicker();
   await loadPatches();
@@ -165,7 +173,7 @@ await window.__TAURI__.event.listen('overlay-state',event=>{const wasVisible=vie
 renderView(await invoke('native_state'));
 try{await initialize();}catch(error){message(String(error),true);}
 // One request at a time; no UI polling while hidden or compact.
-setInterval(async()=>{if(view.visible===false||view.compact||polling)return;try{if(!loaded)await initialize();else await refresh();}catch{$('#save-state').textContent='OFFLINE';$('#log-status').textContent='LOCAL SERVICE UNAVAILABLE';}},2500);
+setInterval(async()=>{if(view.closing||view.visible===false||view.compact||polling)return;try{if(!loaded)await initialize();else await refresh();}catch{$('#save-state').textContent='OFFLINE';$('#log-status').textContent='LOCAL SERVICE UNAVAILABLE';}},2500);
 
 function sameSelection(a,b){return a.index_path.replaceAll('\\','/').toLowerCase()===b.index_path.replaceAll('\\','/').toLowerCase()&&a.zoom===b.zoom&&JSON.stringify([...a.enabled].sort())===JSON.stringify([...b.enabled].sort())&&JSON.stringify(normalOptions(a.options))===JSON.stringify(normalOptions(b.options));}
 async function refreshTransactions(){
@@ -176,7 +184,10 @@ async function refreshTransactions(){
  const ready=stages.find(s=>s.can_apply&&sameSelection(s.profile,current));
  stagedId=ready?.id??null;restoreId=active?.id??null;
  const busy=job.status==='running';
- const state=transactionState(active,{busy,ready:!!ready,gameRunning:!!view.game_detected,same:!!active&&!active.transform_outdated&&sameSelection(active.profile,current),hasSelection:current.enabled.length>0});
+ const samePath=(a,b)=>a?.replaceAll('\\','/').toLowerCase()===b?.replaceAll('\\','/').toLowerCase();
+ const currentBuild=samePath(data.selected_index,current.index_path)?data.current_build:active?.current_build;
+ const failure=!job.index_path||samePath(job.index_path,current.index_path)?patchFailure(job):null;
+ const state=transactionState(active,{busy,ready:!!ready,gameRunning:!!view.game_detected,same:!!active&&!active.transform_outdated&&sameSelection(active.profile,current),hasSelection:current.enabled.length>0,currentBuild,failure});
  $('#switch-patches').disabled=!state.canSwitch;
  $('#switch-patches').textContent=state.unchanged?'Selections already applied':'Apply selections';
  $('#preview-patches').disabled=busy||!!active;$('#apply-patches').disabled=busy||!stagedId||!!restoreId||!!view.game_detected;
@@ -187,6 +198,10 @@ async function refreshTransactions(){
  $('#save-next').disabled=busy;
  $('#patch-badge').textContent=state.badge;
  $('#patch-summary').classList.toggle('working',busy);
+ $('#patch-summary').classList.toggle('error',!!failure);
+ $('#copy-patch-error').hidden=!failure;
+ if(!failure)$('#patch-diagnostics').hidden=true;
+ patchDiagnosticText=patchDiagnostics({version:appVersion,job,build:currentBuild,active,profile:current});
  const installedMap=state.installed?normalOptions(active.profile.options).map:null;
  $('#map-installed').textContent=installedMap?`Installed · reveal ${active.profile.enabled.includes('minimap')?'on':'off'} · unexplored brightness ${installedMap.reveal.toFixed(2)} · walls ${installedMap.wall_brightness.toFixed(1)}× · icons ${installedMap.icon_scale.toFixed(1)}×`:'No verified installed map profile.';
  $('#patch-summary').textContent=busy?job.action+' in progress…':active?.build_changed?'Steam build changed. Close POE2 and use Recheck after update.':active?'Patches '+active.transaction.state:ready?'NOT APPLIED · '+(ready.asset_count??ready.assets.length)+' prepared patches. Close POE2 → Apply selections → relaunch.':view.game_detected?'Selected settings are not applied. Close POE2 to apply.':'Select changes, then Apply selections.';
@@ -196,11 +211,13 @@ async function refreshTransactions(){
   const text=box.closest('label').querySelector('small');
   text.textContent=installedFeatures.has(box.dataset.patch)?(box.checked?'Enabled in installed profile':'Installed — selected to remove'):(box.checked?'Selected — not applied':'File patch available');
  }
- if(busy){$('#patch-result').textContent=job.action+' in progress…';return;}
+ if(busy){$('#patch-summary').textContent=(job.action==='switch'?'Preparing and applying selections':job.action)+'… '+Math.max(0,Math.floor((Date.now()-Date.parse(job.started_at))/1000))+'s';$('#patch-result').textContent=$('#patch-summary').textContent;return;}
  const latest=stages.find(s=>sameSelection(s.profile,current));
  const issue=active?state.issue:latest?.index_error;
  if(issue)$('#patch-summary').textContent=issue;
  else if(active&&!sameSelection(active.profile,current))$('#patch-summary').textContent='Patches '+active.transaction.state+' · use Apply selections to switch.';
+ if(currentBuild?.update_pending)$('#patch-summary').textContent='Steam update pending ('+currentBuild.build_id+' → '+currentBuild.target_build_id+'). Let Steam finish before applying.';
+ if(failure)$('#patch-summary').textContent=failure.message+(currentBuild?.update_pending?' Let Steam finish updating before retrying.':'');
  const lines=[view.game_detected?'Game is running. Apply and Restore require it to be closed.':'Game must stay closed during Apply and Restore.'];
  if(job.status==='failed')lines.push('Last operation: '+job.error);
  if(job.status==='complete'&&job.action==='verify')lines.push('Verification passed: '+job.result.resource_count+' resources read back. Gameplay appearance remains unverified.');
@@ -219,6 +236,7 @@ async function refreshTransactions(){
 $('#browse-index').onclick=handle(async()=>{const selected=await invoke('select_index',{initial:$('#index-path').value||null});if(!selected)return;$('#index-path').value=selected;await api('/api/patch-profile',patchProfile());await api('/api/asset-analysis',{index_path:selected});await refreshAnalysis();await refreshTransactions();});
 $('#apply-patches').onclick=handle(async()=>{await refreshTransactions();if(!stagedId||restoreId)throw Error('Stage the current selections first');await api('/api/patch-apply',{id:stagedId});await refreshTransactions();});
 $('#restore-patches').onclick=handle(async()=>{await refreshTransactions();const job=await api('/api/patch-job');const reason=restoreMessage(activeTransaction,{busy:job.status==='running',gameRunning:!!view.game_detected});if(reason){message(reason,true);return;}await api('/api/patch-restore',{id:restoreId});await refreshTransactions();});
+$('#copy-patch-error').onclick=handle(async()=>{try{await navigator.clipboard.writeText(patchDiagnosticText);message('Error details copied.');}catch{const text=$('#patch-diagnostics');text.hidden=false;text.value=patchDiagnosticText;text.focus();text.select();message('Select and copy the details below.');}});
 $('#verify-patches').onclick=handle(async()=>{await refreshTransactions();if(!restoreId)throw Error('No active patch to verify');await api('/api/patch-verify',{id:restoreId});await refreshTransactions();});
 $('#recheck-patches').onclick=handle(async()=>{await api('/api/patch-recheck',patchProfile());await refreshTransactions();});
 $('#save-next').onclick=handle(async()=>{await api('/api/patch-profile',patchProfile());message('Selections saved. Close POE2, Apply selections, then relaunch.');});

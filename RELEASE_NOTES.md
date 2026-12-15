@@ -1,4 +1,19 @@
-# v0.1.0-preview.5
+# v0.1.0-preview.6
+
+X now quits Exile Lens completely, and Apply failures stay visible instead of returning to an unexplained NOT APPLIED state.
+
+- Header X, Alt+F4 and tray Quit stop this installation's local service, wait for active operations and then exit the overlay. Ctrl+Shift+Space still hides it. Launching again starts a fresh instance.
+- Apply, preparation, verification, recheck and Restore failures remain visible after restarting. Copy error details includes app version, Steam build, selections and the exact error; Windows user-folder names are redacted.
+- Pending Steam updates are detected before the first patch, with a clear UPDATE PENDING state. Existing build-change revalidation remains available.
+- Settings shows the running app version.
+
+Validation: 79 Node tests, 14 core Rust tests and 9 native-host tests pass. Checks include a real fixture Apply draining during service shutdown, rejected new work during shutdown, persistent failures, first-install Steam update detection, selective patch changes and byte-exact Restore. The native closed-port regression covers Windows taking slightly over two seconds to report connection refusal. This release does not establish the cause of a reported failure on another machine; its exact error is needed for that diagnosis.
+
+The final physical-click exit/relaunch check remains outstanding; automated shutdown checks pass.
+
+**Update from Preview 5 or older:** quit from the tray and run Stop-ExileLens.ps1. Extract the full ZIP into the same folder, replacing program files and preserving **state/**. Launch Exile-Lens.exe. Finish any Steam update before applying; close POE2 for Apply, Restore or Recheck. This app update does not change game files.
+
+## v0.1.0-preview.5
 
 Fixes the build-warning dead end after a Steam hotfix changes the executable without replacing the patched archive.
 

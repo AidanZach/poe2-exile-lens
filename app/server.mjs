@@ -11,11 +11,12 @@ import {createArchiveJobs} from './archive-tool.mjs';
 import {createPatchEngine,createPatchJobs} from './patch-engine.mjs';
 import {createCaptureJobs} from './capture.mjs';
 import {campaignWithEvidence} from './campaign-evidence.mjs';
+import {installedBuild} from './game-build.mjs';
 
-export async function serve(store,{port=4782,watch=true,onShutdown=()=>{}}={}) {
+export async function serve(store,{port=4782,watch=true,onShutdown=()=>{},patchEngine=createPatchEngine()}={}) {
   const version=readJson(path.join(ROOT,'package.json')).version;
   const archiveJobs=createArchiveJobs();
-  const patchEngine=createPatchEngine(),patchJobs=createPatchJobs(patchEngine);
+  const patchJobs=createPatchJobs(patchEngine,{load:()=>store.setting('last_patch_job',null),save:job=>store.set('last_patch_job',job)});
   const captureJobs=createCaptureJobs({context:async()=>{
     const profile=store.setting('patch_profile'),stages=profile?.index_path?(await patchEngine.status(profile.index_path)).stages:[];
     const active=stages.find(s=>s.transaction&&!['restored','cancelled','superseded_by_update','superseded_by_switch'].includes(s.transaction.state));
@@ -47,7 +48,7 @@ export async function serve(store,{port=4782,watch=true,onShutdown=()=>{}}={}) {
         if(url.pathname==='/api/capture')return send(200,captureJobs.status());
         if(url.pathname==='/api/asset-analysis')return send(200,archiveJobs.status());
         if(url.pathname==='/api/patch-job')return send(200,patchJobs.status());
-        if(url.pathname==='/api/patch-stages')return send(200,await patchEngine.status());
+        if(url.pathname==='/api/patch-stages'){const selected_index=store.setting('patch_profile')?.index_path??null;return send(200,{...await patchEngine.status(),selected_index,current_build:installedBuild(selected_index)});}
         if(url.pathname==='/api/research') {const index=readJson(path.join(ROOT,'REPOSITORY_INDEX.json'),{repositories:[]});return send(200,{repositories:index.repositories.map(({repository,url,commit,license,fork,parent,source_file_count,status})=>({repository,url,commit,license,fork,parent,source_file_count,status}))});}
         if(url.pathname==='/api/health')return send(200,{name:'exile-lens',version:version,root:ROOT,game_file_writes:'explicit_staged_apply_and_restore_only'});
         return send(404,{error:'Not found'});

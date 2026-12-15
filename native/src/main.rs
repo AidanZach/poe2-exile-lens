@@ -3,6 +3,7 @@ mod bridge;
 mod file_picker;
 mod interaction;
 mod paths;
+mod shutdown;
 mod window;
 
 use serde::{Deserialize, Serialize};
@@ -23,6 +24,8 @@ pub struct ViewState {
     game_foreground: bool,
     desktop_preview: bool,
     hotkey_errors: Vec<String>,
+    closing: bool,
+    shutdown_error: Option<String>,
 }
 impl Default for ViewState {
     fn default() -> Self {
@@ -37,6 +40,8 @@ impl Default for ViewState {
             game_foreground: false,
             desktop_preview: true,
             hotkey_errors: Vec::new(),
+            closing: false,
+            shutdown_error: None,
         }
     }
 }
@@ -62,6 +67,13 @@ fn native_state(app: tauri::AppHandle) -> ViewState {
 
 #[tauri::command]
 fn native_action(app: tauri::AppHandle, action: String, value: Option<f64>) -> Result<(), String> {
+    if action == "quit" {
+        shutdown::begin(app);
+        return Ok(());
+    }
+    if app.state::<Runtime>().0.lock().unwrap().closing {
+        return Err("Exile Lens is closing after active work finishes".into());
+    }
     let win = app
         .get_webview_window("overlay")
         .ok_or("Overlay window unavailable")?;
@@ -142,11 +154,6 @@ fn native_action(app: tauri::AppHandle, action: String, value: Option<f64>) -> R
             s.desktop_preview = !s.desktop_preview;
             s.hidden_by_user = false;
         }
-        "quit" => {
-            save(&app);
-            app.exit(0);
-            return Ok(());
-        }
         _ => return Err("Unknown native action".into()),
     }
     app.state::<Runtime>().0.lock().unwrap().visible = win.is_visible().unwrap_or(false);
@@ -202,6 +209,8 @@ fn main() {
             saved.guide = true;
             saved.compact = false;
             saved.hotkey_errors.clear();
+            saved.closing = false;
+            saved.shutdown_error = None;
             app.manage(Runtime(Mutex::new(saved)));
             let config = app.config().app.windows[0].clone();
             let win = tauri::WebviewWindowBuilder::from_config(app.handle(), &config)?.build()?;
@@ -236,8 +245,7 @@ fn main() {
             )?;
             let preview =
                 MenuItem::with_id(app, "preview", "Toggle desktop preview", true, None::<&str>)?;
-            let quit =
-                MenuItem::with_id(app, "quit", "Quit Exile Lens overlay", true, None::<&str>)?;
+            let quit = MenuItem::with_id(app, "quit", "Quit Exile Lens", true, None::<&str>)?;
             let mut pixels = vec![0u8; 32 * 32 * 4];
             for y in 0..32i32 {
                 for x in 0..32i32 {
@@ -261,7 +269,7 @@ fn main() {
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 api.prevent_close();
-                let _ = native_action(window.app_handle().clone(), "hide".into(), None);
+                shutdown::begin(window.app_handle().clone());
             }
         })
         .run(tauri::generate_context!())
