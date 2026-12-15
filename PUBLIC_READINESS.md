@@ -8,6 +8,7 @@ Preview 3 includes the corrections below. Fog appearance, zoom distance and undi
 - The reveal floor now changes only the visibility channel; unrelated channels remain untouched.
 - Patch preparations record a transform revision. Updated logic rebuilds an otherwise unchanged profile, and outdated prepared stages cannot be applied directly. Restore remains available for older transactions.
 - Archive extraction and staging now resolve their allowed directories from the actual executable location. Preview 2's core retained a build-machine path even though the overlay itself was portable. A relocated-folder test now exercises extraction, staging, Apply and byte-exact Restore.
+- The index picker separates the initial directory from the filename and normalizes saved forward-slash paths, fixing Windows error 12290. Its regression test covers spaces and non-ASCII folder names.
 
 Validation: the two shader previews were generated from hash-verified installed originals and passed a standalone FXC syntax compile with stubbed engine macros and colour output. This does not establish game rendering. Automated archive tests use synthetic game assets. No installed game files have been changed for this correction yet.
 

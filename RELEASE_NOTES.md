@@ -6,8 +6,9 @@ Transparent map fog and portable patching fixes:
 - Changes only the visibility channel when revealing terrain.
 - Rebuilds an applied profile when patch logic changes, even if the selected settings are unchanged. Old prepared stages must be prepared again; older transactions remain restorable.
 - Fixes archive extraction and staging on friends' machines by resolving paths from the extracted installation instead of the build machine.
+- Fixes the index picker rejecting saved paths with forward slashes (Windows error 12290); it now opens the existing folder with the main index filename separately.
 
-Validation: 59 Node tests and 14 core Rust tests pass, including relocated-folder extraction, staging, Apply and byte-exact Restore. Both installed-source shader previews passed a standalone syntax compile. In-game fog appearance, camera distance and complete undiscovered-icon coverage remain unverified; this release does not claim those gameplay checks passed.
+Validation: 59 Node tests, 14 core Rust tests and 4 native-host tests pass, including relocated-folder extraction, staging, Apply and byte-exact Restore. Both installed-source shader previews passed a standalone syntax compile. In-game fog appearance, camera distance and complete undiscovered-icon coverage remain unverified; this release does not claim those gameplay checks passed.
 
 **New installation:** extract the complete ZIP and launch **Exile-Lens.exe**. Node and the app executables are included; Windows x64 and WebView2 are required.
 
